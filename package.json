@@ -1,0 +1,16 @@
+{
+  "name": "musee-qui-sefface",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p client",
+    "gen:assets": "node tools/generate-assets.mjs",
+    "gen:assets:force": "node tools/generate-assets.mjs --force"
+  }
+}

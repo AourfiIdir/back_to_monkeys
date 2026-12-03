@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="30" height="78" viewBox="0 0 30 78">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<ellipse cx="15" cy="71" rx="12" ry="3.5" fill="#000" opacity="0.3" filter="url(#soft)"/>
+<g>
+<rect x="5" y="67" width="20" height="6" rx="1.5" fill="#2b3a44" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5" y="64" width="20" height="4.5" rx="1.5" fill="#3a4a55" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="4" y="4" width="22" height="62" rx="4" fill="#f6f2ea" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M4 8 Q4 4 8 4 L22 4 Q26 4 26 8 L26 32 L4 32 Z" fill="#f0b48e" />
+<g transform="translate(0 0)"><path d="M6 10 Q6 7 9 7 L21 7 Q24 7 24 10 L24 20 Q24 23 21 23 L13 23 L9 27 L10 23 L9 23 Q6 23 6 20 Z" fill="#7f3519"/>
+<path d="M17 10 V18 M17 10 L20 11.5" stroke="#ffffff" stroke-width="1.4" fill="none"/><circle cx="15.5" cy="18" r="1.8" fill="#ffffff"/></g>
+<rect x="4" y="4" width="22" height="62" rx="4" fill="none" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="4" y1="32" x2="26" y2="32" stroke="#b5542d" stroke-width="2" stroke-linecap="round" />
+<path d="M9 52 L21 52 M21 52 L17 48 M21 52 L17 56" stroke="#7f3519" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

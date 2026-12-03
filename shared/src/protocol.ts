@@ -52,10 +52,31 @@ export interface Snapshot {
   players: PlayerSnap[];
 }
 
+/**
+ * Anonymous visitor identity (no account). The browser keeps `token` in localStorage and
+ * sends it back on join; the server knows the visitor again (later: XP, badges, groups).
+ * `token` is a secret: only ever sent to its owner. `id` is public (leaderboards…).
+ */
+export interface VisitorInfo {
+  id: string;
+  token: string;
+  /** True if this token was already known by the server. */
+  returning: boolean;
+  /** Number of joins with this token, this one included. */
+  visits: number;
+}
+
 export interface Welcome {
   id: string;
   players: PlayerInfo[];
   snapshot: Snapshot;
+  visitor: VisitorInfo;
+}
+
+export interface JoinRequest {
+  nickname: string;
+  /** Visitor token from a previous visit (absent on the first one). */
+  token?: string;
 }
 
 export type JoinResult = { ok: true; welcome: Welcome } | { ok: false; error: string };
@@ -68,7 +89,7 @@ export interface ServerToClientEvents {
 }
 
 export interface ClientToServerEvents {
-  join: (req: { nickname: string }, ack: (res: JoinResult) => void) => void;
+  join: (req: JoinRequest, ack: (res: JoinResult) => void) => void;
   input: (cmds: InputCommand[]) => void;
 }
 
@@ -87,4 +108,9 @@ export function sanitizeNickname(raw: unknown): string | null {
     .slice(0, NICKNAME_MAX)
     .trim();
   return cleaned.length >= NICKNAME_MIN ? cleaned : null;
+}
+
+/** Visitor tokens: 16 to 64 chars of [A-Za-z0-9_-]. Returns null for anything else. */
+export function sanitizeToken(raw: unknown): string | null {
+  return typeof raw === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(raw) ? raw : null;
 }

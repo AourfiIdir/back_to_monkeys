@@ -38,7 +38,7 @@ export function buildWorld(scene: Phaser.Scene, grid: CollisionGrid, rooms: Room
     for (let x = 0; x < W; x++) {
       if (!solid(x, y) || solid(x, y + 1)) continue;
       const below = roomAt(rooms, x * T + T / 2, (y + 1) * T + T / 2);
-      const style = below && MANIFEST.walls.faces[below.wall] ? below.wall : 'hall';
+      const style = below && MANIFEST.walls.faces[below.wall] ? below.wall : Object.keys(MANIFEST.walls.faces)[0];
       for (let k = 0; k < FACE_ROWS; k++) {
         const yy = y - k;
         if (yy < 0 || !solid(x, yy)) break;

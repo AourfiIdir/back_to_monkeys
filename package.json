@@ -13,6 +13,7 @@
     "start": "npm run start -w server",
     "host": "npm run build && npm start",
     "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p server && tsc --noEmit -p client",
+    "content:check": "npm run content:check -w shared",
     "gen:assets": "node tools/generate-assets.mjs",
     "gen:assets:force": "node tools/generate-assets.mjs --force"
   },

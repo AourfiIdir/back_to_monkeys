@@ -1,4 +1,4 @@
-import { NICKNAME_MAX, NICKNAME_MIN, sanitizeNickname, type Welcome } from '@museum/shared';
+import { CONTENT, NICKNAME_MAX, NICKNAME_MIN, sanitizeNickname, type Welcome } from '@museum/shared';
 import type { Network } from '../net/Network';
 
 const STORAGE_KEY = 'musee.nickname';
@@ -10,15 +10,21 @@ export function showStartScreen(net: Network): Promise<Welcome> {
   wrap.className = 'start-screen';
   wrap.innerHTML = `
     <form class="start-card" novalidate>
-      <h1>Le Musée qui s'efface</h1>
-      <p class="subtitle">Les portes du musée s'ouvrent à la tombée de la nuit…</p>
+      <p class="kicker">Ouverture · 2046</p>
+      <h1></h1>
+      <p class="subtitle"></p>
       <label for="nickname">Ton pseudo</label>
       <input id="nickname" name="nickname" type="text" autocomplete="nickname"
              minlength="${NICKNAME_MIN}" maxlength="${NICKNAME_MAX}" required />
       <p class="error" role="alert" aria-live="assertive"></p>
       <button type="submit">Entrer dans le musée</button>
       <p class="help">Flèches · ZQSD · WASD — <kbd>E</kbd> pour interagir</p>
+      <p class="fiction"></p>
     </form>`;
+  // texts from shared/content/museum.json (inserted as text)
+  wrap.querySelector('h1')!.textContent = CONTENT.museum.name;
+  wrap.querySelector('.subtitle')!.textContent = CONTENT.museum.slogan;
+  wrap.querySelector('.fiction')!.textContent = CONTENT.museum.fictionNotice;
   ui.appendChild(wrap);
 
   const form = wrap.querySelector('form')!;

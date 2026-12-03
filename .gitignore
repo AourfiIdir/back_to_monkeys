@@ -6,3 +6,6 @@ dist/
 *.tiled-session
 cloudflared
 cloudflared*.deb
+
+# Server data (visitors…)
+server/data/

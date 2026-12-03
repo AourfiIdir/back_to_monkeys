@@ -11,7 +11,21 @@
  *   id, interact (kind or "none"), title, description, locked (doors), variant.
  */
 
-export type InteractKind = 'door' | 'painting' | 'statue' | 'display_case' | 'book' | 'terminal';
+export type InteractKind =
+  | 'door'
+  | 'painting'
+  | 'statue'
+  | 'display_case'
+  | 'book'
+  | 'terminal'
+  /** Registration counter (guichet) of a visit mode. */
+  | 'counter'
+  /** The interactive timeline wall of the hall. */
+  | 'timeline'
+  /** Information point: desk, room sign, "en préparation" sign. */
+  | 'info'
+  /** Wall screen (leaderboard…). */
+  | 'screen';
 
 export const INTERACT_KINDS: readonly InteractKind[] = [
   'door',
@@ -20,6 +34,10 @@ export const INTERACT_KINDS: readonly InteractKind[] = [
   'display_case',
   'book',
   'terminal',
+  'counter',
+  'timeline',
+  'info',
+  'screen',
 ];
 
 export interface PropDef {
@@ -45,7 +63,29 @@ export interface PropDef {
 }
 
 export const PROP_CATALOG: Record<string, PropDef> = {
-  // ---- entrance hall
+  // ---- Musée 2046: contemporary hall
+  /** Registration counters; Tiled property `mode` = "discovery" | "mission". */
+  counter_discovery: { layer: 'object', footprint: [92, 22], interact: 'counter', interactOffset: [0, 20], interactRadius: 60 },
+  counter_mission: { layer: 'object', footprint: [92, 22], interact: 'counter', interactOffset: [0, 20], interactRadius: 60 },
+  info_desk: { layer: 'object', footprint: [104, 24], interact: 'info', interactOffset: [0, 20], interactRadius: 62 },
+  timeline_wall: { layer: 'wall', interact: 'timeline', interactOffset: [0, 40], interactRadius: 96, depthOffset: 12 },
+  leaderboard_screen: { layer: 'wall', interact: 'screen', interactOffset: [0, 40], interactRadius: 60, depthOffset: 12 },
+  hall_sculpture: { layer: 'object', footprint: [58, 24], interact: 'statue', interactRadius: 66 },
+  slogan_floor: { layer: 'decal' },
+  meeting_point: { layer: 'decal' },
+  bench_modern: { layer: 'object', footprint: [62, 14] },
+  planter_modern: { layer: 'object', footprint: [26, 14] },
+  /** Frame over the 4-tile opening towards a room (wall-mounted). */
+  portal_nature: { layer: 'wall', depthOffset: 1 },
+  /** Standing room signs; Tiled property `room` = room id. */
+  totem_tech: { layer: 'object', footprint: [20, 10], interact: 'info', interactRadius: 52 },
+  totem_nature: { layer: 'object', footprint: [20, 10], interact: 'info', interactRadius: 52 },
+  totem_culture: { layer: 'object', footprint: [20, 10], interact: 'info', interactRadius: 52 },
+  totem_garden: { layer: 'object', footprint: [20, 10], interact: 'info', interactRadius: 52 },
+  /** "Salle en préparation" easel (honest placeholder until the room is furnished). */
+  sign_preparation: { layer: 'object', footprint: [34, 10], interact: 'info', interactRadius: 54 },
+
+  // ---- entrance hall (classic set, kept for reuse)
   column: { layer: 'object', footprint: [28, 14] },
   statue_central: { layer: 'object', footprint: [62, 30], interact: 'statue', interactRadius: 64 },
   reception_desk: { layer: 'object', footprint: [130, 26], interact: 'book', interactOffset: [0, 16], interactRadius: 60 },

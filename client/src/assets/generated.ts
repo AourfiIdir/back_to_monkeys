@@ -217,6 +217,102 @@ export const GENERATED_PROP_ART: Record<string, ImageAsset> = {
     "width": 152,
     "height": 80,
     "anchorY": 1
+  },
+  "counter_discovery": {
+    "url": "assets/props/counter_discovery.svg",
+    "width": 104,
+    "height": 92,
+    "anchorY": 0.9348
+  },
+  "counter_mission": {
+    "url": "assets/props/counter_mission.svg",
+    "width": 104,
+    "height": 92,
+    "anchorY": 0.9348
+  },
+  "info_desk": {
+    "url": "assets/props/info_desk.svg",
+    "width": 116,
+    "height": 84,
+    "anchorY": 0.9286
+  },
+  "timeline_wall": {
+    "url": "assets/props/timeline_wall.svg",
+    "width": 224,
+    "height": 48,
+    "anchorY": 1
+  },
+  "leaderboard_screen": {
+    "url": "assets/props/leaderboard_screen.svg",
+    "width": 148,
+    "height": 46,
+    "anchorY": 1
+  },
+  "hall_sculpture": {
+    "url": "assets/props/hall_sculpture.svg",
+    "width": 84,
+    "height": 140,
+    "anchorY": 0.9429
+  },
+  "slogan_floor": {
+    "url": "assets/props/slogan_floor.svg",
+    "width": 400,
+    "height": 34,
+    "anchorY": 1
+  },
+  "meeting_point": {
+    "url": "assets/props/meeting_point.svg",
+    "width": 104,
+    "height": 52,
+    "anchorY": 1
+  },
+  "bench_modern": {
+    "url": "assets/props/bench_modern.svg",
+    "width": 72,
+    "height": 40,
+    "anchorY": 0.9
+  },
+  "planter_modern": {
+    "url": "assets/props/planter_modern.svg",
+    "width": 44,
+    "height": 76,
+    "anchorY": 0.9211
+  },
+  "portal_nature": {
+    "url": "assets/props/portal_nature.svg",
+    "width": 156,
+    "height": 86,
+    "anchorY": 1
+  },
+  "totem_tech": {
+    "url": "assets/props/totem_tech.svg",
+    "width": 30,
+    "height": 78,
+    "anchorY": 0.9231
+  },
+  "totem_nature": {
+    "url": "assets/props/totem_nature.svg",
+    "width": 30,
+    "height": 78,
+    "anchorY": 0.9231
+  },
+  "totem_culture": {
+    "url": "assets/props/totem_culture.svg",
+    "width": 30,
+    "height": 78,
+    "anchorY": 0.9231
+  },
+  "totem_garden": {
+    "url": "assets/props/totem_garden.svg",
+    "width": 30,
+    "height": 78,
+    "anchorY": 0.9231
+  },
+  "sign_preparation": {
+    "url": "assets/props/sign_preparation.svg",
+    "width": 52,
+    "height": 74,
+    "anchorY": 0.9189
   }
 };
 
@@ -234,5 +330,5 @@ export const GENERATED_CHARACTER = {
   "accessories": 6
 } as const;
 
-export const GENERATED_FLOOR_STYLES = ["marble","checker","sandstone","parquet","stone","planks"] as const;
-export const GENERATED_WALL_STYLES = ["hall","corridor","ancient","art","science","archive"] as const;
+export const GENERATED_FLOOR_STYLES = ["terrazzo","labtile","moss","deck","ocean","culture","garden","sas"] as const;
+export const GENERATED_WALL_STYLES = ["modern","lab","foliage","station","aquarium","culture","garden","sas"] as const;

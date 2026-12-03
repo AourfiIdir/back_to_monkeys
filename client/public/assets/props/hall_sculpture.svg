@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="140" viewBox="0 0 84 140">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<ellipse cx="42" cy="131" rx="38" ry="7" fill="#000" opacity="0.3" filter="url(#soft)"/>
+<g>
+<rect x="12" y="106" width="60" height="26" rx="2" fill="#ddd3c2" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="12" y="96" width="60" height="12" rx="2" fill="#f6f2ea" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="12" y="112" width="60" height="3" fill="#C5A05B"/>
+<text x="42" y="125" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="6" font-weight="700" text-anchor="middle" fill="#142635" >2006 · 2046</text>
+<!-- hourglass frame -->
+<rect x="18" y="90" width="48" height="7" rx="2" fill="#C5A05B" stroke="#101d28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="18" y="14" width="48" height="7" rx="2" fill="#C5A05B" stroke="#101d28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="21" y1="21" x2="21" y2="90" stroke="#957637" stroke-width="2.4" stroke-linecap="round" /><line x1="63" y1="21" x2="63" y2="90" stroke="#957637" stroke-width="2.4" stroke-linecap="round" />
+<!-- glass bulbs -->
+<path d="M26 21 L58 21 Q58 44 44 55 L44 56 Q58 66 58 90 L26 90 Q26 66 40 56 L40 55 Q26 44 26 21 Z" fill="#d9f2f7" stroke="#101d28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M48 23 L56 23 Q55 42 45 53 Z" fill="#ffffff" opacity="0.5"/>
+<!-- the future (stars, top) flows into history (gold, bottom) -->
+<path d="M30 30 Q42 46 54 30 Z" fill="#7fb7e6" opacity="0.8"/>
+<circle cx="36" cy="27" r="1.2" fill="#ffffff"/><circle cx="46" cy="29" r="1.4" fill="#ffffff"/><circle cx="41" cy="34" r="1" fill="#ffffff"/>
+<line x1="42" y1="47" x2="42" y2="82" stroke="#C5A05B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/>
+<path d="M28 89 Q42 70 56 89 Z" fill="#C5A05B" />
+<path d="M34 89 Q42 78 50 89 Z" fill="#e4c98d" />
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="86" viewBox="0 0 156 86">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+
+<rect x="0" y="16" width="14" height="70" fill="#5b3a24" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="9" y="17" width="5" height="68" fill="#46301d"/>
+<path d="M2 30 Q12 36 3 44 Q12 52 3 62 Q12 70 4 80" stroke="#4d9a4f" stroke-width="2.2" fill="none"/>
+<ellipse cx="9" cy="36" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="5" cy="56" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="9" cy="72" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="0" y="16" width="14" height="70" fill="none" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="142" y="16" width="14" height="70" fill="#5b3a24" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="151" y="17" width="5" height="68" fill="#46301d"/>
+<path d="M144 30 Q154 36 145 44 Q154 52 145 62 Q154 70 146 80" stroke="#4d9a4f" stroke-width="2.2" fill="none"/>
+<ellipse cx="151" cy="36" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="147" cy="56" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="151" cy="72" rx="3.4" ry="2" fill="#5aa35a" stroke="#101d28" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="142" y="16" width="14" height="70" fill="none" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 4 L154 4 L154 20 L2 20 Z" fill="#2f6b3a" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2 16 L154 16 L154 20 L2 20 Z" fill="#24572f" />
+<rect x="36" y="6.5" width="84" height="10.5" rx="2" fill="#f6f2ea" stroke="#101d28" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="78" y="14.4" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="6.2" font-weight="700" text-anchor="middle" fill="#2f6b3a" letter-spacing="0.4">NATURE · DÉCOUVERTES</text>
+<ellipse cx="10" cy="4" rx="7" ry="4" fill="#4d9a4f" stroke="#101d28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-20 10 4)"/><ellipse cx="26" cy="6" rx="7" ry="4" fill="#5aa35a" stroke="#101d28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" transform="rotate(20 26 6)"/><ellipse cx="130" cy="4" rx="7" ry="4" fill="#4d9a4f" stroke="#101d28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-20 130 4)"/><ellipse cx="146" cy="6" rx="7" ry="4" fill="#5aa35a" stroke="#101d28" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" transform="rotate(20 146 6)"/>
+</svg>

@@ -1,38 +1,42 @@
 /**
- * Museum layout -> Tiled JSON. Everything here can be edited afterwards in Tiled:
+ * Musée 2046 layout -> Tiled JSON. Everything here can be edited afterwards in Tiled:
  * the collision layer (walls), the "rooms" layer (areas + art styles) and the
  * "objects" layer (spawns, props, lights).
+ *
+ *            ┌──────────── Nature & Grandes Découvertes ────────────┐
+ *            │  forêt (moss)  │ station (deck) │  océan (ocean)     │
+ *            └────────────────────┬──sas──┬───────────────────────────┘
+ *   ┌── Technologie ──┐       ┌───┴───────┴───┐       ┌── Culture ──┐
+ *   │   (labtile)     ├─sas───┤ Hall d'accueil ├───sas─┤ (terracotta)│
+ *   │                 │       │  (terrazzo)    │       ├────sas──────┤
+ *   │                 │       │                │       │ Jardin de   │
+ *   └─────────────────┘       └────────────────┘       │ mémoire     │
+ *                                                       └─────────────┘
+ * Rooms are empty in this version (honest "en préparation" signs): exhibits come next.
  */
 const T = 32;
-export const W = 60;
-export const H = 45;
+export const W = 70;
+export const H = 47;
 
-/** Interior areas in tiles. `wall` = style of the wall faces seen FROM this area. */
+/**
+ * Interior areas in tiles. `wall` = style of the wall faces seen FROM this area.
+ * Zones are parts of a room with their own look: their roomId is the room's.
+ */
 const AREAS = [
-  { roomId: 'ancient', title: 'Civilisations anciennes', kind: 'room', x: 2, y: 3, w: 16, h: 13, floor: 'sandstone', wall: 'ancient' },
-  { roomId: 'archive', title: 'Archives — accès restreint', kind: 'room', x: 24, y: 5, w: 12, h: 11, floor: 'planks', wall: 'archive' },
-  { roomId: 'art', title: 'Galerie des Beaux-Arts', kind: 'room', x: 42, y: 3, w: 16, h: 13, floor: 'parquet', wall: 'art' },
-  { roomId: 'gallery', title: 'Grande Galerie', kind: 'room', x: 2, y: 18, w: 56, h: 4, floor: 'checker', wall: 'corridor' },
-  { roomId: 'science', title: 'Sciences & Histoire naturelle', kind: 'room', x: 2, y: 24, w: 16, h: 17, floor: 'stone', wall: 'science' },
-  { roomId: 'hall', title: "Grand Hall d'entrée", kind: 'room', x: 22, y: 24, w: 16, h: 18, floor: 'marble', wall: 'hall' },
-  // door openings / passages (walkable, no title change)
-  { roomId: 'door-ancient', title: '', kind: 'passage', x: 9, y: 16, w: 2, h: 2, floor: 'marble', wall: 'corridor' },
-  { roomId: 'door-archive', title: '', kind: 'passage', x: 29, y: 16, w: 2, h: 2, floor: 'marble', wall: 'corridor' },
-  { roomId: 'door-art', title: '', kind: 'passage', x: 49, y: 16, w: 2, h: 2, floor: 'marble', wall: 'corridor' },
-  { roomId: 'door-science', title: '', kind: 'passage', x: 8, y: 22, w: 2, h: 2, floor: 'marble', wall: 'science' },
-  { roomId: 'door-hall', title: '', kind: 'passage', x: 28, y: 22, w: 4, h: 2, floor: 'marble', wall: 'hall' },
-  { roomId: 'passage-science-hall', title: '', kind: 'passage', x: 18, y: 32, w: 4, h: 2, floor: 'checker', wall: 'hall' },
+  { roomId: 'nature', name: 'nature', title: 'Nature & Grandes Découvertes', kind: 'room', x: 12, y: 3, w: 46, h: 17, floor: 'moss', wall: 'foliage' },
+  { roomId: 'nature', name: 'forest', title: "Forêt de l'île", kind: 'zone', x: 12, y: 3, w: 16, h: 17, floor: 'moss', wall: 'foliage' },
+  { roomId: 'nature', name: 'station', title: "Station d'observation", kind: 'zone', x: 28, y: 3, w: 14, h: 17, floor: 'deck', wall: 'station' },
+  { roomId: 'nature', name: 'ocean', title: 'Océan', kind: 'zone', x: 42, y: 3, w: 16, h: 17, floor: 'ocean', wall: 'aquarium' },
+  { roomId: 'hall', title: "Hall d'accueil", kind: 'room', x: 25, y: 24, w: 20, h: 20, floor: 'terrazzo', wall: 'modern' },
+  { roomId: 'tech', title: 'Technologie & Progrès humain', kind: 'room', x: 2, y: 24, w: 20, h: 20, floor: 'labtile', wall: 'lab' },
+  { roomId: 'culture', title: 'Renaissance & Avancées culturelles', kind: 'room', x: 48, y: 24, w: 20, h: 10, floor: 'culture', wall: 'culture' },
+  { roomId: 'garden', title: "Jardin de mémoire — L'héritage des vies", kind: 'room', x: 48, y: 36, w: 20, h: 8, floor: 'garden', wall: 'garden' },
+  // airlocks ("sas") between spaces: walkable, no title change
+  { roomId: 'sas-nature', title: '', kind: 'passage', x: 33, y: 20, w: 4, h: 4, floor: 'sas', wall: 'sas' },
+  { roomId: 'sas-tech', title: '', kind: 'passage', x: 22, y: 29, w: 3, h: 4, floor: 'sas', wall: 'sas' },
+  { roomId: 'sas-culture', title: '', kind: 'passage', x: 45, y: 29, w: 3, h: 4, floor: 'sas', wall: 'sas' },
+  { roomId: 'sas-garden', title: '', kind: 'passage', x: 56, y: 34, w: 4, h: 2, floor: 'garden', wall: 'garden' },
 ];
-
-const PAINT = ['sunset', 'sea', 'portrait', 'abstract', 'night', 'forest'];
-const PAINT_TITLES = {
-  sunset: 'Tableau — Crépuscule',
-  sea: 'Tableau — Marine',
-  portrait: 'Tableau — Portrait',
-  abstract: 'Tableau — Composition',
-  night: 'Tableau — Nocturne',
-  forest: 'Tableau — Sous-bois',
-};
 
 export function buildMap() {
   const idx = (x, y) => y * W + x;
@@ -62,126 +66,79 @@ export function buildMap() {
   const spawn = (x, y) =>
     objects.push({ id: nextId++, name: `spawn-${nextId}`, type: 'spawn', x, y, width: 0, height: 0, point: true, rotation: 0, visible: true });
 
-  // ------------------------------------------------------------ grand entrance hall
-  prop('rug', 960, 1080);
-  prop('statue_central', 960, 1040, { id: 'hall-statue', title: 'La Muse aux étoiles' });
-  for (const y of [880, 1040, 1200]) {
-    prop('column', 760, y);
-    prop('column', 1160, y);
+  // ------------------------------------------------------------ hall d'accueil (x 800..1440, y 768..1408)
+  // north wall: the timeline, the portal to Nature, the leaderboard screen
+  prop('timeline_wall', 928, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  prop('portal_nature', 1120, 768);
+  prop('leaderboard_screen', 1312, 756, { id: 'hall-leaderboard', title: 'Classements' });
+  // signposts next to each airlock (property `room` = room id in shared/content/rooms.json)
+  prop('totem_nature', 1222, 832, { id: 'totem-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
+  prop('totem_tech', 846, 916, { id: 'totem-tech', room: 'tech', title: 'Technologie & Progrès humain' });
+  prop('totem_culture', 1394, 916, { id: 'totem-culture', room: 'culture', title: 'Renaissance & Avancées culturelles' });
+  // centre: the sculpture, the two counters, the meeting point
+  prop('hall_sculpture', 1120, 1000, { id: 'hall-sculpture', title: 'Le Sablier de 2046', description: "Le haut du sablier est rempli d'étoiles, le bas de sable doré : ce que l'on imaginait est devenu ce que l'on raconte. Le futur est devenu notre histoire." });
+  prop('counter_discovery', 1000, 1148, { id: 'counter-discovery', mode: 'discovery', title: 'Guichet Discovery Tour' });
+  prop('counter_mission', 1240, 1148, { id: 'counter-mission', mode: 'mission', title: 'Guichet Mission 2046' });
+  prop('meeting_point', 1120, 1236);
+  // entrance side: welcome desk, slogan inlaid in the floor
+  prop('info_desk', 906, 1290, { id: 'hall-info', title: "Point d'accueil" });
+  prop('slogan_floor', 1120, 1402);
+  prop('bench_modern', 1334, 1262);
+  prop('bench_modern', 906, 1070);
+  prop('bench_modern', 1334, 1070);
+  for (const [x, y] of [[836, 812], [1404, 812], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
+  for (const x of [1040, 1090, 1150, 1200]) {
+    spawn(x, 1310);
+    spawn(x, 1356);
   }
-  prop('plant', 730, 800);
-  prop('plant', 1190, 800);
-  prop('bench', 820, 1262);
-  prop('bench', 1100, 1262);
-  prop('reception_desk', 960, 1300, { id: 'hall-desk', title: "Bureau d'accueil" });
-  prop('arch_4', 960, 768, { id: 'door-hall-gallery', title: 'Passage vers la Grande Galerie' });
-  for (const x of [760, 860, 1060, 1160]) prop('wall_lamp', x, 744);
-  prop('door_v', 688, 1088, { id: 'door-hall-science', title: 'Passage vers les Sciences' });
-  for (const x of [880, 930, 990, 1040]) {
-    spawn(x, 1120);
-    spawn(x, 1180);
-  }
-  light(960, 960, 280, 1);
-  for (const [x, y] of [[760, 860], [1160, 860], [760, 1200], [1160, 1200]]) light(x, y, 170, 0.8);
-  light(960, 1260, 170, 0.8);
-  light(960, 780, 130, 0.6);
+  light(1120, 1080, 320, 1, '#fff6e6');
+  light(928, 800, 150, 0.8, '#fff1d6');
+  light(1312, 800, 120, 0.7, '#fff1d6');
+  light(1000, 1160, 120, 0.7, '#e6fff4');
+  light(1240, 1160, 120, 0.7, '#ffe6ec');
+  light(906, 1300, 130, 0.7, '#fff6e6');
+  light(1120, 1370, 170, 0.8, '#fff6e6');
+  for (const [x, y] of [[860, 840], [1380, 840], [860, 1360], [1380, 1360]]) light(x, y, 120, 0.6, '#fff6e6');
 
-  // ------------------------------------------------------------ main gallery (corridor)
-  // (gap around x=850 is kept for the archive sign)
-  const corridorPaintings = [160, 448, 640, 1120, 1280, 1440, 1760];
-  corridorPaintings.forEach((x, i) => {
-    const v = PAINT[i % PAINT.length];
-    prop(`painting_${v}`, x, 564, { id: `gallery-painting-${i + 1}`, title: PAINT_TITLES[v] });
-    light(x, 600, 95, 0.75);
-  });
-  for (const x of [96, 544, 1056, 1504, 1696]) prop('wall_lamp', x, 548);
-  prop('sign_archives', 850, 540);
-  prop('arch_2', 320, 576, { id: 'door-ancient', title: 'Entrée — Civilisations anciennes' });
-  prop('arch_2', 960, 576, { id: 'door-archive', title: 'Entrée — Archives', restricted: true });
-  prop('arch_2', 1600, 576, { id: 'door-art', title: 'Entrée — Beaux-Arts' });
-  prop('plant', 92, 690);
-  prop('plant', 1828, 690);
-  prop('bench', 480, 692);
-  prop('bench', 1440, 692);
-  for (let x = 128; x <= 1800; x += 192) light(x, 650, 150, 0.7);
+  // ------------------------------------------------------------ airlocks
+  light(1120, 704, 110, 0.85, '#bfefff');
+  light(752, 992, 90, 0.85, '#bfefff');
+  light(1488, 992, 90, 0.85, '#bfefff');
+  light(1856, 1120, 90, 0.75, '#ffd9b8');
 
-  // ------------------------------------------------------------ ancient civilizations
-  for (const x of [160, 320, 480]) prop('hieroglyph_panel', x, 88, { id: `ancient-panel-${x}`, title: 'Fresque hiéroglyphique' });
-  for (const x of [240, 400]) prop('wall_lamp', x, 68);
-  prop('sarcophagus', 160, 340, { id: 'ancient-sarcophagus-1', title: 'Sarcophage doré' });
-  prop('sarcophagus', 480, 340, { id: 'ancient-sarcophagus-2', title: 'Sarcophage peint' });
-  prop('obelisk', 240, 220);
-  prop('obelisk', 400, 220);
-  prop('guardian_statue', 320, 250, { id: 'ancient-guardian', title: 'Gardien de pierre' });
-  prop('display_case_mask', 320, 420, { id: 'ancient-mask', title: 'Masque cérémoniel' });
-  for (const [x, y] of [[92, 150], [548, 150], [92, 496], [548, 496]]) prop('urn', x, y);
-  light(320, 300, 240, 0.9);
-  light(160, 170, 140, 0.7);
-  light(480, 170, 140, 0.7);
-  light(320, 440, 130, 0.75);
-  light(160, 300, 110, 0.55);
-  light(480, 300, 110, 0.55);
+  // ------------------------------------------------------------ technologie & progrès humain (x 64..704, y 768..1408)
+  prop('sign_preparation', 384, 1088, { id: 'prep-tech', room: 'tech', title: 'Technologie & Progrès humain' });
+  light(384, 1088, 300, 0.95, '#e6f3ff');
+  for (const [x, y] of [[180, 860], [590, 860], [180, 1320], [590, 1320]]) light(x, y, 150, 0.6, '#d8f7ee');
 
-  // ------------------------------------------------------------ restricted archive
-  for (const x of [816, 896, 1024, 1104]) prop('bookshelf', x, 182, { id: `archive-shelf-${x}`, title: 'Étagère de registres' });
-  prop('cabinet', 790, 300);
-  prop('cabinet', 790, 380);
-  prop('cabinet', 1130, 300);
-  prop('desk_book', 960, 330, { id: 'archive-ledger', title: 'Registre des acquisitions' });
-  prop('display_case_orb', 870, 452, { id: 'archive-orb', title: 'Objet non identifié' });
-  prop('terminal', 1110, 452, { id: 'archive-terminal', title: "Terminal d'archives" });
-  light(960, 320, 170, 0.7);
-  light(870, 440, 110, 0.75, '#9fe0ff');
-  light(1110, 440, 90, 0.6, '#8ff0c0');
-  light(840, 230, 100, 0.45);
+  // ------------------------------------------------------------ nature & grandes découvertes (x 384..1856, y 96..640)
+  prop('sign_preparation', 1120, 420, { id: 'prep-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
+  light(640, 370, 260, 0.85, '#cfe8a8');
+  light(500, 200, 140, 0.55, '#e8f5c0');
+  light(780, 540, 140, 0.55, '#e8f5c0');
+  light(1120, 370, 230, 0.9, '#fff1d6');
+  light(1600, 370, 260, 0.85, '#7cc6ff');
+  light(1460, 200, 140, 0.55, '#a9dcff');
+  light(1740, 540, 140, 0.55, '#a9dcff');
 
-  // ------------------------------------------------------------ fine art gallery
-  [1408, 1536, 1664, 1792].forEach((x, i) => {
-    const v = PAINT[(i + 2) % PAINT.length];
-    prop(`painting_${v}`, x, 84, { id: `art-painting-${i + 1}`, title: PAINT_TITLES[v] });
-    light(x, 124, 95, 0.9);
-  });
-  prop('bust', 1440, 300, { id: 'art-bust-1', title: 'Buste — Le Penseur souriant' });
-  prop('bust', 1760, 300, { id: 'art-bust-2', title: 'Buste — La Rêveuse' });
-  prop('bench', 1600, 262);
-  prop('bench', 1600, 380);
-  prop('display_case_vase', 1440, 452, { id: 'art-vase', title: 'Vase émaillé' });
-  prop('display_case_mask', 1760, 452, { id: 'art-mask', title: 'Masque doré' });
-  prop('plant', 1372, 300);
-  prop('plant', 1828, 300);
-  light(1600, 320, 230, 0.85);
-  light(1440, 300, 100, 0.6);
-  light(1760, 300, 100, 0.6);
-  light(1440, 450, 100, 0.6);
-  light(1760, 450, 100, 0.6);
+  // ------------------------------------------------------------ renaissance & avancées culturelles (x 1536..2176, y 768..1088)
+  prop('sign_preparation', 1856, 960, { id: 'prep-culture', room: 'culture', title: 'Renaissance & Avancées culturelles' });
+  prop('totem_garden', 1950, 1078, { id: 'totem-garden', room: 'garden', title: "L'héritage des vies" });
+  light(1856, 928, 260, 0.9, '#ffcf8a');
+  light(1640, 880, 150, 0.6, '#ffd9a8');
+  light(2070, 880, 150, 0.6, '#ffd9a8');
 
-  // ------------------------------------------------------------ science & natural history
-  prop('painting_forest', 160, 756, { id: 'science-painting-1', title: 'Planche botanique' });
-  prop('painting_night', 480, 756, { id: 'science-painting-2', title: 'Carte du ciel' });
-  prop('arch_2', 288, 768, { id: 'door-science', title: 'Entrée — Sciences' });
-  prop('dino_skeleton', 320, 1010, { id: 'science-skeleton', title: 'Squelette de sauropode' });
-  prop('display_case_fossil', 130, 868, { id: 'science-fossil-1', title: 'Ammonite fossile' });
-  prop('display_case_fossil', 510, 868, { id: 'science-fossil-2', title: 'Fossile spiralé' });
-  prop('lab_table', 180, 1180);
-  prop('lab_table', 460, 1180);
-  prop('globe', 100, 1290);
-  prop('telescope', 540, 1290);
-  prop('terminal', 320, 1290, { id: 'science-terminal', title: 'Borne interactive' });
-  light(320, 960, 270, 0.95);
-  light(130, 860, 110, 0.7);
-  light(510, 860, 110, 0.7);
-  light(180, 1180, 130, 0.65);
-  light(460, 1180, 130, 0.65);
-  light(320, 1280, 110, 0.6, '#8ff0c0');
-  light(160, 800, 100, 0.6);
-  light(480, 800, 100, 0.6);
-  light(640, 1056, 110, 0.6);
+  // ------------------------------------------------------------ jardin de mémoire (x 1536..2176, y 1152..1408)
+  prop('sign_preparation', 1856, 1300, { id: 'prep-garden', room: 'garden', title: "Jardin de mémoire — L'héritage des vies" });
+  light(1856, 1280, 260, 0.85, '#ffd9b8');
+  light(1640, 1290, 140, 0.55, '#f3e6ff');
+  light(2070, 1290, 140, 0.55, '#f3e6ff');
 
   // ------------------------------------------------------------ layers
   const collision = solid.map((s) => (s ? 1 : 0));
   const rooms = AREAS.map((a) => ({
     id: nextId++,
-    name: a.roomId,
+    name: a.name ?? a.roomId,
     type: a.kind,
     x: a.x * T,
     y: a.y * T,

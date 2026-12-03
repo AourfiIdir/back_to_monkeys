@@ -1,6 +1,7 @@
 /**
  * Minimal, immersive HUD in HTML (accessible, selectable text):
- * room title, interaction prompt, minimap (M), inventory (I), help (H), reading panel.
+ * room title, interaction prompt, minimap (M), inventory (I), help (H), reading panel,
+ * and one full-screen "modal" slot (introduction, timeline…).
  */
 import type { InteractKind, RoomArea } from '@museum/shared';
 import type { Interactable } from '../world/PropLayer';
@@ -12,6 +13,10 @@ export const KIND_VERB: Record<InteractKind, string> = {
   display_case: 'Examiner la vitrine',
   book: 'Consulter',
   terminal: 'Utiliser',
+  counter: "S'adresser au",
+  timeline: 'Parcourir',
+  info: 'Lire',
+  screen: 'Regarder',
 };
 
 export const KIND_LABEL: Record<InteractKind, string> = {
@@ -21,16 +26,51 @@ export const KIND_LABEL: Record<InteractKind, string> = {
   display_case: 'Vitrine',
   book: 'Document',
   terminal: 'Terminal',
+  counter: 'Guichet',
+  timeline: 'Frise',
+  info: 'Information',
+  screen: 'Écran',
 };
 
+/** Minimap colour of each floor style (see tools/art/surfaces.mjs). */
 const FLOOR_COLORS: Record<string, string> = {
-  marble: '#d9ccb0',
-  checker: '#b9ab8e',
-  sandstone: '#c9a774',
-  parquet: '#8a5c3b',
-  stone: '#6f8b84',
-  planks: '#56402e',
+  terrazzo: '#e6ddd0',
+  labtile: '#dfe9ea',
+  moss: '#5f8a45',
+  deck: '#9a7048',
+  ocean: '#2a7396',
+  culture: '#c27a4a',
+  garden: '#8fb46e',
+  sas: '#b9d3dc',
 };
+
+export interface PanelAction {
+  label: string;
+  onClick: () => void;
+}
+
+/** Content of the reading panel. Every string is inserted as text (never as HTML). */
+export interface PanelContent {
+  title: string;
+  subtitle?: string;
+  /** Plain text; line breaks are kept. */
+  body: string;
+  /** Bullet points under the body. */
+  list?: string[];
+  /** Highlighted note (e.g. "not open yet"). */
+  note?: string;
+  /** Buttons next to "Fermer"; clicking one closes the panel first. */
+  actions?: PanelAction[];
+}
+
+/** A full-screen HTML overlay owned by the HUD (only one at a time). */
+export interface ModalOptions {
+  /** Keys while the modal is open; return true if handled. Escape closes by default. */
+  onKey?: (e: KeyboardEvent) => boolean;
+  /** Element to focus first. */
+  focus?: HTMLElement;
+  onClose?: () => void;
+}
 
 export interface MinimapDot {
   x: number;
@@ -60,10 +100,17 @@ export class Hud {
   private panelTitle: HTMLElement;
   private panelSub: HTMLElement;
   private panelBody: HTMLElement;
+  private panelList: HTMLUListElement;
+  private panelNote: HTMLElement;
+  private panelActions: HTMLElement;
+  private modal: { el: HTMLElement; opts: ModalOptions } | null = null;
   private lastFocus: Element | null = null;
   private items: InventoryItem[] = [];
   private scale: number;
+  /** Called when the panel or the modal closes (the game gives movement back). */
   onPanelClosed: () => void = () => {};
+  /** "Revoir l'introduction" in the help box. */
+  onReplayIntro: () => void = () => {};
 
   constructor(
     private rooms: RoomArea[],
@@ -102,7 +149,12 @@ export class Hud {
         <dt>I</dt><dd>Inventaire</dd>
         <dt>L</dt><dd>Éclairage d'ambiance</dd>
         <dt>H</dt><dd>Aide</dd>
-      </dl></div>`);
+      </dl>
+      <button type="button" class="hud-help-intro">Revoir l'introduction</button></div>`);
+    this.helpEl.querySelector('.hud-help-intro')!.addEventListener('click', () => {
+      this.helpEl.hidden = true;
+      this.onReplayIntro();
+    });
     el(`<button class="hud-help-btn" type="button" aria-label="Aide (H)">?</button>`).addEventListener('click', () =>
       this.toggleHelp(),
     );
@@ -112,11 +164,17 @@ export class Hud {
         <p class="panel-sub"></p>
         <h2 id="panel-title" class="panel-title"></h2>
         <div class="panel-body"></div>
-        <button type="button" class="panel-close">Fermer <kbd>Échap</kbd></button>
+        <ul class="panel-list" hidden></ul>
+        <p class="panel-note" hidden></p>
+        <div class="panel-buttons"><span class="panel-actions"></span>
+          <button type="button" class="panel-close">Fermer <kbd>Échap</kbd></button></div>
       </section></div>`);
     this.panelTitle = this.panelEl.querySelector('.panel-title')!;
     this.panelSub = this.panelEl.querySelector('.panel-sub')!;
     this.panelBody = this.panelEl.querySelector('.panel-body')!;
+    this.panelList = this.panelEl.querySelector('.panel-list')!;
+    this.panelNote = this.panelEl.querySelector('.panel-note')!;
+    this.panelActions = this.panelEl.querySelector('.panel-actions')!;
     this.panelEl.querySelector('.panel-close')!.addEventListener('click', () => this.closePanel());
     this.panelEl.addEventListener('click', (e) => {
       if (e.target === this.panelEl) this.closePanel();
@@ -124,9 +182,15 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ room title
-  showRoom(title: string): void {
-    this.mapRoomEl.textContent = title;
+  /** Big title on entering a room; `sub` = the zone inside it (e.g. "Océan"). */
+  showRoom(title: string, sub?: string): void {
+    this.mapRoomEl.textContent = sub ? `${title} · ${sub}` : title;
     this.roomEl.textContent = title;
+    if (sub) {
+      const small = document.createElement('small');
+      small.textContent = sub;
+      this.roomEl.appendChild(small);
+    }
     this.roomEl.classList.remove('show');
     void this.roomEl.offsetWidth; // restart the animation
     this.roomEl.classList.add('show');
@@ -148,24 +212,90 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ panel
+  /** True while the reading panel or a modal is open (movement is paused). */
   get panelOpen(): boolean {
-    return !this.panelEl.hidden;
+    return !this.panelEl.hidden || this.modal !== null;
   }
 
-  openPanel(c: { title: string; subtitle?: string; body: string }): void {
-    this.lastFocus = document.activeElement;
+  openPanel(c: PanelContent): void {
+    this.closeModal(false);
+    if (this.panelEl.hidden) this.lastFocus = document.activeElement;
     this.panelTitle.textContent = c.title;
     this.panelSub.textContent = c.subtitle ?? '';
     this.panelBody.textContent = c.body;
+    this.panelList.replaceChildren(
+      ...(c.list ?? []).map((t) => {
+        const li = document.createElement('li');
+        li.textContent = t;
+        return li;
+      }),
+    );
+    this.panelList.hidden = !c.list?.length;
+    this.panelNote.textContent = c.note ?? '';
+    this.panelNote.hidden = !c.note;
+    this.panelActions.replaceChildren(
+      ...(c.actions ?? []).map((a) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'panel-action';
+        b.textContent = a.label;
+        b.addEventListener('click', () => {
+          this.closePanel(false);
+          a.onClick();
+          if (!this.panelOpen) this.onPanelClosed();
+        });
+        return b;
+      }),
+    );
     this.panelEl.hidden = false;
-    (this.panelEl.querySelector('.panel-close') as HTMLButtonElement).focus();
+    (this.panelEl.querySelector('.panel-action, .panel-close') as HTMLButtonElement).focus();
   }
 
-  closePanel(): void {
+  /** `notify` = false when another panel/modal opens right after (movement stays paused). */
+  closePanel(notify = true): void {
     if (this.panelEl.hidden) return;
     this.panelEl.hidden = true;
-    (this.lastFocus as HTMLElement | null)?.blur?.();
-    this.onPanelClosed();
+    if (notify) {
+      (this.lastFocus as HTMLElement | null)?.blur?.();
+      this.onPanelClosed();
+    }
+  }
+
+  // ------------------------------------------------------------ modal (intro, timeline…)
+  openModal(el: HTMLElement, opts: ModalOptions = {}): void {
+    this.closePanel(false);
+    this.closeModal(false);
+    document.getElementById('ui')!.appendChild(el);
+    this.modal = { el, opts };
+    (opts.focus ?? el).focus();
+  }
+
+  closeModal(notify = true): void {
+    const m = this.modal;
+    if (!m) return;
+    this.modal = null;
+    m.el.remove();
+    m.opts.onClose?.();
+    if (notify) this.onPanelClosed();
+  }
+
+  /** Keyboard while the panel or a modal is open. Returns true if the key was used. */
+  handleKey(e: KeyboardEvent): boolean {
+    const key = e.key.toLowerCase();
+    const onButton = (e.target as HTMLElement | null)?.tagName === 'BUTTON';
+    if (this.modal) {
+      if (this.modal.opts.onKey?.(e)) return true;
+      if (key === 'escape') {
+        this.closeModal();
+        return true;
+      }
+      return false;
+    }
+    if (key === 'escape' || key === 'e' || (key === 'enter' && !onButton)) {
+      this.closePanel();
+      return true;
+    }
+    return false;
   }
 
   // ------------------------------------------------------------ toggles

@@ -1,0 +1,45 @@
+{
+  "_note": "Salles du musée. `id` doit correspondre au roomId de la carte (shared/maps/museum.tmj). status : open | preparation.",
+  "rooms": [
+    {
+      "id": "hall",
+      "title": "Hall d'accueil",
+      "tagline": "Le futur est devenu notre histoire.",
+      "description": "Le point de départ de la visite : la frise du futur, l'accueil et les deux guichets.",
+      "zones": [],
+      "status": "open"
+    },
+    {
+      "id": "tech",
+      "title": "Technologie & Progrès humain",
+      "tagline": "Un laboratoire où l'on répare, rêve, écoute et se souvient.",
+      "description": "Quatre inventions nées entre 2031 et 2041 : BioPrint 24, DreamVision, Animalink et MemoTaste. Chacune s'appuie sur la précédente, et chacune soulève ses propres questions.",
+      "zones": ["BioPrint 24", "DreamVision", "Animalink", "MemoTaste"],
+      "status": "preparation"
+    },
+    {
+      "id": "nature",
+      "title": "Nature & Grandes Découvertes",
+      "tagline": "Une expédition, de la forêt aux grands fonds.",
+      "description": "Le retour du dodo en 2037, des hybrides nés sans intervention humaine, et une créature géante sous le triangle des Bermudes.",
+      "zones": ["Forêt de l'île", "Station d'observation", "Océan"],
+      "status": "preparation"
+    },
+    {
+      "id": "culture",
+      "title": "Renaissance & Avancées culturelles",
+      "tagline": "Une maison des cultures, des langues retrouvées à la Miaou-Pop.",
+      "description": "Des langues et des traditions qui renaissent, et un genre musical inattendu né sur les réseaux.",
+      "zones": ["Langues et traditions", "Scène Miaou-Pop"],
+      "status": "preparation"
+    },
+    {
+      "id": "garden",
+      "title": "Jardin de mémoire — L'héritage des vies",
+      "tagline": "Un jardin calme, au bout de la maison des cultures.",
+      "description": "Un lieu calme où l'on découvre des vies, et les projets qu'elles ont laissés à poursuivre. « Une vie peut s'achever, sans que les idées, les rêves et les projets qu'elle a portés disparaissent avec elle. »",
+      "zones": [],
+      "status": "preparation"
+    }
+  ]
+}

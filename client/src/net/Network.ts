@@ -5,8 +5,12 @@ import type {
   JoinResult,
   PlayerInfo,
   ServerToClientEvents,
+  VisitorInfo,
   Welcome,
 } from '@museum/shared';
+
+/** localStorage key of the anonymous visitor token (issued by the server). */
+const TOKEN_KEY = 'musee.visitor';
 
 export type GameSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -18,6 +22,8 @@ export type GameSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 export class Network {
   readonly socket: GameSocket;
   private nickname = '';
+  /** This browser's anonymous visitor identity (set after the first join). */
+  visitor: VisitorInfo | null = null;
   /** Everyone currently in the museum (kept up to date even while scenes load). */
   readonly players = new Map<string, PlayerInfo>();
   /** Called with fresh state after every (re)join. */
@@ -69,9 +75,11 @@ export class Network {
   private async emitJoin(): Promise<JoinResult> {
     const res = await this.socket
       .timeout(5000)
-      .emitWithAck('join', { nickname: this.nickname })
+      .emitWithAck('join', { nickname: this.nickname, token: readToken() })
       .catch((): JoinResult => ({ ok: false, error: 'Pas de réponse du serveur.' }));
     if (res.ok) {
+      this.visitor = res.welcome.visitor ?? null; // (older servers send no visitor)
+      if (this.visitor) writeToken(this.visitor.token);
       this.players.clear();
       for (const p of res.welcome.players) this.players.set(p.id, p);
     }
@@ -80,5 +88,21 @@ export class Network {
 
   sendInputs(cmds: InputCommand[]): void {
     if (this.socket.connected && cmds.length > 0) this.socket.emit('input', cmds);
+  }
+}
+
+function readToken(): string | undefined {
+  try {
+    return localStorage.getItem(TOKEN_KEY) ?? undefined;
+  } catch {
+    return undefined; // storage blocked (private mode…): anonymous each time
+  }
+}
+
+function writeToken(token: string): void {
+  try {
+    localStorage.setItem(TOKEN_KEY, token);
+  } catch {
+    /* storage blocked */
   }
 }

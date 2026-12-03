@@ -87,7 +87,12 @@ export interface SpawnPoint {
 export interface RoomArea {
   roomId: string;
   title: string;
-  kind: 'room' | 'passage';
+  /**
+   * room    = a named room (its title is shown on entry)
+   * zone    = a part of a room with its own floor/wall style (e.g. the ocean in Nature)
+   * passage = door opening / short corridor between rooms
+   */
+  kind: 'room' | 'passage' | 'zone';
   /** Art style keys (see manifest floors / walls). */
   floor: string;
   wall: string;
@@ -154,13 +159,13 @@ export function getSpawnPoints(map: TiledMap): SpawnPoint[] {
 export function getRooms(map: TiledMap): RoomArea[] {
   const objs = getObjectLayer(map, 'rooms')?.objects ?? [];
   return objs
-    .filter((o) => o.type === 'room' || o.type === 'passage')
+    .filter((o) => o.type === 'room' || o.type === 'passage' || o.type === 'zone')
     .map((o) => ({
       roomId: getProp(o, 'roomId', o.name),
       title: getProp(o, 'title', o.name),
-      kind: o.type as 'room' | 'passage',
-      floor: getProp(o, 'floor', 'marble'),
-      wall: getProp(o, 'wall', 'hall'),
+      kind: o.type as RoomArea['kind'],
+      floor: getProp(o, 'floor', 'terrazzo'),
+      wall: getProp(o, 'wall', 'modern'),
       x: o.x,
       y: o.y,
       width: o.width,
@@ -177,6 +182,15 @@ export function roomAt(rooms: RoomArea[], x: number, y: number): RoomArea | unde
     }
   }
   return best;
+}
+
+/** Smallest area of one kind containing the point (e.g. the room you are in, ignoring zones). */
+export function areaAt(rooms: RoomArea[], x: number, y: number, kind: RoomArea['kind']): RoomArea | undefined {
+  return roomAt(
+    rooms.filter((r) => r.kind === kind),
+    x,
+    y,
+  );
 }
 
 export function getPlacedProps(map: TiledMap): PlacedProp[] {

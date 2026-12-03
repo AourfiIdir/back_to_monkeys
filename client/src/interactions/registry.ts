@@ -8,13 +8,20 @@
  *
  * Handlers registered for an object id run first, then those for its kind.
  * Return true to say "handled" (the default panel is then not shown).
+ * The Musée 2046 hall itself is wired this way: see interactions/museum.ts.
  */
-import type { InteractKind } from '@museum/shared';
+import { INTERACT_KINDS, type InteractKind } from '@museum/shared';
+import type { PanelContent } from '../ui/Hud';
 import type { Interactable } from '../world/PropLayer';
 
 export interface InteractionContext {
-  openPanel(content: { title: string; subtitle?: string; body: string }): void;
+  /** Reading panel: title, subtitle, body, optional bullet list, note and action buttons. */
+  openPanel(content: PanelContent): void;
   closePanel(): void;
+  /** The hall's interactive timeline ("La frise du futur"). */
+  openTimeline(): void;
+  /** Replays the narrative introduction. */
+  openIntro(): void;
   /** Optional inventory (hidden until used). */
   inventory: {
     add(item: { id: string; name: string; icon?: string }): void;
@@ -30,8 +37,8 @@ const byKind = new Map<InteractKind, InteractionHandler[]>();
 const focusListeners: ((item: Interactable | null) => void)[] = [];
 
 export function onInteract(idOrKind: string, handler: InteractionHandler): () => void {
-  const kinds: string[] = ['door', 'painting', 'statue', 'display_case', 'book', 'terminal'];
-  const map = (kinds.includes(idOrKind) ? byKind : byId) as Map<string, InteractionHandler[]>;
+  const isKind = (INTERACT_KINDS as readonly string[]).includes(idOrKind);
+  const map = (isKind ? byKind : byId) as Map<string, InteractionHandler[]>;
   const list = map.get(idOrKind) ?? [];
   list.push(handler);
   map.set(idOrKind, list);

@@ -7,7 +7,9 @@ import {
   MAX_PLAYERS,
   SERVER_PORT,
   TICK_RATE,
+  CONTENT,
   sanitizeNickname,
+  validateContent,
   type ClientToServerEvents,
   type ServerToClientEvents,
   type TiledMap,
@@ -15,6 +17,7 @@ import {
 import { GameWorld } from './game';
 import { log } from './logger';
 import { createStaticHandler } from './static';
+import { VisitorStore } from './visitors';
 
 // Optional .env (Node 22+ built-in loader; missing file is fine)
 try {
@@ -30,14 +33,22 @@ const PORT = Number(process.env.PORT) || SERVER_PORT;
 const MAP_PATH = fileURLToPath(new URL('../../shared/maps/museum.tmj', import.meta.url));
 const CLIENT_DIST = process.env.CLIENT_DIST ?? fileURLToPath(new URL('../../client/dist', import.meta.url));
 
+const DATA_DIR = process.env.DATA_DIR ?? fileURLToPath(new URL('../data', import.meta.url));
+
 const map = JSON.parse(readFileSync(MAP_PATH, 'utf8')) as TiledMap;
 const world = new GameWorld(map);
+const visitors = new VisitorStore(DATA_DIR);
+
+// Content edited by the narrative team: report problems loudly, but keep serving.
+const contentErrors = validateContent();
+if (contentErrors.length > 0) log.error('content has problems (npm run content:check)', { errors: contentErrors });
+else log.info('content ok', { rooms: CONTENT.rooms.length, timeline: CONTENT.timeline.length });
 const serveStatic = createStaticHandler(CLIENT_DIST);
 
 const http = createServer((req, res) => {
   if (req.url === '/health') {
     res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ ok: true, players: world.players.size, tick: world.tick }));
+    res.end(JSON.stringify({ ok: true, players: world.players.size, tick: world.tick, visitors: visitors.size }));
     return;
   }
   serveStatic(req, res);
@@ -65,12 +76,13 @@ io.on('connection', (socket) => {
       const nickname = sanitizeNickname((req as { nickname?: unknown } | undefined)?.nickname);
       if (!nickname) return ack({ ok: false, error: 'Pseudo invalide (2 à 16 lettres ou chiffres).' });
 
+      const visitor = visitors.identify((req as { token?: unknown } | undefined)?.token, nickname);
       const player = world.addPlayer(socket.id, nickname);
       joined = true;
       socket.join(ROOM);
       socket.to(ROOM).emit('playerJoined', { id: player.id, nickname: player.nickname, color: player.color, look: player.look });
-      ack({ ok: true, welcome: { id: socket.id, players: world.infos(), snapshot: world.snapshot() } });
-      log.info('player joined', { id: socket.id, nickname, addr, players: world.players.size });
+      ack({ ok: true, welcome: { id: socket.id, players: world.infos(), snapshot: world.snapshot(), visitor } });
+      log.info('player joined', { id: socket.id, visitor: visitor.id, returning: visitor.returning, nickname, addr, players: world.players.size });
     } catch (err) {
       log.error('join failed', { sid: socket.id, err });
     }
@@ -134,6 +146,7 @@ http.listen(PORT, '0.0.0.0', () => {
 
 function shutdown(signal: string): void {
   log.info('shutting down', { signal });
+  visitors.saveNow();
   io.close();
   http.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 2000).unref();

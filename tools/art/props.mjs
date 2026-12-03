@@ -4,6 +4,7 @@
  * the floor (its footprint bottom). The game anchors the art at (0.5, base / h).
  */
 import { C, svg, stroke, shadow, box, orect, oell, opath, rect, ell, path, line, rng } from './common.mjs';
+import { PROPS_2046 } from './props-2046.mjs';
 
 const P = {};
 
@@ -399,6 +400,8 @@ P.arch_2 = arch(64, false);
 P.arch_2_locked = arch(64, true);
 P.arch_4 = arch(128, false);
 P.arch_4_locked = arch(128, true);
+
+Object.assign(P, PROPS_2046);
 
 export function propFiles() {
   const files = {};

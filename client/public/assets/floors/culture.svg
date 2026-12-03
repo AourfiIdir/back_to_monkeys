@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<rect x="0" y="0" width="32" height="32" fill="#b6643e"/>
+<path d="M0 3 L3 0 M29 0 L32 3 M0 29 L3 32 M29 32 L32 29" stroke="#d9b27e" stroke-width="1.1" opacity="0.8"/>
+<path d="M16 7 L25 16 L16 25 L7 16 Z" fill="#dcb782" stroke="#8c4a2a" stroke-width="0.8"/>
+<path d="M16 11.5 L20.5 16 L16 20.5 L11.5 16 Z" fill="#3b4c86"/><rect x="32" y="0" width="32" height="32" fill="#ab5e39"/>
+<path d="M32 3 L35 0 M61 0 L64 3 M32 29 L35 32 M61 32 L64 29" stroke="#d9b27e" stroke-width="1.1" opacity="0.8"/><rect x="0" y="32" width="32" height="32" fill="#ab5e39"/>
+<path d="M0 35 L3 32 M29 32 L32 35 M0 61 L3 64 M29 64 L32 61" stroke="#d9b27e" stroke-width="1.1" opacity="0.8"/><rect x="32" y="32" width="32" height="32" fill="#b6643e"/>
+<path d="M32 35 L35 32 M61 32 L64 35 M32 61 L35 64 M61 64 L64 61" stroke="#d9b27e" stroke-width="1.1" opacity="0.8"/>
+<path d="M48 39 L57 48 L48 57 L39 48 Z" fill="#dcb782" stroke="#8c4a2a" stroke-width="0.8"/>
+<path d="M48 43.5 L52.5 48 L48 52.5 L43.5 48 Z" fill="#3b4c86"/>
+<path d="M0 0.5 H64 M0.5 0 V64 M0 32 H64 M32 0 V64" stroke="#8c4a2a" stroke-width="1"/>
+</svg>

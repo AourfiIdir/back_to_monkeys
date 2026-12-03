@@ -1,0 +1,100 @@
+{
+  "_note": "Frise du futur (mur du hall). Proposition à valider : seules 2037 (dodo) et 2046 (ouverture) viennent du brief. `room` = id d'une salle de rooms.json ; `link` est facultatif. Garder l'ordre chronologique.",
+  "events": [
+    {
+      "year": "2020–2029",
+      "title": "L'essor de l'IA, et ses dérives",
+      "text": "L'IA se répand partout. Suivent les suppressions d'emplois, la dépendance technologique, les dérives éthiques et les usages abusifs.",
+      "room": "hall",
+      "link": "Point de départ du récit"
+    },
+    {
+      "year": "2030",
+      "title": "La prise de conscience",
+      "text": "Une volonté collective s'impose : l'IA doit aider l'intelligence humaine, pas la remplacer. De nouveaux métiers et de nouvelles disciplines apparaissent.",
+      "room": "hall",
+      "link": "Cadre de toutes les inventions suivantes"
+    },
+    {
+      "year": "2031",
+      "title": "BioPrint 24",
+      "text": "Un premier organe fonctionnel est imprimé en 24 heures à partir des cellules souches du patient, puis greffé.",
+      "room": "tech",
+      "link": "Mène à MemoTaste"
+    },
+    {
+      "year": "2033",
+      "title": "DreamVision",
+      "text": "Un casque neuronal reconstitue pour la première fois un rêve sous forme de vidéo.",
+      "room": "tech",
+      "link": "Mène à Animalink et à MemoTaste ; ouvre le débat sur l'intimité mentale"
+    },
+    {
+      "year": "2034",
+      "title": "La renaissance des langues",
+      "text": "Un jeu vidéo écrit dans une langue disparue devient un succès mondial. Langues anciennes et menacées, traditions et savoir-faire reviennent.",
+      "room": "culture"
+    },
+    {
+      "year": "2035",
+      "title": "Animalink",
+      "text": "Grâce à un implant, un humain et un animal échangent pour la première fois dans les deux sens.",
+      "room": "tech",
+      "link": "Issu du décodage neuronal de DreamVision"
+    },
+    {
+      "year": "2036",
+      "title": "Les débuts de la Miaou-Pop",
+      "text": "Des groupes virtuels de chats conquièrent les réseaux sociaux.",
+      "room": "culture"
+    },
+    {
+      "year": "2037",
+      "title": "Le retour du dodo",
+      "text": "Des ornithologues découvrent une population de dodos, une espèce que l'on croyait éteinte depuis la fin du XVIIe siècle.",
+      "room": "nature",
+      "link": "Animalink aide à comprendre les besoins de l'espèce"
+    },
+    {
+      "year": "2039",
+      "title": "La Miaou-Pop sur scène",
+      "text": "Premières performances qui réunissent chats, musiciens et interprétation comportementale. Des agences et une charte de bien-être animal encadrent le mouvement.",
+      "room": "culture",
+      "link": "Utilise l'interprétation comportementale d'Animalink"
+    },
+    {
+      "year": "2040",
+      "title": "Les hybrides naturels",
+      "text": "Des espèces compatibles donnent naissance, sans intervention humaine, à des hybrides jusque-là inconnus.",
+      "room": "nature",
+      "link": "Relance les débats sur l'exploitation et la protection du vivant"
+    },
+    {
+      "year": "2041",
+      "title": "MemoTaste",
+      "text": "Une recette familiale oubliée est reconstituée pour la première fois à partir des souvenirs d'une personne.",
+      "room": "tech",
+      "link": "Combine DreamVision et BioPrint 24"
+    },
+    {
+      "year": "2043",
+      "title": "Le mystère des Bermudes",
+      "text": "De nouveaux sonars révèlent une créature marine gigantesque sous le triangle des Bermudes.",
+      "room": "nature",
+      "link": "Rendu possible par de nouvelles technologies d'observation sous-marine"
+    },
+    {
+      "year": "2044",
+      "title": "L'héritage des vies",
+      "text": "Les premiers écrans commémoratifs racontent des vies et transmettent leurs projets inachevés.",
+      "room": "garden",
+      "link": "Règles de consentement héritées des débats sur DreamVision"
+    },
+    {
+      "year": "2046",
+      "title": "Ouverture du Musée 2046",
+      "text": "Le futur est devenu notre histoire.",
+      "room": "hall"
+    }
+  ]
+}

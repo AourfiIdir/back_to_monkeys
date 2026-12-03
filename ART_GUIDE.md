@@ -39,20 +39,24 @@ To reload, refresh the browser (`npm run dev` hot-reloads).
 
 64×64, must tile seamlessly in both directions. Current styles:
 
+Each space has its own palette and material (Musée 2046, "fully distinct rooms"):
+
 | Style | Used for |
 |---|---|
-| `marble` | hall |
-| `checker` | gallery corridor, passages |
-| `sandstone` | ancient civilisations |
-| `parquet` | fine art |
-| `stone` | science |
-| `planks` | archive |
+| `terrazzo` | hall d'accueil (warm pale terrazzo, brass joints) |
+| `labtile` | Technologie & Progrès humain (clean lab tiles, mint studs) |
+| `moss` | Nature, forest zone |
+| `deck` | Nature, observation station zone (boardwalk) |
+| `ocean` | Nature, ocean zone (deep blue, caustics) |
+| `culture` | Renaissance & Avancées culturelles (terracotta, geometric inlays) |
+| `garden` | Jardin de mémoire — L'héritage des vies (grass, stepping stones) |
+| `sas` | airlocks between spaces |
 
-To add a style, add the file and use its name in the map.
+To add a style, add the file and use its name in the map. For the generated placeholders, edit `tools/art/surfaces.mjs`; the floor and wall lists in `generated.ts` follow it.
 
 ## 2. Walls: `assets/walls/`
 
-- **`<style>.svg`, the wall face:** 32 wide × 64 tall (two tiles high), tiles **horizontally**. The top edge meets the wall top; the bottom edge meets the floor. Current styles: `hall`, `corridor`, `ancient`, `art`, `science`, `archive`.
+- **`<style>.svg`, the wall face:** 32 wide × 64 tall (two tiles high), tiles **horizontally**. The top edge meets the wall top; the bottom edge meets the floor. Current styles: `modern` (hall), `lab`, `foliage` (forest), `station`, `aquarium` (ocean), `culture`, `garden`, `sas`.
 - **`cap.svg`, the wall top seen from above:** 32×32, seamless. It's dark because it's a cutaway (no ceilings).
 - **`contact-shadow.svg`:** 32×24, a vertical gradient on the floor.
 

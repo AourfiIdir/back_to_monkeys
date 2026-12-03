@@ -3,23 +3,28 @@
 Several teammates work on this repo, each with their own Claude session, during the Nuit de l'Info 2026 (one night; deadline ~08:00).
 **Keep the "Status" section below up to date in every commit that finishes or changes a milestone.**
 
-## Project: "Le Musée qui s'efface"
+## Project: "Musée 2046 — Le futur est devenu notre histoire"
 
-National theme: we came back from 2046 and must build a museum of humanity's achievements from 2006–2046 (inventions, discoveries, human adventures), with themed rooms, guided tours, and permanent and temporary exhibitions. The twist: our memories of the future are fading and time is running out. The museum must be open and accessible to as many people as possible.
+National theme: we came back from 2046 and must build a museum of humanity's achievements from 2006–2046 (inventions, discoveries, human adventures), with themed rooms, guided tours, and permanent and temporary exhibitions. The museum must be open and accessible to as many people as possible.
 
-Our answer is a multiplayer **2.5D cartoon museum**, played in real time in the browser.
+Our answer is a multiplayer **2.5D cartoon museum**, played in real time in the browser. The full team brief ("PROJET — MUSÉE 2046") was validated on 2026-12-03 with these decisions (the plan doc, with architecture, journeys and decisions, lives in the team's Claude Doc: https://claude.ai/artifact/8rVkafQXPSiYFdo5rKMHdU):
+- **Story (D1):** AI's drawbacks (2020–2029) led humanity to a responsible "partner AI" (2030), then 15 years of inventions told by the museum. Slogan « Le futur est devenu notre histoire. » The old "fading memory" idea stays as a *light* mechanic: exhibits fade and activities restore them for everyone (Lot 3).
+- **Spaces:** Hall d'accueil (intro, interactive timeline, two counters) → Technologie & Progrès humain (BioPrint 24, DreamVision, Animalink, MemoTaste) · Nature & Grandes Découvertes (forest → observation station → ocean: dodo 2037, natural hybrids, Bermuda giant) · Renaissance & Avancées culturelles (languages revived by a video game, Miaou-Pop) with the calm memorial garden « L'héritage des vies » behind it.
+- **Two ways to visit:** *Discovery Tour* (guided, no competition) and *Mission 2046* (groups of 1–4, missions, XP, skills, leaderboards, 2v2 duels if time allows). One shared museum; groups are a layer on top (D3).
+- **Fully distinct rooms (D10):** each space has its own palette and materials. No generic neon futurism.
+- **No accounts (D7):** an anonymous visitor token (server-issued, kept in localStorage) + a JSON store on the server.
+- **Content is data:** all texts live in `shared/content/*.json` (editable without code, checked by `npm run content:check`). Claude drafts the exhibit texts, marked as drafts for the narrative team (D8). French first (D11).
+- **Honesty rule (from the brief):** never present a feature as working when it is not. Placeholders say so on screen ("en préparation", "bientôt").
 
-**Art direction (v2, replaces pixel art):**
+**Art direction (v2):**
 - Stylised hand-drawn 2D cartoon. Fixed elevated three-quarter top-down camera. Thick outlines and cel shading.
-- Visible wall faces, cutaway architecture (no ceilings). Warm golden spotlights with darker corners.
-- Palette: `#142635` midnight, `#28605C` green, `#C5A05B` gold, `#E9DEC8` marble, `#793D49` burgundy.
+- Visible wall faces, cutaway architecture (no ceilings). Spotlights with darker corners; each room has its own light colour.
+- Base palette: `#142635` midnight, `#28605C` green, `#C5A05B` gold, `#E9DEC8` marble, `#793D49` burgundy. Room accents: tech mint `#3fae98`, nature green `#4d9a4f`, culture terracotta `#b5542d`, garden lavender `#9b84cf`.
 - The readability and room/corridor architecture are inspired by Among Us, but the visual identity is **100% original**: never copy Among Us characters or any other game's assets.
-
-**Rooms:** grand entrance hall, ancient civilisations, fine art gallery, science and natural history, restricted archive, plus the "Grande Galerie" corridor.
 
 **Characters:** original round "mochi" visitors with accessories.
 
-**No fixed storyline or puzzle solutions:** another team writes the narrative and plugs it in through `client/src/interactions/registry.ts`. Keep the world configurable (map data plus the prop catalogue).
+**Narrative hooks:** the story team plugs into `client/src/interactions/registry.ts`; the hall itself is wired that way (`interactions/museum.ts`). Keep the world configurable (map data, prop catalogue, content JSON).
 
 ## Tech stack (do not add frameworks without asking the team)
 
@@ -43,18 +48,27 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
 - Protocol: `shared/src/protocol.ts` (events, types, `sanitizeNickname`). `Network` (client) keeps the player list and rejoins automatically after a reconnect.
 - Hosting: `npm run host` builds the client, and the server serves it plus Socket.IO on one port (3000). In dev, Vite on 5173 proxies `/socket.io` to 3000. `CLIENT_DIST` overrides the folder the server serves. Tunnel and WSL LAN steps are in README.md.
 
-**M3: Museum gameplay.** TODO
-- Exhibit data (id, title, year, room, short story, image path, memory level 0–100), keyed by the prop ids already in the map (for example `hall-statue`, `ancient-mask`, `science-skeleton`, `art-painting-1`).
-- Walk near an exhibit and press E or Space to open a readable panel (HTML overlay, Esc closes): done, generic. Real content comes from data or narrative hooks.
-- Themed rooms connected by doors: done in the v2 art direction.
-- Fading memory: each exhibit's memory level slowly decreases on the server, and goes back up the more players look at it. The sprite gets blurry or greyed out as memory drops. The state is shared by all players.
-- Chat: Enter to type, a bubble above the player for 5 s, sanitized and rate-limited.
+**Musée 2046 plan** (replaces the old M3/M4; validate each lot with 2 browsers, then commit + push)
 
-**M4: Polish and deploy.** TODO
-- Minimap or room name on screen, sound on/off toggle.
-- Accessibility: full keyboard play, readable font sizes, a high-contrast toggle, and a plain HTML page `/collection` listing all exhibits (for people who can't play the game).
-- `npm run dev` starts both the client and the server.
-- Production build: the Node server also serves the built client on one port, ready for Render or Railway. The steps go in README.md.
+**Lot 1: foundations + new hall.** DONE (2026-12-03, 23:10)
+- Content as data: `shared/content/museum.json` (name, slogan, intro, modes, texts), `rooms.json`, `timeline.json`; types and `validateContent()` in `shared/src/content.ts`; `npm run content:check`. The server logs content problems at startup.
+- Visitor token: `JoinRequest {nickname, token?}`, `Welcome.visitor {id, token, returning, visits}`, `sanitizeToken`. Server: `server/src/visitors.ts` (JSON file `DATA_DIR/visitors.json`, default `server/data/`, gitignored, atomic writes, capped at 20 000). Client: `Network` stores the token in localStorage `musee.visitor`.
+- New map 70×47 (`tools/art/map.mjs`): hall in the centre, airlocks ("sas") to Tech (west), Nature (north, 3 zones) and Culture (east), garden behind Culture. Rooms layer has a new kind `zone` (part of a room with its own floor/wall; its `roomId` is the room's). `areaAt(rooms, x, y, kind)` in `shared/src/tiled.ts`.
+- 8 floor + 8 wall styles (`tools/art/surfaces.mjs`), 16 new props (`tools/art/props-2046.mjs`): counters, info desk, timeline wall, leaderboard screen (shows "BIENTÔT"), hourglass sculpture, slogan in the floor, meeting point, modern bench/planter, portal to Nature, 4 signposts, "salle en préparation" easel.
+- Client: intro (4 tableaux + welcome, skippable, auto on first visit, replay from H or the welcome desk) `ui/Intro.ts`; interactive timeline `ui/Timeline.ts` (← →, room colours, filiation); hall handlers `interactions/museum.ts`; rich panels (list, note, action buttons) and one modal slot in `ui/Hud.ts`; room + zone titles from content.
+- Rooms are intentionally empty (easel "en préparation"); counters present both modes and say registration is not open yet.
+
+**Lot 2: modes + groups.** TODO (next)
+- Counter registration for real: choose Discovery Tour / Mission 2046, create / list / join groups (max 4), a lobby, leave/disconnect handling, incomplete groups. New socket events in `shared/src/protocol.ts` first; server module `server/src/groups.ts`.
+- Virtual guide NPC for Discovery Tour (D4). XP and levels in the visitor store (D7).
+
+**Lot 3: rooms + exhibits.** TODO
+- Room décors in each room's own style, 11 exhibits (Claude drafts, marked "brouillon"), fading memory (light), per-room lighting/sound, captions, debate corner.
+
+**Lot 4: activities.** TODO
+- One activity per room (D5), skills/badges, leaderboard on the hall screen; 2v2 duel only if time is left.
+
+**Freeze (before 07:30):** high-contrast toggle, sound on/off, `/collection` plain HTML page, chat if time, stable deploy (Render/Railway, D12).
 
 ## Architecture rules
 
@@ -62,26 +76,23 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
 - All art goes through `client/src/assets/manifest.ts`, with files in `client/public/assets/`. The format is documented in `ART_GUIDE.md`.
 - Keep a stub module `server/src/integrations/zernio.ts` with `announceExhibit` and `getEngagement` and no real calls yet. The Zernio social API comes later. API keys go only in server-side `.env`, never in the client. Provide `.env.example`.
 - Log server errors with timestamps and context (there's a logs challenge later).
+- Texts belong in `shared/content/*.json`, not in code. Insert them with `textContent` (never `innerHTML`). Run `npm run content:check` after editing.
+- New interactive behaviour goes through `onInteract()` (registry), not into `GameScene`.
+- Honesty: anything not implemented must say so on screen.
 - Prefer working code over perfect code.
 
 ## Status (update me)
 
-- Last completed: **Art direction v2**:
-  - 32 px tiles, SVG art generated by `tools/generate-assets.mjs` (`tools/art/*.mjs`), map regenerated.
-  - Client layers: `world/WorldBuilder`, `world/PropLayer`, `world/Lighting`, `entities/Character`, `interactions/`, `ui/Hud`.
-  - Furniture collision: the props' AABB footprints are in `grid.rects`, shared by client and server.
-  - Tested with headless Chromium: movement, collisions, all rooms reachable (`mapcheck`), interaction panel, 2 players.
+- Last completed: **Musée 2046, Lot 1** (see the plan above). Tested with headless Chromium, 2 players on a local server: intro on first visit only, token kept across reloads, all 14 hall/room interactions, 6 room/zone titles, remote player sync, no console errors. `mapcheck`: every room and interactable reachable.
+- Next: **Lot 2** (counter registration, groups, guide, XP). Add the socket events to `shared/src/protocol.ts` first.
 - The game loop uses `performance.now()` for its timestep. Phaser's smoothed `delta` caused slow motion at low FPS, so don't go back to it.
-- Next: **M3**:
-  - Exhibit content (`shared/data/exhibits.json` keyed by prop id) and narrative hooks.
-  - Fading memory (server-side, shared state).
-  - Chat (Enter, bubble, sanitised, rate-limited).
-  - Door lock/unlock synced through the server (today `locked` is static map data).
-  - Add new socket events to `shared/src/protocol.ts` first.
 - The server is run with `tsx` (no compile step), in dev and in prod.
 - Known notes:
   - npm installed TypeScript 7 and Vite 8, and both work. If an editor has trouble, pin `typescript@^5`.
-  - `tools/generate-assets.mjs` never overwrites existing PNGs or the map without `--force`.
+  - `tools/generate-assets.mjs` never overwrites existing art or the map without `--force` / `--force-map`. The generator is deterministic: `--force` on untouched files changes nothing.
+  - SVG art: an attribute must never appear twice in one element (invalid XML: the browser draws the image only up to the error). The `label()` helper in `props-2046.mjs` handles font overrides.
+  - The old classic props (columns, paintings, sarcophagus…) are still generated and loaded, for reuse in room décors.
+  - Phaser keyboard capture (`controls.ts`) calls preventDefault on movement letters: a future chat input must disable it while typing.
 
 ## Useful commands
 
@@ -90,6 +101,7 @@ npm install
 npm run dev          # server :3000 + client http://localhost:5173
 npm run host         # build + single-port server for other players (http://localhost:3000)
 npm run typecheck
+npm run content:check  # validate shared/content/*.json (texts, rooms, timeline)
 npm run build
 npm run gen:assets   # placeholder art and map, non-destructive
 ```

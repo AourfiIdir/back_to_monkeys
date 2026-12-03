@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64" viewBox="0 0 32 64">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<rect width="32" height="64" fill="#f4f8f8"/>
+<rect width="32" height="5" fill="#e1eaea"/>
+<path d="M0.5 5 V58 M0 30.5 H32" stroke="#cfdcdc" stroke-width="1"/>
+<rect x="4" y="11" width="24" height="15" rx="3" fill="none" stroke="#e1eaea" stroke-width="1.2"/>
+<rect y="34" width="32" height="4" fill="#7fe0c4"/>
+<rect y="33" width="32" height="1" fill="#c9f3e6"/>
+<rect y="38" width="32" height="20" fill="#e3eaea"/>
+<rect y="58" width="32" height="6" fill="#8ea5a8"/><rect y="63" width="32" height="1" fill="#000" opacity="0.4"/>
+</svg>

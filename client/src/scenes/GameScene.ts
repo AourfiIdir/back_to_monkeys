@@ -5,12 +5,13 @@ import {
   PLAYER_COLORS,
   SIM_DT,
   applyInput,
+  areaAt,
   buildCollisionGrid,
   encodeInput,
   getLights,
   getPlacedProps,
   getRooms,
-  roomAt,
+  roomContent,
   type CollisionGrid,
   type InputCommand,
   type PlayerInput,
@@ -23,10 +24,13 @@ import { Controls } from '../input/controls';
 import { Character } from '../entities/Character';
 import { RemotePlayer } from '../entities/RemotePlayer';
 import { Interactions } from '../interactions/Interactions';
+import { installMuseumHandlers } from '../interactions/museum';
 import type { InteractionContext } from '../interactions/registry';
 import { MAP_DATA } from '../map';
 import type { Network } from '../net/Network';
-import { Hud, KIND_LABEL, type MinimapDot } from '../ui/Hud';
+import { Hud, KIND_LABEL, type MinimapDot, type PanelContent } from '../ui/Hud';
+import { openIntro } from '../ui/Intro';
+import { openTimeline } from '../ui/Timeline';
 import { buildWorld } from '../world/WorldBuilder';
 import { createProps, type Interactable } from '../world/PropLayer';
 import { Lighting } from '../world/Lighting';
@@ -46,6 +50,8 @@ export class GameScene extends Phaser.Scene {
   private interactions!: Interactions;
   private lighting!: Lighting;
   private currentRoom?: string;
+  /** Room + zone the title was last shown for. */
+  private currentArea?: string;
   private minimapTimer = 0;
 
   // local player (predicted)
@@ -79,11 +85,15 @@ export class GameScene extends Phaser.Scene {
 
     this.hud = new Hud(this.rooms, mapW, mapH);
     this.controls = new Controls(this);
+    installMuseumHandlers();
     const ctx: InteractionContext = {
       openPanel: (c) => this.openPanel(c),
       closePanel: () => this.hud.closePanel(),
+      openTimeline: () => this.openModal(() => openTimeline(this.hud)),
+      openIntro: () => this.openModal(() => openIntro(this.hud)),
       inventory: this.hud.inventory,
     };
+    this.hud.onReplayIntro = () => ctx.openIntro();
     this.interactions = new Interactions(this, interactables, ctx, (item) => this.defaultInteraction(item));
     this.hud.onPanelClosed = () => (this.controls.enabled = true);
     const onFocusChange = () => this.hud.setPrompt(this.interactions.focused);
@@ -115,7 +125,10 @@ export class GameScene extends Phaser.Scene {
     s.on('snapshot', onSnapshot);
     s.on('playerLeft', onLeft);
     this.net.onWelcome = (w) => this.applyWelcome(w);
-    this.applyWelcome(this.registry.get('welcome') as Welcome);
+    const welcome = this.registry.get('welcome') as Welcome;
+    this.applyWelcome(welcome);
+    // First visit with this browser: the story of 2020–2046 before the doors open
+    if (!welcome.visitor?.returning) ctx.openIntro();
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.applyZoom, this);
@@ -131,10 +144,7 @@ export class GameScene extends Phaser.Scene {
     if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
     const key = e.key.toLowerCase();
     if (this.hud.panelOpen) {
-      if (key === 'escape' || key === 'e' || (key === 'enter' && target?.tagName !== 'BUTTON')) {
-        e.preventDefault();
-        this.hud.closePanel();
-      }
+      if (this.hud.handleKey(e)) e.preventDefault();
       return;
     }
     if (key === 'e' || key === ' ' || key === 'enter') {
@@ -152,9 +162,15 @@ export class GameScene extends Phaser.Scene {
     this.lighting.setEnabled(this.lightingOn);
   }
 
-  private openPanel(c: { title: string; subtitle?: string; body: string }): void {
+  private openPanel(c: PanelContent): void {
     this.controls.enabled = false;
     this.hud.openPanel(c);
+  }
+
+  /** Full-screen overlays (intro, timeline): movement pauses until they close. */
+  private openModal(open: () => void): void {
+    this.controls.enabled = false;
+    open();
   }
 
   /** Shown when no narrative handler claimed the interaction (see interactions/registry.ts). */
@@ -275,10 +291,16 @@ export class GameScene extends Phaser.Scene {
 
     // interactions + room name + minimap
     this.interactions.update(rx, ry, deltaMs);
-    const room = roomAt(this.rooms, rx, ry);
-    if (room && room.kind === 'room' && room.roomId !== this.currentRoom) {
-      this.currentRoom = room.roomId;
-      this.hud.showRoom(room.title);
+    // Room title (texts from shared/content/rooms.json win over the map's), with the zone if any
+    const room = areaAt(this.rooms, rx, ry, 'room');
+    if (room) {
+      const zone = areaAt(this.rooms, rx, ry, 'zone');
+      const area = `${room.roomId}|${zone?.title ?? ''}`;
+      if (area !== this.currentArea) {
+        this.currentArea = area;
+        this.currentRoom = room.roomId;
+        this.hud.showRoom(roomContent(room.roomId)?.title ?? room.title, zone?.title);
+      }
     }
     this.minimapTimer -= deltaMs;
     if (this.minimapTimer <= 0) {

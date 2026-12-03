@@ -1,0 +1,62 @@
+{
+  "_note": "Textes du musée. Brouillon rédigé à partir du brief : l'équipe narrative peut tout modifier ici sans toucher au code. Vérifier ensuite avec : npm run content:check",
+  "name": "Musée 2046",
+  "slogan": "Le futur est devenu notre histoire.",
+  "fictionNotice": "Univers de fiction : les inventions et découvertes présentées dans ce musée sont imaginaires.",
+  "intro": [
+    {
+      "years": "2020 – 2025",
+      "title": "L'essor",
+      "text": "Au début du siècle, l'intelligence artificielle progresse plus vite que tout ce que l'humanité a connu. Elle écrit, traduit, calcule, conseille. Tout semble possible."
+    },
+    {
+      "years": "2025 – 2029",
+      "title": "Les dérives",
+      "text": "Des métiers disparaissent du jour au lendemain. On lui confie tout, jusqu'à nos choix. Surveillance, manipulation, dépendance : l'humanité perd peu à peu la main."
+    },
+    {
+      "years": "2030",
+      "title": "La prise de conscience",
+      "text": "Chercheurs, artistes, citoyens : partout, des voix s'élèvent. Ensemble, ils décident que l'IA servira l'intelligence humaine au lieu de la remplacer."
+    },
+    {
+      "years": "2031 – 2046",
+      "title": "L'IA partenaire",
+      "text": "De nouveaux métiers et de nouvelles disciplines apparaissent. Médecine, nature, culture : en quinze ans, tout change. Ce musée raconte comment, et à quel prix."
+    }
+  ],
+  "info": {
+    "title": "Bienvenue au Musée 2046",
+    "body": "Le musée retrace les découvertes et les transformations de 2020 à 2046 : la science, le vivant et la culture.\n\n• La frise du futur, au mur du hall, résume ces années en quelques dates.\n• Trois salles vous attendent : Technologie et Progrès humain à l'ouest, Nature et Grandes Découvertes au nord, Renaissance et Avancées culturelles à l'est.\n• Deux façons de visiter, aux guichets : Discovery Tour, une visite guidée, ou Mission 2046, une visite en jeu et en groupe."
+  },
+  "modes": {
+    "discovery": {
+      "title": "Discovery Tour",
+      "subtitle": "Visite guidée · sans compétition",
+      "pitch": "Rejoignez un groupe et laissez-vous guider à travers les trois salles, au rythme des récits.",
+      "details": [
+        "Un guide mène le groupe de salle en salle et présente chaque découverte.",
+        "Aucun score, aucun classement : on observe, on écoute, on comprend.",
+        "Vous pouvez quitter le groupe à tout moment et visiter librement."
+      ]
+    },
+    "mission": {
+      "title": "Mission 2046",
+      "subtitle": "Visite en jeu · de 1 à 4 joueurs",
+      "pitch": "Formez un groupe, relevez des défis liés aux expositions et ravivez la mémoire du musée.",
+      "details": [
+        "Créez un groupe ou rejoignez-en un : 4 joueurs au plus.",
+        "Chaque salle propose des missions : observer, déduire, décider.",
+        "Gagnez de l'expérience, débloquez des compétences et grimpez au classement.",
+        "À quatre, affrontez-vous en duels 2 contre 2."
+      ]
+    }
+  },
+  "leaderboard": {
+    "title": "Classements",
+    "body": "Les classements de Mission 2046 s'afficheront ici, par joueur et par groupe.",
+    "note": "Pas encore actif : les classements ouvriront avec les inscriptions de Mission 2046."
+  },
+  "soon": "Ce guichet ouvre très bientôt : les inscriptions sont en préparation.",
+  "preparation": "Salle en cours d'installation : les expositions arrivent bientôt. Vous pouvez déjà découvrir le lieu."
+}

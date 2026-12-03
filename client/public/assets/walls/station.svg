@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64" viewBox="0 0 32 64">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<rect width="32" height="64" fill="#8a6240"/>
+<rect y="0" width="32" height="9" fill="#94693f"/><path d="M0 0.5 H32" stroke="#5e4029" stroke-width="1"/><rect y="9" width="32" height="9" fill="#8a6240"/><path d="M0 9.5 H32" stroke="#5e4029" stroke-width="1"/><rect y="18" width="32" height="9" fill="#9a7048"/><path d="M0 18.5 H32" stroke="#5e4029" stroke-width="1"/><rect y="27" width="32" height="9" fill="#8f653f"/><path d="M0 27.5 H32" stroke="#5e4029" stroke-width="1"/>
+<rect y="36" width="32" height="22" fill="#2f6f73"/>
+<rect y="35" width="32" height="2" fill="#c9a96b"/>
+<path d="M16 37 V58" stroke="#255a5e" stroke-width="1"/>
+<circle cx="5" cy="4.5" r="0.9" fill="#4a3220"/><circle cx="27" cy="22.5" r="0.9" fill="#4a3220"/>
+<rect y="58" width="32" height="6" fill="#3b2a1c"/><rect y="63" width="32" height="1" fill="#000" opacity="0.4"/>
+</svg>

@@ -21,13 +21,15 @@ Our answer is a top-down 2D multiplayer game, played in real time in the browser
 **M1: Solo movement.** DONE
 40x30 map with 16 px tiles: floor, walls, collision layer, objects (spawns, exhibits), rooms layer. Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed). Wall collisions, camera follow, pixel-art scaling.
 
-**M2: Multiplayer.** TODO
+**M2: Multiplayer.** DONE
 - Start screen with a nickname. Players see each other move in real time.
 - Server-authoritative: the client sends inputs, the server simulates at 20 ticks/s and broadcasts snapshots.
 - Client-side prediction for the local player, interpolation for other players.
 - Clean join, leave and disconnect handling. Nickname shown above each player.
 - Server-side validation: max speed, input rate limit, nickname length and content sanitized.
-- Planned design: the client samples input at the fixed 60 Hz step (`SIM_DT`) and sends `{seq, input}` commands. The server queues them per player, applies at most N per tick with the shared `applyInput()`, and acks `lastProcessedSeq` in snapshots. The client reconciles by replaying unacked inputs.
+- How it works: the client samples input at the fixed 60 Hz step (`SIM_DT`) and sends `{seq, k}` commands (`k` is a bitmask; idle steps are not sent). The server (`server/src/game.ts`) validates them, rate-limits with a token bucket (110 % of the sim rate), applies at most 6 per 20 Hz tick with the shared `applyInput()`, and puts the last applied `seq` for each player in its snapshots. The client (`GameScene.reconcile`) resets to the server position and replays its unacked inputs. Remote players (`RemotePlayer`) are drawn 100 ms in the past and interpolated between snapshots.
+- Protocol: `shared/src/protocol.ts` (events, types, `sanitizeNickname`). `Network` (client) keeps the player list and rejoins automatically after a reconnect.
+- Hosting: `npm run host` builds the client, and the server serves it plus Socket.IO on one port (3000). In dev, Vite on 5173 proxies `/socket.io` to 3000. Tunnel and WSL LAN steps are in README.md.
 
 **M3: Museum gameplay.** TODO
 - `shared/data/exhibits.json` (id, title, year, room, inventor, short story, image path, memory level 0–100) with 6 placeholder exhibits. The ids already exist in the map: solar-paint, fusion-spark, crispr-cure, mars-landing, orbital-garden, memory-hat.
@@ -52,8 +54,9 @@ Our answer is a top-down 2D multiplayer game, played in real time in the browser
 
 ## Status (update me)
 
-- Last completed: **M1** (solo movement), tested with headless Chromium.
-- Next: **M2** (multiplayer). No `server/` package exists yet. Add it to `workspaces` in the root `package.json`.
+- Last completed: **M2** (multiplayer + hosting), tested with 2 headless Chromium players, in dev mode and single-port host mode.
+- Next: **M3** (exhibits data, interaction panel, fading memory, chat). Add new socket events to `shared/src/protocol.ts` first.
+- The server is run with `tsx` (no compile step), in dev and in prod.
 - Known notes:
   - npm installed TypeScript 7 and Vite 8, and both work. If an editor has trouble, pin `typescript@^5`.
   - `tools/generate-assets.mjs` never overwrites existing PNGs or the map without `--force`.
@@ -62,7 +65,8 @@ Our answer is a top-down 2D multiplayer game, played in real time in the browser
 
 ```bash
 npm install
-npm run dev          # client at http://localhost:5173
+npm run dev          # server :3000 + client http://localhost:5173
+npm run host         # build + single-port server for other players (http://localhost:3000)
 npm run typecheck
 npm run build
 npm run gen:assets   # placeholder art and map, non-destructive

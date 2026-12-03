@@ -26,3 +26,26 @@ export const ALLOW_DIAGONAL = true;
 
 /** Map loaded by default (file in shared/maps/). */
 export const DEFAULT_MAP = 'museum';
+
+// ---------------------------------------------------------------- networking
+/** Port of the game server (dev and prod). The PORT env var overrides it on the server. */
+export const SERVER_PORT = 3000;
+
+/** Max players at once. */
+export const MAX_PLAYERS = 64;
+
+/** Nickname rules (enforced server-side; client only pre-checks). */
+export const NICKNAME_MIN = 2;
+export const NICKNAME_MAX = 16;
+
+/** Max input commands accepted in one "input" message. */
+export const MAX_INPUTS_PER_MESSAGE = 20;
+
+/** Remote players are drawn this far in the past, to interpolate between two snapshots. */
+export const INTERP_DELAY_MS = 100;
+
+/** Colours given to players (tints of the light sprite). */
+export const PLAYER_COLORS = [
+  0xff6b6b, 0x4dabf7, 0x69db7c, 0xffd43b, 0xda77f2, 0xff922b,
+  0x38d9a9, 0xf783ac, 0x74c0fc, 0xa9e34b, 0xe599f7, 0xffa94d,
+] as const;

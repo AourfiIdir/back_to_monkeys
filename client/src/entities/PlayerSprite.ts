@@ -20,6 +20,10 @@ export function registerPlayerAnimations(scene: Phaser.Scene): void {
   });
 }
 
+/** Text is rendered at high resolution so it stays sharp at any camera zoom. */
+const LABEL_RESOLUTION = Math.max(4, Math.ceil(window.devicePixelRatio * 4));
+const LABEL_DEPTH = 1_000_000;
+
 /**
  * Visual for one player. The logical position (x, y) is the centre of the
  * collision box at the feet; the sprite is drawn so its bottom edge sits on
@@ -27,12 +31,27 @@ export function registerPlayerAnimations(scene: Phaser.Scene): void {
  */
 export class PlayerSprite {
   readonly sprite: Phaser.GameObjects.Sprite;
+  private label?: Phaser.GameObjects.Text;
   private facing: Facing = 'down';
   private moving = false;
 
-  constructor(scene: Phaser.Scene, x: number, y: number, tint?: number) {
+  constructor(scene: Phaser.Scene, x: number, y: number, tint?: number, nickname?: string, isLocal = false) {
     this.sprite = scene.add.sprite(0, 0, P.key, 0).setOrigin(0.5, 1);
     if (tint !== undefined) this.sprite.setTint(tint);
+    if (nickname) {
+      this.label = scene.add
+        .text(0, 0, nickname, {
+          fontFamily: 'system-ui, sans-serif',
+          fontSize: '7px',
+          fontStyle: isLocal ? 'bold' : 'normal',
+          color: isLocal ? '#ffe066' : '#ffffff',
+          stroke: '#000000',
+          strokeThickness: 2,
+        })
+        .setResolution(LABEL_RESOLUTION)
+        .setOrigin(0.5, 1)
+        .setDepth(LABEL_DEPTH);
+    }
     this.setState(x, y, 'down', false);
   }
 
@@ -48,6 +67,7 @@ export class PlayerSprite {
     const feetY = y + PLAYER_HITBOX.height / 2;
     this.sprite.setPosition(x, feetY);
     this.sprite.setDepth(feetY); // y-sorting: lower on screen = drawn in front
+    this.label?.setPosition(x, feetY - this.sprite.displayHeight - 1);
 
     if (facing !== this.facing || moving !== this.moving) {
       this.facing = facing;
@@ -63,5 +83,6 @@ export class PlayerSprite {
 
   destroy(): void {
     this.sprite.destroy();
+    this.label?.destroy();
   }
 }

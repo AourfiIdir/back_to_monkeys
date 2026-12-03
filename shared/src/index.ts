@@ -3,3 +3,4 @@ export * from './types';
 export * from './tiled';
 export * from './physics';
 export * from './protocol';
+export * from './propCatalog';

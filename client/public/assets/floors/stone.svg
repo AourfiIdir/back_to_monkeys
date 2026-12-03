@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<rect width="64" height="64" fill="#7d958f"/>
+<rect x="1" y="1" width="30" height="30" fill="#869e98"/><rect x="33" y="33" width="30" height="30" fill="#869e98"/>
+<rect x="33" y="1" width="30" height="30" fill="#78908a"/><rect x="1" y="33" width="30" height="30" fill="#78908a"/>
+<path d="M0 0.5 H64 M0.5 0 V64 M0 32 H64 M32 0 V64" stroke="#1c4744" stroke-width="1" opacity="0.6"/>
+<circle cx="16" cy="16" r="1.2" fill="#1c4744" opacity="0.4"/><circle cx="48" cy="48" r="1.2" fill="#1c4744" opacity="0.4"/>
+</svg>

@@ -1,8 +1,8 @@
-/** Size of one map tile in pixels (must match the Tiled map + tileset). */
-export const TILE_SIZE = 16;
+/** Size of one map tile in world pixels (must match the Tiled map). */
+export const TILE_SIZE = 32;
 
-/** Player walking speed, pixels per second. The server rejects anything faster. */
-export const PLAYER_SPEED = 80;
+/** Player walking speed, world pixels per second. The server rejects anything faster. */
+export const PLAYER_SPEED = 140;
 
 /**
  * Movement is simulated in fixed steps of SIM_DT seconds, identically on the
@@ -19,7 +19,7 @@ export const TICK_RATE = 20;
  * Kept small and at the feet, like classic top-down games, so the head can
  * overlap walls drawn above.
  */
-export const PLAYER_HITBOX = { width: 10, height: 8 } as const;
+export const PLAYER_HITBOX = { width: 18, height: 12 } as const;
 
 /** Allow diagonal movement (speed is normalised). Facing is always 1 of 4 directions. */
 export const ALLOW_DIAGONAL = true;
@@ -44,7 +44,10 @@ export const MAX_INPUTS_PER_MESSAGE = 20;
 /** Remote players are drawn this far in the past, to interpolate between two snapshots. */
 export const INTERP_DELAY_MS = 100;
 
-/** Colours given to players (tints of the light sprite). */
+/** Number of character accessories ("looks"); the server picks one per player. */
+export const PLAYER_LOOKS = 6;
+
+/** Colours given to players (tints of the light body sprite). */
 export const PLAYER_COLORS = [
   0xff6b6b, 0x4dabf7, 0x69db7c, 0xffd43b, 0xda77f2, 0xff922b,
   0x38d9a9, 0xf783ac, 0x74c0fc, 0xa9e34b, 0xe599f7, 0xffa94d,

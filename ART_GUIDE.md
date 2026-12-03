@@ -1,45 +1,70 @@
 # Art guide: replacing the placeholder graphics
 
-Everything the game draws is listed in **one file**:
-[`client/src/assets/manifest.ts`](client/src/assets/manifest.ts).
-Images live in **`client/public/assets/`**. To replace a graphic:
+**Style:** stylised, hand-drawn 2D cartoon in a 2.5D look, with a fixed elevated three-quarter top-down camera. Use thick clean outlines (dark navy `#101d28`) and soft cel shading (light from the top-left). Show visible wall faces and object depth. No ceilings, no pixel art, no photorealism, no 3D renders. Everything must be original.
 
-1. Export a PNG in the format below.
-2. Put it in `client/public/assets/...`. Keep the same file name to replace a placeholder, or use a new name.
-3. If you changed the name or the frame size, edit the matching entry in `manifest.ts`.
-4. Reload the browser. `npm run dev` hot-reloads.
+**Palette:**
 
-General rules:
+| | |
+|---|---|
+| Midnight blue | `#142635` |
+| Deep museum green | `#28605C` |
+| Antique gold | `#C5A05B` |
+| Warm marble | `#E9DEC8` |
+| Burgundy | `#793D49` |
 
-- **Pixel art, 16×16 px grid.** The game scales by whole numbers (×2, ×3, ×4…) with no smoothing.
-- PNG with transparency. No margins or spacing between frames.
-- Use only original art. No assets taken from existing games.
+Everything the game draws is listed in **one file**, [`client/src/assets/manifest.ts`](client/src/assets/manifest.ts). Files go in **`client/public/assets/`**. **SVG or PNG** both work.
 
----
+## Units: world pixels
 
-## 1. Tileset: `assets/tiles/tileset.png`
+All sizes are in **world pixels: 1 floor tile = 32 px**. A character is about 40×52. The file's own resolution doesn't matter:
+- **SVG** files are rasterised at 3× (`ART_SCALE`), so they stay sharp.
+- **PNG** files: export at **3× the world size** (for example a 40×124 column becomes a 120×372 PNG), then put the **world size** in the manifest.
 
-- Tiles of **16×16 px**, **8 columns**, no spacing or margin. The placeholder is 128×64, which is 4 rows.
-- The map refers to tiles **by position**, so keep each tile at the same index when you redraw it.
-- To add new tiles, extend the image downwards (more rows) and update `imageheight` and `tilecount` in the map's tileset (Tiled does this for you).
+Replacing a placeholder:
+- **Same file name and same world size:** drop the file in. Nothing else to do.
+- **Different name, format or size:** override the entry in `manifest.ts`.
 
-| Index | (col,row) | Meaning                          |
-|------:|-----------|----------------------------------|
-| 0     | (0,0)     | Lobby floor                      |
-| 1     | (1,0)     | Energy room floor                |
-| 2     | (2,0)     | Health room floor                |
-| 3     | (3,0)     | Space room floor                 |
-| 4     | (4,0)     | Crazy inventions room floor      |
-| 5     | (5,0)     | Door / threshold                 |
-| 6     | (6,0)     | Wall, front face (seen from the room) |
-| 7     | (7,0)     | Wall, top                        |
-| 8     | (0,1)     | Exhibit pedestal                 |
-| 9     | (1,1)     | Red carpet                       |
-| 15    | (7,1)     | Collision marker (editor only, never drawn in the game) |
+To reload, refresh the browser (`npm run dev` hot-reloads).
 
-## 2. Characters: `assets/sprites/player.png`
+## Layers (drawn in this order)
 
-A sprite sheet laid out as a grid:
+1. **Floors:** `assets/floors/<style>.svg`. Tileable 64×64 patterns. Each room picks a style in the map.
+2. **Decals:** flat on the floor (rugs).
+3. **Contact shadows:** `walls/contact-shadow.svg`, at the foot of the walls.
+4. **Y-sorted world:** wall faces, props and characters, sorted by the line where they touch the floor. This is what lets players walk in front of and behind objects.
+5. **Lighting:** a darkness layer plus warm glows, computed from the lights in the map. **Don't paint lighting into the art**, apart from soft shading.
+6. **HTML interface:** HUD, panels, minimap.
+
+## 1. Floors: `assets/floors/<style>.svg`
+
+64×64, must tile seamlessly in both directions. Current styles:
+
+| Style | Used for |
+|---|---|
+| `marble` | hall |
+| `checker` | gallery corridor, passages |
+| `sandstone` | ancient civilisations |
+| `parquet` | fine art |
+| `stone` | science |
+| `planks` | archive |
+
+To add a style, add the file and use its name in the map.
+
+## 2. Walls: `assets/walls/`
+
+- **`<style>.svg`, the wall face:** 32 wide × 64 tall (two tiles high), tiles **horizontally**. The top edge meets the wall top; the bottom edge meets the floor. Current styles: `hall`, `corridor`, `ancient`, `art`, `science`, `archive`.
+- **`cap.svg`, the wall top seen from above:** 32×32, seamless. It's dark because it's a cutaway (no ceilings).
+- **`contact-shadow.svg`:** 32×24, a vertical gradient on the floor.
+
+The game builds walls **automatically from the collision layer**:
+- A wall tile with floor directly below it shows a face.
+- The other wall tiles show caps.
+
+So when level designers edit walls in Tiled, the art follows.
+
+## 3. Characters: `assets/characters/`
+
+Every character sheet uses the **same grid**:
 
 ```
             col 0     col 1     col 2     col 3
@@ -49,35 +74,45 @@ row 2  ->   right-0   right-1   right-2   right-3
 row 3  ->   up-0      up-1      up-2      up-3
 ```
 
-- **Rows = directions**, in this order: **down, left, right, up**.
-- **Columns = walk animation frames**. **Column 0 is also the idle pose.**
-- Placeholder frame size: **16×16**. Taller characters such as **16×24** or **16×32** work too: set `frameWidth` and `frameHeight` in the manifest.
-- The **feet must touch the bottom edge of the frame**. The game aligns the bottom of the frame with the player's collision box, which is 10×8 px.
-- In multiplayer each player gets a colour tint (`setTint`), which multiplies the colours. Draw in **light, fairly neutral colours** (whites and light greys) so the tint shows. If you prefer fixed colours, tell the devs and we'll turn tinting off.
-- Want a different number of frames? Change `walkFrames` (number of columns) and `frameRate` in the manifest.
+- **Frame: 40×52 world px.** The feet touch the floor at y = 49 (`anchorY` ≈ 0.94).
+- **Column 0 is the idle pose.** Columns 1 to 3 are the walk cycle, played at 8 fps.
 
-## 3. Exhibits: `assets/sprites/exhibit.png` and `assets/exhibits/*.png`
+The character is drawn in layers that use the same frame:
 
-- Default exhibit: `assets/sprites/exhibit.png`, **16×16**. The object sits on its pedestal, with its bottom about 4 px above the bottom of the tile.
-- Per-exhibit art: add a PNG (for example `assets/exhibits/solar-paint.png`) and register it in `MANIFEST.exhibits` under the **exhibit id** (the same id as in `shared/data/exhibits.json`):
+| File | Content | Notes |
+|---|---|---|
+| `body.svg` | Rounded body, feet, arms | **Draw it light grey/white**: it is **tinted** with the player's colour. The dark outline stays dark. |
+| `face.svg` | Eyes, cheeks, mouth | Not tinted. The `up` row is empty (back of the head). |
+| `acc-0.svg` … `acc-5.svg` | One accessory each | Explorer hat, beret, top hat, scarf, glasses + bow tie, sprout. Not tinted. The server gives each player one. |
+| `shadow.svg` | Soft ellipse under the feet | 32×12 |
 
-  ```ts
-  exhibits: {
-    'solar-paint': { key: 'ex-solar-paint', url: 'assets/exhibits/solar-paint.png', frameWidth: 16, frameHeight: 16 },
-  },
-  ```
+To add accessories, add files, raise `PLAYER_LOOKS` in `shared/src/constants.ts`, and extend `accessories` in the manifest.
 
-- Do not draw the "fading memory" effect (blur, grey). The game applies it automatically.
+## 4. Props: `assets/props/<key>.svg`
 
-## 4. The map (for level designers)
+Every object in the museum is a **prop** with a key (for example `column`, `sarcophagus`, `painting_sea`):
+- **Gameplay data** lives in [`shared/src/propCatalog.ts`](shared/src/propCatalog.ts): collision footprint, whether it hangs on a wall, how you interact with it.
+- **Art** lives in `MANIFEST.props[key]`: `{ url, width, height, anchorY }`.
+- **`anchorY`** is the fraction of the height where the object touches the floor (its base line). For example, a column drawn 124 px tall whose base is at y = 116 has `anchorY = 116/124`. Leave room below the base for the soft shadow.
+
+Other rules:
+- **Wall-mounted props** (paintings, panels, lamps, signs): `anchorY` is the bottom of the art.
+- **Locked doors** use `<key>_locked` art (for example `arch_2_locked`) if it exists.
+- **Interactive props** get a **golden outline** automatically when the player is near. Don't draw it yourself.
+
+Today's placeholder sizes are listed in `client/src/assets/generated.ts`, which is generated, so don't edit it; override entries in `manifest.ts` instead.
+
+## 5. The map (for level designers)
 
 - File: `shared/maps/museum.tmj` (Tiled JSON). Open it with [Tiled](https://www.mapeditor.org/) 1.10 or newer.
-- The client (display) and the server (collisions) both read it.
-- Required layers:
-  - `floor` (tiles), drawn first
-  - `walls` (tiles), drawn on top of the floor (walls, pedestals, decoration)
-  - `collision` (tiles, hidden in the game): **any tile = solid**. Paint tile 15 (red X) wherever players must not walk.
-  - `objects` (objects): points of type `spawn` (where players appear) and `exhibit` (custom property `exhibitId`)
-  - `rooms` (objects): rectangles of type `room` (properties `roomId`, `title`)
-- In the game, press **`** (backtick) or **F2** to show the collision overlay.
-- `npm run gen:assets` regenerates the placeholders only if they are missing. `--force` overwrites everything, **your Tiled edits included**.
+- The client (drawing) and the server (collisions) both read it.
+
+| Layer | Type | Content |
+|---|---|---|
+| `collision` | tiles | Any tile = wall. Walls are drawn from this layer. |
+| `rooms` | rectangles | type `room` (named area: its title appears on screen) or `passage`. Properties: `roomId`, `title`, `floor` (floor style), `wall` (style of the wall faces seen from this area). |
+| `objects` | points | type `spawn`, `light` (`radius`, `intensity`, `color`) or `prop` (`prop` = catalogue key; optional `id`, `title`, `description`, `interact` (kind or `none`), `locked`, plus any custom property for the narrative team). |
+
+- A prop's point is the **bottom-centre of its footprint**, where it touches the floor.
+- In the game: **L** toggles the lighting, **M** the minimap.
+- `npm run gen:assets` regenerates missing placeholders. `--force` overwrites the art; `--force-map` overwrites the map, **erasing Tiled edits**.

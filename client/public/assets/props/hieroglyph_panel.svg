@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="48" viewBox="0 0 60 48">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<rect x="2" y="2" width="56" height="44" rx="2" fill="#ead2a8" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="5" y="5" width="50" height="38" fill="none" stroke="#b5925d" stroke-width="1.4"/>
+<line x1="5" y1="24" x2="55" y2="24" stroke="#b5925d" stroke-width="1" stroke-linecap="round" />
+<circle cx="14" cy="14" r="4" fill="#793D49"/>
+<path d="M22 16 q3 -4 6 0 q3 4 6 0" fill="none" stroke="#142635" stroke-width="1.8"/>
+<path d="M40 14 q5 -5 10 0 q-5 5 -10 0 Z" fill="none" stroke="#28605C" stroke-width="1.6"/><circle cx="45" cy="14" r="1.5" fill="#28605C"/>
+<path d="M10 38 l3 -9 l3 9 Z" fill="#C5A05B" stroke="#101d28" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="25" cy="33" rx="2.2" ry="5" fill="#28605C"/>
+<path d="M33 37 q2 -8 7 -8 q4 0 5 4 l-3 0 l0 4 Z" fill="#142635"/>
+<path d="M47 30 l4 0 l-4 4 l4 0 l-4 4 l4 0" fill="none" stroke="#793D49" stroke-width="1.5"/>
+</svg>

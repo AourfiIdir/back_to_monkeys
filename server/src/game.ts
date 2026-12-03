@@ -6,6 +6,7 @@ import {
   FACINGS,
   MAX_INPUTS_PER_MESSAGE,
   PLAYER_COLORS,
+  PLAYER_LOOKS,
   SIM_DT,
   SIM_RATE,
   TICK_RATE,
@@ -68,6 +69,7 @@ export class GameWorld {
       id,
       nickname,
       color: this.pickColor(),
+      look: this.pickLook(),
       state: { x: spawn.x, y: spawn.y, facing: 'down', moving: false },
       queue: [],
       lastReceivedSeq: 0,
@@ -167,7 +169,7 @@ export class GameWorld {
   }
 
   infos(): PlayerInfo[] {
-    return [...this.players.values()].map(({ id, nickname, color }) => ({ id, nickname, color }));
+    return [...this.players.values()].map(({ id, nickname, color, look }) => ({ id, nickname, color, look }));
   }
 
   private pickSpawn(): SpawnPoint {
@@ -183,6 +185,15 @@ export class GameWorld {
       }
     }
     return { x: best.x, y: best.y };
+  }
+
+  /** Least-used accessory, so players look different. */
+  private pickLook(): number {
+    const used = new Array<number>(PLAYER_LOOKS).fill(0);
+    for (const p of this.players.values()) used[p.look]++;
+    const min = Math.min(...used);
+    const candidates = used.map((n, i) => (n === min ? i : -1)).filter((i) => i >= 0);
+    return candidates[Math.floor(Math.random() * candidates.length)];
   }
 
   private pickColor(): number {

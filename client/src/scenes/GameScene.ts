@@ -2,40 +2,55 @@ import Phaser from 'phaser';
 import {
   FACINGS,
   MAX_INPUTS_PER_MESSAGE,
+  PLAYER_COLORS,
   SIM_DT,
   applyInput,
   buildCollisionGrid,
   encodeInput,
-  getExhibitPlacements,
+  getLights,
+  getPlacedProps,
+  getRooms,
+  roomAt,
   type CollisionGrid,
   type InputCommand,
   type PlayerInput,
   type PlayerMoveState,
+  type RoomArea,
   type Snapshot,
   type Welcome,
 } from '@museum/shared';
-import { MANIFEST } from '../assets/manifest';
 import { Controls } from '../input/controls';
-import { PlayerSprite, registerPlayerAnimations } from '../entities/PlayerSprite';
+import { Character } from '../entities/Character';
 import { RemotePlayer } from '../entities/RemotePlayer';
-import { MAP_DATA, MAP_KEY } from '../map';
+import { Interactions } from '../interactions/Interactions';
+import type { InteractionContext } from '../interactions/registry';
+import { MAP_DATA } from '../map';
 import type { Network } from '../net/Network';
+import { Hud, KIND_LABEL, type MinimapDot } from '../ui/Hud';
+import { buildWorld } from '../world/WorldBuilder';
+import { createProps, type Interactable } from '../world/PropLayer';
+import { Lighting } from '../world/Lighting';
 
-/** How many tiles we want to see at minimum; zoom is the largest integer that fits. */
-const VIEW_TILES_W = 24;
-const VIEW_TILES_H = 14;
+/** Visible area in tiles (at least); zoom adapts to the window. */
+const VIEW_TILES_W = 20;
+const VIEW_TILES_H = 12;
 /** Unacknowledged inputs kept for replay (~2 s). */
 const MAX_PENDING = 120;
 
 export class GameScene extends Phaser.Scene {
   private grid!: CollisionGrid;
+  private rooms!: RoomArea[];
   private controls!: Controls;
   private net!: Network;
-  private collisionLayer?: Phaser.Tilemaps.TilemapLayer | null;
+  private hud!: Hud;
+  private interactions!: Interactions;
+  private lighting!: Lighting;
+  private currentRoom?: string;
+  private minimapTimer = 0;
 
   // local player (predicted)
   private myId = '';
-  private player?: PlayerSprite;
+  private player?: Character;
   private state: PlayerMoveState = { x: 0, y: 0, facing: 'down', moving: false };
   private prev = { x: 0, y: 0 };
   private accumulator = 0;
@@ -51,34 +66,46 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
-    // --- map
-    const map = this.make.tilemap({ key: MAP_KEY });
-    const tileset = map.addTilesetImage(MANIFEST.tileset.tiledName, MANIFEST.tileset.key);
-    if (!tileset) throw new Error(`Tileset "${MANIFEST.tileset.tiledName}" not found in map`);
-    map.createLayer('floor', tileset, 0, 0)?.setDepth(-2);
-    map.createLayer('walls', tileset, 0, 0)?.setDepth(-1);
-    this.collisionLayer = map.createLayer('collision', tileset, 0, 0);
-    this.collisionLayer?.setDepth(10_000).setAlpha(0.5).setVisible(false);
+    const mapW = MAP_DATA.width * MAP_DATA.tilewidth;
+    const mapH = MAP_DATA.height * MAP_DATA.tileheight;
     this.grid = buildCollisionGrid(MAP_DATA);
+    this.rooms = getRooms(MAP_DATA);
 
-    // --- exhibits (placeholder sprites on their pedestals)
-    for (const ex of getExhibitPlacements(MAP_DATA)) {
-      const asset = MANIFEST.exhibits[ex.exhibitId] ?? MANIFEST.exhibitDefault;
-      this.add
-        .sprite(ex.x, ex.y + map.tileHeight / 2 - 4, asset.key, 0)
-        .setOrigin(0.5, 1)
-        .setDepth(ex.y + map.tileHeight / 2);
-    }
+    // --- layers: environment -> props -> (characters) -> lighting -> HTML interface
+    buildWorld(this, this.grid, this.rooms);
+    const interactables = createProps(this, getPlacedProps(MAP_DATA));
+    this.lighting = new Lighting(this, mapW, mapH);
+    this.lighting.build(getLights(MAP_DATA));
 
-    registerPlayerAnimations(this);
+    this.hud = new Hud(this.rooms, mapW, mapH);
     this.controls = new Controls(this);
+    const ctx: InteractionContext = {
+      openPanel: (c) => this.openPanel(c),
+      closePanel: () => this.hud.closePanel(),
+      inventory: this.hud.inventory,
+    };
+    this.interactions = new Interactions(this, interactables, ctx, (item) => this.defaultInteraction(item));
+    this.hud.onPanelClosed = () => (this.controls.enabled = true);
+    const onFocusChange = () => this.hud.setPrompt(this.interactions.focused);
+    // refresh prompt when focus changes (cheap: compare each frame)
+    let lastFocus: Interactable | null = null;
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, () => {
+      if (this.interactions.focused !== lastFocus) {
+        lastFocus = this.interactions.focused;
+        onFocusChange();
+      }
+    });
 
     // --- camera
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
-    cam.setRoundPixels(true);
+    cam.setBounds(0, 0, mapW, mapH);
+    cam.setBackgroundColor('#0b1620');
     this.applyZoom();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.applyZoom, this);
+
+    // --- keyboard (DOM, so it also works while an HTML panel has focus)
+    const onKey = (e: KeyboardEvent) => this.onKey(e);
+    window.addEventListener('keydown', onKey);
 
     // --- network
     this.net = this.registry.get('net') as Network;
@@ -92,20 +119,56 @@ export class GameScene extends Phaser.Scene {
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Phaser.Scale.Events.RESIZE, this.applyZoom, this);
+      window.removeEventListener('keydown', onKey);
       s.off('snapshot', onSnapshot);
       s.off('playerLeft', onLeft);
     });
-
-    // --- debug: backtick (`) or F2 toggles the collision overlay
-    const toggleDebug = () => this.collisionLayer?.setVisible(!this.collisionLayer.visible);
-    this.input.keyboard?.on('keydown-BACKTICK', toggleDebug);
-    this.input.keyboard?.on('keydown-F2', toggleDebug);
   }
 
+  // ------------------------------------------------------------ input / UI
+  private onKey(e: KeyboardEvent): void {
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+    const key = e.key.toLowerCase();
+    if (this.hud.panelOpen) {
+      if (key === 'escape' || key === 'e' || (key === 'enter' && target?.tagName !== 'BUTTON')) {
+        e.preventDefault();
+        this.hud.closePanel();
+      }
+      return;
+    }
+    if (key === 'e' || key === ' ' || key === 'enter') {
+      e.preventDefault();
+      this.interactions.trigger();
+    } else if (key === 'm') this.hud.toggleMinimap();
+    else if (key === 'i') this.hud.toggleInventory();
+    else if (key === 'h' || key === '?') this.hud.toggleHelp();
+    else if (key === 'l') this.toggleLighting();
+  }
+
+  private lightingOn = true;
+  private toggleLighting(): void {
+    this.lightingOn = !this.lightingOn;
+    this.lighting.setEnabled(this.lightingOn);
+  }
+
+  private openPanel(c: { title: string; subtitle?: string; body: string }): void {
+    this.controls.enabled = false;
+    this.hud.openPanel(c);
+  }
+
+  /** Shown when no narrative handler claimed the interaction (see interactions/registry.ts). */
+  private defaultInteraction(item: Interactable): void {
+    const title = item.prop.title || KIND_LABEL[item.kind];
+    let body = item.prop.description || 'Contenu à venir : cet élément sera relié à la narration.';
+    if (item.kind === 'door') body = item.prop.locked ? 'La porte est verrouillée.' : 'La porte est ouverte.';
+    this.openPanel({ title, subtitle: KIND_LABEL[item.kind], body });
+  }
+
+  // ------------------------------------------------------------ network
   /** (Re)initialise everything from the server's welcome (first join or reconnect). */
   private applyWelcome(w: Welcome): void {
     for (const id of [...this.remotes.keys()]) this.removeRemote(id);
-
     this.myId = w.id;
     const me = w.snapshot.players.find((p) => p.id === w.id);
     const myInfo = this.net.players.get(w.id);
@@ -117,11 +180,15 @@ export class GameScene extends Phaser.Scene {
     this.accumulator = 0;
 
     this.player?.destroy();
-    this.player = new PlayerSprite(this, this.state.x, this.state.y, myInfo?.color, myInfo?.nickname, true);
-    this.cameras.main.startFollow(this.player.sprite, true);
-
+    this.player = new Character(this, { color: myInfo?.color, look: myInfo?.look, nickname: myInfo?.nickname, isLocal: true });
+    this.player.setState(this.state.x, this.state.y, this.state.facing, false);
+    this.cameras.main.startFollow(this.followTarget, false, 0.14, 0.14);
+    this.cameras.main.centerOn(this.state.x, this.state.y);
     this.onSnapshot(w.snapshot);
   }
+
+  /** Camera follows a point slightly above the feet (centre of the character). */
+  private followTarget = { x: 0, y: 0 };
 
   private onSnapshot(snap: Snapshot): void {
     const now = performance.now();
@@ -135,7 +202,7 @@ export class GameScene extends Phaser.Scene {
       let r = this.remotes.get(ps.id);
       if (!r) {
         const info = this.net.players.get(ps.id);
-        if (!info) continue; // "playerJoined" not received yet
+        if (!info) continue;
         r = new RemotePlayer(this, info, ps);
         this.remotes.set(ps.id, r);
       } else {
@@ -164,21 +231,27 @@ export class GameScene extends Phaser.Scene {
   private applyZoom(): void {
     const { width, height } = this.scale;
     const ts = this.grid.tileSize;
-    const zoom = Math.max(1, Math.floor(Math.min(width / (VIEW_TILES_W * ts), height / (VIEW_TILES_H * ts))));
+    const zoom = Math.max(1, Math.min(width / (VIEW_TILES_W * ts), height / (VIEW_TILES_H * ts)));
     this.cameras.main.setZoom(zoom);
   }
 
-  update(_time: number, deltaMs: number): void {
+  // ------------------------------------------------------------ frame
+  /** Real wall-clock time of the previous frame (Phaser's own delta is smoothed and lies on slow machines). */
+  private lastFrameAt = 0;
+
+  update(): void {
     if (!this.player) return;
+    const nowMs = performance.now();
+    const deltaMs = this.lastFrameAt ? Math.min(nowMs - this.lastFrameAt, 250) : 16.7;
+    this.lastFrameAt = nowMs;
 
     // Fixed-step prediction (same step as the server), rendered with interpolation.
-    this.accumulator += Math.min(deltaMs / 1000, 0.25);
+    this.accumulator += deltaMs / 1000;
     while (this.accumulator >= SIM_DT) {
       this.prev.x = this.state.x;
       this.prev.y = this.state.y;
       const input = this.controls.read();
       const k = encodeInput(input);
-      // Idle steps change nothing, so they are not sent (saves bandwidth).
       if (k !== 0) {
         const seq = ++this.seq;
         this.pending.push({ seq, input });
@@ -191,14 +264,32 @@ export class GameScene extends Phaser.Scene {
     while (this.outbox.length > 0) this.net.sendInputs(this.outbox.splice(0, MAX_INPUTS_PER_MESSAGE));
 
     const a = this.accumulator / SIM_DT;
-    this.player.setState(
-      this.prev.x + (this.state.x - this.prev.x) * a,
-      this.prev.y + (this.state.y - this.prev.y) * a,
-      this.state.facing,
-      this.state.moving,
-    );
+    const rx = this.prev.x + (this.state.x - this.prev.x) * a;
+    const ry = this.prev.y + (this.state.y - this.prev.y) * a;
+    this.player.setState(rx, ry, this.state.facing, this.state.moving);
+    this.player.update(deltaMs);
+    this.followTarget.x = rx;
+    this.followTarget.y = ry - 16;
 
-    const now = performance.now();
-    for (const r of this.remotes.values()) r.update(now);
+    for (const r of this.remotes.values()) r.update(nowMs, deltaMs);
+
+    // interactions + room name + minimap
+    this.interactions.update(rx, ry, deltaMs);
+    const room = roomAt(this.rooms, rx, ry);
+    if (room && room.kind === 'room' && room.roomId !== this.currentRoom) {
+      this.currentRoom = room.roomId;
+      this.hud.showRoom(room.title);
+    }
+    this.minimapTimer -= deltaMs;
+    if (this.minimapTimer <= 0) {
+      this.minimapTimer = 120;
+      const dots: MinimapDot[] = [];
+      for (const [id, r] of this.remotes) {
+        const color = this.net.players.get(id)?.color ?? PLAYER_COLORS[0];
+        dots.push({ x: r.view.x, y: r.view.y, color: `#${color.toString(16).padStart(6, '0')}` });
+      }
+      dots.push({ x: rx, y: ry, color: '#C5A05B', self: true });
+      this.hud.drawMinimap(dots, this.currentRoom);
+    }
   }
 }

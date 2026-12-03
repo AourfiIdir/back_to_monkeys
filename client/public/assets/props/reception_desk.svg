@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="78" viewBox="0 0 140 78">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<ellipse cx="70" cy="69" rx="66" ry="7" fill="#000" opacity="0.3" filter="url(#soft)"/>
+<path d="M6 30 Q70 16 134 30 L134 68 Q70 56 6 68 Z" fill="#7a5236" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M100 25 Q120 27 134 30 L134 68 Q118 64 100 62 Z" fill="#553722" />
+<line x1="8" y1="40" x2="132" y2="40" stroke="#C5A05B" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+<path d="M24 44 L24 60 Q35 58 46 57 L46 42 Q35 43 24 44 Z" fill="#9b6d47" stroke="#101d28" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M94 42 L94 57 Q105 58 116 60 L116 44 Q105 43 94 42 Z" fill="#9b6d47" stroke="#101d28" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="54" y="44" width="32" height="10" rx="1.5" fill="#C5A05B" stroke="#101d28" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70" y="51.6" font-family="Georgia, serif" font-size="6.6" font-weight="700" text-anchor="middle" fill="#142635">ACCUEIL</text>
+<path d="M6 22 Q70 8 134 22 L134 30 Q70 16 6 30 Z" fill="#28605C" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 23 Q70 10 130 23" fill="none" stroke="#3b827c" stroke-width="1.6"/>
+<!-- items on the desk -->
+<path d="M28 16 L44 13 L46 20 L30 23 Z" fill="#f8f2e4" stroke="#101d28" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><line x1="37" y1="14" x2="38.4" y2="21.6" stroke="#cdbf9f" stroke-width="1" stroke-linecap="round" />
+<ellipse cx="104" cy="16" rx="6" ry="4.2" fill="#C5A05B" stroke="#101d28" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104" cy="11.5" r="1.4" fill="#957637"/>
+<ellipse cx="70" cy="15" rx="4" ry="2.6" fill="#793D49" stroke="#101d28" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

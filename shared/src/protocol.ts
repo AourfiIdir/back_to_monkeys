@@ -29,6 +29,8 @@ export interface PlayerInfo {
   id: string;
   nickname: string;
   color: number;
+  /** Accessory index, 0..PLAYER_LOOKS-1. */
+  look: number;
 }
 
 export interface PlayerSnap {

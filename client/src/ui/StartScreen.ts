@@ -11,13 +11,13 @@ export function showStartScreen(net: Network): Promise<Welcome> {
   wrap.innerHTML = `
     <form class="start-card" novalidate>
       <h1>Le Musée qui s'efface</h1>
-      <p class="subtitle">2046. Tes souvenirs du futur s'effacent… Viens les sauver avec les autres visiteurs.</p>
+      <p class="subtitle">Les portes du musée s'ouvrent à la tombée de la nuit…</p>
       <label for="nickname">Ton pseudo</label>
       <input id="nickname" name="nickname" type="text" autocomplete="nickname"
              minlength="${NICKNAME_MIN}" maxlength="${NICKNAME_MAX}" required />
       <p class="error" role="alert" aria-live="assertive"></p>
       <button type="submit">Entrer dans le musée</button>
-      <p class="help">Déplacement : flèches, WASD ou ZQSD</p>
+      <p class="help">Flèches · ZQSD · WASD — <kbd>E</kbd> pour interagir</p>
     </form>`;
   ui.appendChild(wrap);
 

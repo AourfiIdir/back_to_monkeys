@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
-import { MANIFEST } from '../assets/manifest';
-import { MAP_DATA, MAP_KEY } from '../map';
+import { createFxTextures, preloadManifest, sliceSheets } from '../assets/loader';
 
 /** Loads every asset listed in the manifest, then starts the game. */
 export class BootScene extends Phaser.Scene {
@@ -11,20 +10,16 @@ export class BootScene extends Phaser.Scene {
   preload(): void {
     const { width, height } = this.scale;
     const label = this.add
-      .text(width / 2, height / 2, 'Chargement…', { fontFamily: 'system-ui', fontSize: '20px', color: '#f5f1e8' })
+      .text(width / 2, height / 2, 'Ouverture du musée…', { fontFamily: 'Georgia, serif', fontSize: '22px', color: '#C5A05B' })
       .setOrigin(0.5);
-    this.load.on('progress', (p: number) => label.setText(`Chargement… ${Math.round(p * 100)} %`));
+    this.load.on('progress', (p: number) => label.setText(`Ouverture du musée… ${Math.round(p * 100)} %`));
     this.load.on('loaderror', (file: Phaser.Loader.File) => console.error('[assets] failed to load', file.key, file.url));
-
-    this.load.image(MANIFEST.tileset.key, MANIFEST.tileset.url);
-    const sheets = [MANIFEST.player, MANIFEST.exhibitDefault, ...Object.values(MANIFEST.exhibits)];
-    for (const s of sheets) {
-      this.load.spritesheet(s.key, s.url, { frameWidth: s.frameWidth, frameHeight: s.frameHeight });
-    }
+    preloadManifest(this);
   }
 
   create(): void {
-    this.cache.tilemap.add(MAP_KEY, { format: Phaser.Tilemaps.Formats.TILED_JSON, data: MAP_DATA });
+    sliceSheets(this);
+    createFxTextures(this);
     this.scene.start('game');
   }
 }

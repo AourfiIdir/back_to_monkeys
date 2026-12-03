@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="44" viewBox="0 0 72 44">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<ellipse cx="36" cy="37" rx="32" ry="4" fill="#000" opacity="0.3" filter="url(#soft)"/>
+<rect x="9" y="26" width="5" height="12" rx="1" fill="#553722" stroke="#101d28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="58" y="26" width="5" height="12" rx="1" fill="#553722" stroke="#101d28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<g>
+<rect x="4" y="23" width="64" height="7" rx="2" fill="#7a5236" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="4" y="14" width="64" height="11" rx="2" fill="#793D49" stroke="#101d28" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<line x1="8" y1="18" x2="64" y2="18" stroke="#9a5562" stroke-width="1.6" stroke-linecap="round" />
+<line x1="4" y1="30" x2="68" y2="30" stroke="#C5A05B" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+</svg>

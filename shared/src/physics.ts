@@ -15,22 +15,42 @@ export function isSolidTile(grid: CollisionGrid, tx: number, ty: number): boolea
   return grid.solid[ty * grid.width + tx] === 1;
 }
 
-/** Does a box centred on (x, y) overlap any solid tile? */
+/** Does a box centred on (x, y) overlap any solid tile or collision rect? */
 export function boxCollides(grid: CollisionGrid, x: number, y: number, hw = HALF_W, hh = HALF_H): boolean {
   const ts = grid.tileSize;
-  const x0 = Math.floor((x - hw) / ts);
-  const x1 = Math.floor((x + hw - EPS) / ts);
-  const y0 = Math.floor((y - hh) / ts);
-  const y1 = Math.floor((y + hh - EPS) / ts);
+  const left = x - hw;
+  const right = x + hw;
+  const top = y - hh;
+  const bottom = y + hh;
+  const x0 = Math.floor(left / ts);
+  const x1 = Math.floor((right - EPS) / ts);
+  const y0 = Math.floor(top / ts);
+  const y1 = Math.floor((bottom - EPS) / ts);
   for (let ty = y0; ty <= y1; ty++) {
     for (let tx = x0; tx <= x1; tx++) {
       if (isSolidTile(grid, tx, ty)) return true;
     }
   }
+  for (const r of grid.rects) {
+    if (left < r.x + r.w && right > r.x && top < r.y + r.h && bottom > r.y) return true;
+  }
   return false;
 }
 
-/** Move along X then Y; on contact, snap flush against the wall. */
+/** Largest fraction t in [0, 1] of the move (dx, dy) that stays free (deterministic binary search). */
+function freeFraction(grid: CollisionGrid, x: number, y: number, dx: number, dy: number): number {
+  if (!boxCollides(grid, x + dx, y + dy)) return 1;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 10; i++) {
+    const mid = (lo + hi) / 2;
+    if (boxCollides(grid, x + dx * mid, y + dy * mid)) hi = mid;
+    else lo = mid;
+  }
+  return lo;
+}
+
+/** Move along X then Y; on contact, stop flush against the obstacle (slides along walls). */
 export function moveWithCollisions(
   grid: CollisionGrid,
   x: number,
@@ -38,34 +58,12 @@ export function moveWithCollisions(
   dx: number,
   dy: number,
 ): { x: number; y: number } {
-  const ts = grid.tileSize;
-
-  if (dx !== 0) {
-    const nx = x + dx;
-    if (!boxCollides(grid, nx, y)) {
-      x = nx;
-    } else if (dx > 0) {
-      const col = Math.floor((nx + HALF_W - EPS) / ts);
-      x = Math.max(x, col * ts - HALF_W);
-    } else {
-      const col = Math.floor((nx - HALF_W) / ts);
-      x = Math.min(x, (col + 1) * ts + HALF_W);
-    }
+  if (boxCollides(grid, x, y)) {
+    // Stuck inside something (e.g. a door got locked on us): allow free movement to escape.
+    return { x: x + dx, y: y + dy };
   }
-
-  if (dy !== 0) {
-    const ny = y + dy;
-    if (!boxCollides(grid, x, ny)) {
-      y = ny;
-    } else if (dy > 0) {
-      const row = Math.floor((ny + HALF_H - EPS) / ts);
-      y = Math.max(y, row * ts - HALF_H);
-    } else {
-      const row = Math.floor((ny - HALF_H) / ts);
-      y = Math.min(y, (row + 1) * ts + HALF_H);
-    }
-  }
-
+  if (dx !== 0) x += dx * freeFraction(grid, x, y, dx, 0);
+  if (dy !== 0) y += dy * freeFraction(grid, x, y, 0, dy);
   return { x, y };
 }
 

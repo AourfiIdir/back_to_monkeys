@@ -18,9 +18,11 @@ async function start(): Promise<void> {
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
-    backgroundColor: '#0d0e17',
-    pixelArt: true, // nearest-neighbour scaling, no blur
-    roundPixels: true,
+    backgroundColor: '#0b1620',
+    // smooth 2.5D cartoon art (not pixel art): linear filtering, no pixel snapping
+    pixelArt: false,
+    antialias: true,
+    roundPixels: false,
     scale: {
       mode: Phaser.Scale.RESIZE,
       width: window.innerWidth,
@@ -30,12 +32,6 @@ async function start(): Promise<void> {
   });
   game.registry.set('net', net);
   game.registry.set('welcome', welcome);
-
-  // Small controls reminder (HTML, so screen readers can read it)
-  const hint = document.createElement('div');
-  hint.className = 'hint';
-  hint.textContent = 'Se déplacer : flèches, WASD ou ZQSD';
-  document.getElementById('ui')?.appendChild(hint);
 
   // Expose for debugging in the browser console
   (window as unknown as { game: Phaser.Game; net: Network }).game = game;

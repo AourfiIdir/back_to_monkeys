@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="18" viewBox="0 0 100 18">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+
+<rect x="1.5" y="1.5" width="97" height="15" rx="2" fill="#142635" stroke="#C5A05B" stroke-width="1.8"/>
+<text x="50" y="12.2" font-family="Georgia, serif" font-size="8" letter-spacing="1" font-weight="700" text-anchor="middle" fill="#C5A05B">ARCHIVES · ACCÈS RESTREINT</text>
+</svg>

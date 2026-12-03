@@ -28,7 +28,7 @@ process.on('unhandledRejection', (reason) => log.error('unhandledRejection', { r
 
 const PORT = Number(process.env.PORT) || SERVER_PORT;
 const MAP_PATH = fileURLToPath(new URL('../../shared/maps/museum.tmj', import.meta.url));
-const CLIENT_DIST = fileURLToPath(new URL('../../client/dist', import.meta.url));
+const CLIENT_DIST = process.env.CLIENT_DIST ?? fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 const map = JSON.parse(readFileSync(MAP_PATH, 'utf8')) as TiledMap;
 const world = new GameWorld(map);
@@ -68,7 +68,7 @@ io.on('connection', (socket) => {
       const player = world.addPlayer(socket.id, nickname);
       joined = true;
       socket.join(ROOM);
-      socket.to(ROOM).emit('playerJoined', { id: player.id, nickname: player.nickname, color: player.color });
+      socket.to(ROOM).emit('playerJoined', { id: player.id, nickname: player.nickname, color: player.color, look: player.look });
       ack({ ok: true, welcome: { id: socket.id, players: world.infos(), snapshot: world.snapshot() } });
       log.info('player joined', { id: socket.id, nickname, addr, players: world.players.size });
     } catch (err) {

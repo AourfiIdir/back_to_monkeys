@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="208" viewBox="0 0 160 208">
+<defs>
+<filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+
+</defs>
+<g transform="translate(0 0)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cdown0"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cdown0)">
+  <ellipse cx="17" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(40 0)">
+<ellipse cx="14" cy="43.5" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="27.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cdown1"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cdown1)">
+  <ellipse cx="17" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(80 0)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cdown2"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cdown2)">
+  <ellipse cx="17" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(120 0)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="43.5" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="27.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cdown3"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cdown3)">
+  <ellipse cx="17" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(0 52)">
+<ellipse cx="16" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="24" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cleft0"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cleft0)">
+  <ellipse cx="19" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="15" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="22" cy="33" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(40 52)">
+<ellipse cx="20" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="20" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cleft1"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cleft1)">
+  <ellipse cx="19" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="15" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="19" cy="31.5" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(80 52)">
+<ellipse cx="16" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="24" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cleft2"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cleft2)">
+  <ellipse cx="19" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="15" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="22" cy="33" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(120 52)">
+<ellipse cx="12" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="28" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cleft3"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cleft3)">
+  <ellipse cx="19" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="15" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="25" cy="31.5" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(0 104)">
+<ellipse cx="16" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="24" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cright0"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cright0)">
+  <ellipse cx="15" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="11" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="18" cy="33" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(40 104)">
+<ellipse cx="12" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="28" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cright1"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cright1)">
+  <ellipse cx="15" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="11" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="21" cy="31.5" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(80 104)">
+<ellipse cx="16" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="24" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cright2"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cright2)">
+  <ellipse cx="15" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="11" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="18" cy="33" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(120 104)">
+<ellipse cx="20" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="20" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+<clipPath id="cright3"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cright3)">
+  <ellipse cx="15" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="11" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="15" cy="31.5" rx="3.6" ry="5.2" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(0 156)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cup0"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cup0)">
+  <ellipse cx="17" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(40 156)">
+<ellipse cx="14" cy="43.5" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="27.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cup1"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cup1)">
+  <ellipse cx="17" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(80 156)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="31" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cup2"><ellipse cx="20" cy="29" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cup2)">
+  <ellipse cx="17" cy="26" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="19" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 19)"/>
+</g>
+<ellipse cx="20" cy="29" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g><g transform="translate(120 156)">
+<ellipse cx="14" cy="46" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="26" cy="43.5" rx="5" ry="3.3" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="6.8" cy="31.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="33.2" cy="27.5" rx="3.4" ry="5" fill="#cfc9bb" stroke="#101d28" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="cup3"><ellipse cx="20" cy="27.5" rx="13.5" ry="17"/></clipPath>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="#cfc9bb"/>
+<g clip-path="url(#cup3)">
+  <ellipse cx="17" cy="24.5" rx="13.5" ry="17" fill="#f4f1ea"/>
+  <ellipse cx="13" cy="17.5" rx="3" ry="4.5" fill="#ffffff" opacity="0.85" transform="rotate(-20 13 17.5)"/>
+</g>
+<ellipse cx="20" cy="27.5" rx="13.5" ry="17" fill="none" stroke="#101d28" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

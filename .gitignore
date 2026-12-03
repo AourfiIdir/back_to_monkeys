@@ -4,3 +4,5 @@ dist/
 .env
 .DS_Store
 *.tiled-session
+cloudflared
+cloudflared*.deb

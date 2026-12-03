@@ -27,11 +27,12 @@ Other players open the URL in their browser. How they reach your machine:
 
 **A. Public link (works from anywhere, easiest, nothing to configure):** a Cloudflare quick tunnel (free, no account).
 ```bash
-# once, inside WSL/Linux:
-curl -L -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
-chmod +x cloudflared
+# once, inside WSL/Linux (installs outside the repo: don't commit this 40 MB binary):
+mkdir -p ~/.local/bin
+curl -L -o ~/.local/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+chmod +x ~/.local/bin/cloudflared
 # each time, in a second terminal while "npm run host" is running:
-./cloudflared tunnel --url http://localhost:3000
+~/.local/bin/cloudflared tunnel --url http://localhost:3000
 ```
 It prints a link like `https://something-random.trycloudflare.com`. Send it to the others. The link changes every time you restart the tunnel.
 

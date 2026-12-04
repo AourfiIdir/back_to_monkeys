@@ -23,7 +23,7 @@
       "tagline": "Une expédition, de la forêt aux grands fonds.",
       "description": "Le retour du dodo en 2037, des hybrides nés sans intervention humaine, et une créature géante sous le triangle des Bermudes.",
       "zones": ["Forêt de l'île", "Station d'observation", "Océan"],
-      "status": "preparation"
+      "status": "open"
     },
     {
       "id": "culture",

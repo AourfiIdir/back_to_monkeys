@@ -103,6 +103,39 @@ export const PROP_CATALOG: Record<string, PropDef> = {
   // property `exhibit` (id in shared/content/exhibits.json) and optionally `item` (preselected item).
   /** Room plan lectern at the room's entrance. */
   tech_plan: { layer: 'object', frontPad: 14, footprint: [40, 12], interact: 'plan', interactOffset: [0, 18], interactRadius: 52 },
+  // ---- Nature & Grandes Découvertes (forest / station / ocean); `exhibit` = nat-…
+  /** Dodo enclosure: low fence, stream, tambalacoque tree, nest, two adults and a chick. */
+  nat_dodo: { layer: 'object', frontPad: 10, footprint: [176, 80], interact: 'exhibit', interactOffset: [0, 24], interactRadius: 92 },
+  /** Mud slab with dodo tracks (walkable). */
+  nat_tracks: { layer: 'decal', interact: 'exhibit', interactOffset: [0, -10], interactRadius: 50 },
+  /** Small field display case: feathers. */
+  nat_feather: { layer: 'object', frontPad: 14, footprint: [30, 18], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 48 },
+  /** Small field display case: tambalacoque seeds. */
+  nat_seeds: { layer: 'object', frontPad: 14, footprint: [30, 18], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 48 },
+  /** Ornithologists' camp: field table, notebooks, binoculars, small tent. */
+  nat_camp: { layer: 'object', frontPad: 14, footprint: [96, 36], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 64 },
+  /** Wooden information board (`accent` = zone colour). */
+  nat_board: { layer: 'object', frontPad: 14, footprint: [60, 12], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 54 },
+  /** Forest tree (collision = trunk only); `variant` 0-2 = shape. */
+  nat_tree: { layer: 'object', footprint: [24, 14] },
+  /** Compatibility map: wall screen. */
+  nat_compat: { layer: 'wall', interact: 'exhibit', interactOffset: [0, 46], interactRadius: 70, depthOffset: 12 },
+  /** Specimen tank with a small hybrid model; `item` = specimen. */
+  nat_tank: { layer: 'object', frontPad: 14, footprint: [36, 24], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 44 },
+  /** Identification desk: microscope + terminal. */
+  nat_idlab: { layer: 'object', frontPad: 14, footprint: [84, 32], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 60 },
+  /** Ethics board: three panels (trade / military / protection). */
+  nat_ethics: { layer: 'object', frontPad: 14, footprint: [100, 14], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 64 },
+  /** Big underwater window on the north wall, the creature's silhouette passing behind. */
+  nat_window: { layer: 'wall', interact: 'exhibit', interactOffset: [0, 56], interactRadius: 110, depthOffset: 12 },
+  /** Ship's sonar console. */
+  nat_sonar: { layer: 'object', frontPad: 14, footprint: [92, 34], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 64 },
+  /** Hydrophone listening post (headphones). */
+  nat_hydro: { layer: 'object', frontPad: 14, footprint: [56, 30], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 54 },
+  /** Map table of the Bermuda triangle. */
+  nat_bmap: { layer: 'object', frontPad: 14, footprint: [112, 56], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 72 },
+  /** Expedition archive cabinet with the open logbook. */
+  nat_archive: { layer: 'object', frontPad: 14, footprint: [52, 22], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 52 },
   // ---- memorial garden « L'héritage des vies »
   /** Memorial stele with a screen (portrait + story), against the north wall; `exhibit` = garden-…. */
   garden_stele: { layer: 'object', frontPad: 14, footprint: [46, 26], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 50 },

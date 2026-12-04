@@ -1454,3 +1454,125 @@ body.hud-busy .hud-cartel {
   display: inline-block;
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------ room activities (activities/ActivityUi.ts) */
+.ex-activity {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eef4ec;
+  border: 1px solid #b9cfb2;
+}
+.ex-activity h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+}
+.ex-activity p {
+  margin: 4px 0;
+}
+.ex-activity-kicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #28605c;
+  font-weight: 700;
+}
+.ex-activity-status {
+  font-size: 13px;
+  color: #4a5a52;
+}
+.ex-activity-go {
+  margin-top: 6px;
+}
+.act-clues ul {
+  margin: 6px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.act-clues li {
+  margin: 6px 0;
+  line-height: 1.4;
+}
+.act-clues li.missing {
+  color: #6b6b6b;
+}
+.act-progress {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #28605c;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.act-prompt {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.act-data {
+  margin: 0 0 12px;
+  padding: 8px 12px 8px 28px;
+  background: #142635;
+  color: #bfe9ff;
+  border-radius: 6px;
+  font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.act-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.act-option {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #c9bfa8;
+  background: #fffaf0;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  color: #142635;
+}
+.act-option:hover:not(:disabled),
+.act-option:focus-visible {
+  border-color: #28605c;
+  outline: 2px solid #28605c;
+}
+.act-option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.act-option.right {
+  opacity: 1;
+  background: #dff1e3;
+  border-color: #3a8a55;
+}
+.act-option.wrong {
+  background: #f6e1e1;
+  border-color: #b35a5a;
+}
+.act-option.chosen {
+  opacity: 1;
+  background: #e8e2f5;
+  border-color: #7a64b8;
+}
+.act-feedback {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f1ece0;
+  line-height: 1.45;
+}
+.act-feedback.right {
+  background: #dff1e3;
+}
+.act-feedback.wrong {
+  background: #f6e1e1;
+}
+.act-score {
+  font-size: 20px;
+  font-weight: 700;
+  color: #28605c;
+}

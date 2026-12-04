@@ -17,6 +17,9 @@ export const ZONE_ACCENT: Record<string, string> = {
   dreamvision: '#7b7fe6',
   animalink: '#7fb36a',
   memotaste: '#e09a52',
+  forest: '#4d9a4f',
+  station: '#c9a46a',
+  ocean: '#2f7fa8',
 };
 
 /** Materials of the labs (created once). */

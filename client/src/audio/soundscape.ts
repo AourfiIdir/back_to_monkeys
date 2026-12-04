@@ -7,6 +7,10 @@
  *   dreamvision    : a low, slow pad and distant chimes (calmer, darker)
  *   animalink      : + a purr or a little chirp now and then
  *   memotaste      : warmer room tone, something simmering, a clink of glass
+ *   forest         : wind in the leaves, birds calling now and then
+ *   station        : quiet room tone, wind outside, a radio ping
+ *   ocean          : surf, a deep rumble, a whale call now and then
+ *   garden         : evening air, a few soft chimes
  *   other places   : a soft room tone (their own ambiences come with their rooms)
  *
  * The browser only allows sound after a click or a key: the context starts on the first one.
@@ -265,6 +269,38 @@ const BUILDERS: Record<string, (s: Soundscape, a: Ambience) => void> = {
       if (purr) s.breath(at, 1.8, 140, 0.09, a.gain, 24);
       else [0, 0.16].forEach((d) => s.blip(1900, at + d, 0.12, 0.012, 'sine', a.gain, 1.35));
       purr = !purr;
+    });
+  },
+  forest(s, a) {
+    const wind = s.noiseBed(a, 'bandpass', 900, 0.03, 0.5);
+    void wind;
+    a.tick = every(2.5, 6, (at) => {
+      // a little two- or three-note bird call
+      const base = 2200 + Math.random() * 1400;
+      const n = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) s.blip(base * (1 + (i % 2) * 0.18), at + i * 0.13, 0.09, 0.008, 'sine', a.gain, 1.25);
+    });
+  },
+  station(s, a) {
+    s.noiseBed(a, 'lowpass', 420, 0.03);
+    s.noiseBed(a, 'bandpass', 300, 0.012, 0.4);
+    a.tick = every(10, 18, (at) => [0, 0.2].forEach((d) => s.blip(1560, at + d, 0.08, 0.006, 'square', a.gain)));
+  },
+  ocean(s, a) {
+    s.noiseBed(a, 'lowpass', 380, 0.05);
+    s.tone(a, 55, 0.006, 0.05);
+    const surf = every(5, 8, (at) => s.breath(at, 3.2, 420, 0.035, a.gain));
+    const whale = every(14, 24, (at) => s.blip(180 + Math.random() * 60, at, 2.2, 0.01, 'sine', a.gain, 1.5));
+    a.tick = (now) => {
+      surf(now);
+      whale(now);
+    };
+  },
+  garden(s, a) {
+    s.noiseBed(a, 'lowpass', 600, 0.025);
+    a.tick = every(7, 13, (at) => {
+      const f = [784, 988, 1175][Math.floor(Math.random() * 3)];
+      s.blip(f, at, 2.0, 0.006, 'sine', a.gain);
     });
   },
   memotaste(s, a) {

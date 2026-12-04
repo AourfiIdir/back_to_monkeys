@@ -390,7 +390,50 @@ const taste: Painter = (x, w, h, t, item) => {
   x.textAlign = 'start';
 };
 
+/** Hydrophone recordings (Nature, ocean): a scrolling waveform + spectrogram, one shape per sound. */
+const waves: Painter = (x, w, h, t, item) => {
+  x.fillStyle = '#071c2c';
+  x.fillRect(0, 0, w, h);
+  const mid = h * 0.42;
+  const shape: Record<string, (u: number) => number> = {
+    // humpback song: rising and falling phrases
+    humpback: (u) => Math.sin(u * 0.09) * Math.sin(u * 0.012 + Math.sin(u * 0.003) * 3) * 0.8,
+    // the Bloop: one huge rumble that fades
+    bloop: (u) => Math.sin(u * 0.03) * Math.exp(-(((u % 900) - 200) ** 2) / 40000) * 1,
+    // the 2043 call: very low, slow, regular
+    creature: (u) => Math.sin(u * 0.012) * (0.55 + 0.35 * Math.sin(u * 0.002)),
+  };
+  const f = shape[item ?? ''] ?? shape.humpback;
+  x.strokeStyle = '#7fe0ff';
+  x.lineWidth = 2;
+  x.beginPath();
+  for (let i = 0; i <= w; i += 2) {
+    const v = f(i + t * 120) * mid * 0.8;
+    if (i === 0) x.moveTo(i, mid + v);
+    else x.lineTo(i, mid + v);
+  }
+  x.stroke();
+  // spectrogram strip (frequency vs time)
+  const top = h * 0.72;
+  const rows = 10;
+  for (let c = 0; c < 48; c++) {
+    const u = c * (w / 48) + t * 120;
+    const a = Math.abs(f(u));
+    for (let r = 0; r < rows; r++) {
+      const low = item === 'creature' ? r > rows - 3 : item === 'bloop' ? r > rows - 5 : Math.abs(r - (rows / 2 + Math.sin(u * 0.01) * 3)) < 2;
+      const k = low ? a : a * 0.15;
+      x.fillStyle = `rgba(127, 224, 255, ${Math.min(1, k)})`;
+      x.fillRect((c * w) / 48, top + (r * (h - top - 6)) / rows, w / 48 - 1, (h - top - 6) / rows - 1);
+    }
+  }
+  x.fillStyle = '#9fc7d8';
+  x.font = '12px sans-serif';
+  x.fillText('aigu', 6, top + 10);
+  x.fillText('grave', 6, h - 8);
+};
+
 export const VISUALS: Record<string, Painter> = {
+  waves,
   dream: (x, w, h, t, item) => (DREAMS[item ?? ''] ?? DREAMS.city)(x, w, h, t),
   brainwave,
   signal,

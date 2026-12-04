@@ -68,6 +68,28 @@
     "body": "Une nouvelle version du musée vient d'être installée pendant votre visite. Rechargez la page pour retrouver les bons murs et les nouvelles salles.",
     "button": "Recharger la page"
   },
+  "share": {
+    "title": "Photo souvenir",
+    "intro": "Voici votre photo du musée. Vous pouvez la télécharger, ou la publier sur le compte Instagram du musée.",
+    "download": "Télécharger la photo",
+    "publish": "Publier sur Instagram",
+    "publishing": "Publication en cours… cela peut prendre une minute.",
+    "done": "Publiée ! Merci pour votre visite.",
+    "donePending": "Envoyée ! Instagram la met en ligne dans quelques instants.",
+    "doneDraft": "Envoyée : l'équipe du musée la publiera après relecture.",
+    "doneTest": "Mode test du serveur : l'image a bien été envoyée, mais rien n'a été publié.",
+    "openPost": "Voir la publication",
+    "failed": "La publication n'a pas pu aboutir. Vous pouvez toujours télécharger la photo.",
+    "cooldown": "Une photo vient déjà d'être publiée : réessayez dans quelques minutes.",
+    "limit": "Le nombre maximum de publications pour aujourd'hui est atteint. Vous pouvez toujours télécharger la photo.",
+    "disabled": "Le partage sur Instagram n'est pas activé sur ce serveur : vous pouvez télécharger la photo.",
+    "notice": "Seule l'image de la salle est publiée : ni votre pseudo, ni celui des autres visiteurs. La légende est écrite automatiquement par le musée.",
+    "band": "Le futur est devenu notre histoire.",
+    "captionPlace": "Instantané du Musée 2046 · {place}",
+    "captionExhibit": "« {exhibit} » · {place}",
+    "captionEnd": "Le futur est devenu notre histoire. Un musée de fiction imaginé pendant la Nuit de l'Info 2026 : les inventions et découvertes après 2026 sont inventées.",
+    "hashtags": "#Musee2046 #NuitDeLInfo #NDI2026 #museum #futur"
+  },
   "soon": "Ce guichet ouvre très bientôt : les inscriptions sont en préparation.",
   "preparation": "Salle en cours d'installation : les expositions arrivent bientôt. Vous pouvez déjà découvrir le lieu."
 }

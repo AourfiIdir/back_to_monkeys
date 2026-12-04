@@ -7,6 +7,7 @@ import museumJson from '../content/museum.json';
 import roomsJson from '../content/rooms.json';
 import timelineJson from '../content/timeline.json';
 import exhibitsJson from '../content/exhibits.json';
+import activitiesJson from '../content/activities.json';
 import type { TiledMap } from './tiled';
 import { getPlacedProps, getRooms } from './tiled';
 
@@ -38,6 +39,8 @@ export interface MuseumContent {
   fresco: { title: string; subtitle: string; body: string; note?: string };
   /** Shown when the server runs a newer map than this page (reload needed). */
   outdated: { title: string; body: string; button: string };
+  /** Photo souvenir (screenshot + Instagram share through the server). */
+  share: ShareTexts;
   /** Shown at a counter whose registration is not open yet. */
   soon: string;
   /** Shown on the "en préparation" sign of rooms that are not furnished yet. */
@@ -97,6 +100,15 @@ export interface ExhibitItem {
   story?: string;
 }
 
+export interface ExhibitImage {
+  /** Path under client/public/, e.g. "assets/garden/portrait-ines.svg". */
+  src: string;
+  /** Text alternative (accessibility): what the picture shows. */
+  alt: string;
+  /** Credit / caption shown under the picture (author, licence, "illustration"). */
+  caption?: string;
+}
+
 export interface ExhibitDocument {
   title: string;
   /** Date, author, reference… */
@@ -131,8 +143,72 @@ export interface ExhibitContent {
   action?: string;
   /** Visual sequence drawn in the panel (client/src/exhibits/visuals.ts key). */
   visual?: string;
+  /** Activity started from this exhibit's panel (activities.json id). */
+  activity?: string;
+  /** A picture shown at the top of the panel (and on the object in 3D when it has a screen). */
+  image?: ExhibitImage;
   /** For the future game modes: what the visitor learns here (missions can point at it). */
   objectives?: string[];
+  draft?: boolean;
+}
+
+/**
+ * A room activity (Lot 4, D5), played alone or side by side, never scored on a server:
+ *  - quiz: questions with one right answer each, explained (dodo hunt, hybrids, expedition data);
+ *  - dilemma: choices without a right answer, each with its consequences (protection dilemma).
+ * `clues`: exhibits to examine first; their text is shown once the exhibit has been opened.
+ */
+export interface ShareTexts {
+  title: string;
+  intro: string;
+  download: string;
+  publish: string;
+  publishing: string;
+  done: string;
+  /** Accepted, Instagram still processing it. */
+  donePending: string;
+  doneDraft: string;
+  doneTest: string;
+  openPost: string;
+  failed: string;
+  cooldown: string;
+  limit: string;
+  disabled: string;
+  notice: string;
+  /** Line drawn in the band under the picture. */
+  band: string;
+  /** Caption templates ({place}, {exhibit}); the SERVER writes the caption, never the visitor. */
+  captionPlace: string;
+  captionExhibit: string;
+  captionEnd: string;
+  hashtags: string;
+}
+
+export interface ActivityOption {
+  text: string;
+  correct?: boolean;
+  /** Shown after choosing: why it is right / wrong, or (dilemma) what follows from this choice. */
+  feedback: string;
+}
+export interface ActivityQuestion {
+  prompt: string;
+  /** Data shown with the question (sonar readings, a specimen's description…). */
+  data?: string[];
+  options: ActivityOption[];
+}
+export interface ActivityContent {
+  id: string;
+  zone: string;
+  title: string;
+  /** What the visitor will do, 1–3 sentences. */
+  intro: string;
+  kind: 'quiz' | 'dilemma';
+  clues?: { exhibit: string; title: string; text: string }[];
+  questions: ActivityQuestion[];
+  /** Shown at the end. */
+  conclusion: string;
+  /** Exhibit whose 3D model reacts when the activity is completed (event "action"). */
+  reveal?: string;
   draft?: boolean;
 }
 
@@ -142,6 +218,7 @@ export interface Content {
   timeline: TimelineEvent[];
   zones: ZoneContent[];
   exhibits: ExhibitContent[];
+  activities: ActivityContent[];
 }
 
 export const CONTENT: Content = {
@@ -150,7 +227,12 @@ export const CONTENT: Content = {
   timeline: (timelineJson as { events: TimelineEvent[] }).events,
   zones: (exhibitsJson as { zones: ZoneContent[] }).zones,
   exhibits: (exhibitsJson as { exhibits: ExhibitContent[] }).exhibits,
+  activities: (activitiesJson as { activities: ActivityContent[] }).activities,
 };
+
+export function activityContent(id: string | undefined): ActivityContent | undefined {
+  return id ? CONTENT.activities.find((a) => a.id === id) : undefined;
+}
 
 export function zoneContent(id: string | undefined): ZoneContent | undefined {
   return id ? CONTENT.zones.find((z) => z.id === id) : undefined;
@@ -196,6 +278,10 @@ export function validateContent(c: Content = CONTENT): string[] {
   if (!filled(m?.fresco?.title) || !filled(m?.fresco?.body)) errors.push('museum.json : « fresco » doit avoir title et body');
   if (!filled(m?.outdated?.title) || !filled(m?.outdated?.body) || !filled(m?.outdated?.button))
     errors.push('museum.json : « outdated » doit avoir title, body et button');
+  for (const k of ['title', 'intro', 'download', 'publish', 'publishing', 'done', 'donePending', 'doneDraft', 'doneTest', 'openPost', 'failed', 'cooldown', 'limit', 'disabled', 'notice', 'band', 'captionPlace', 'captionExhibit', 'captionEnd', 'hashtags'] as const)
+    if (!filled(m?.share?.[k])) errors.push(`museum.json : « share.${k} » est vide ou manquant`);
+  if (m?.share && (!m.share.captionPlace.includes('{place}') || !m.share.captionExhibit.includes('{exhibit}')))
+    errors.push('museum.json : share.captionPlace doit contenir {place} et share.captionExhibit {exhibit}');
   for (const mode of VISIT_MODES) {
     const mi = m?.modes?.[mode];
     if (!mi || !filled(mi.title) || !filled(mi.pitch) || !Array.isArray(mi.details))
@@ -261,8 +347,32 @@ export function validateContent(c: Content = CONTENT): string[] {
     (e?.steps ?? []).forEach((st, j) => {
       if (!filled(st?.title) || !filled(st?.text)) errors.push(`${where} : steps[${j}] doit avoir title et text`);
     });
+    if (e?.image && (!/^assets\/[\w/.-]+\.(svg|png|jpe?g|webp)$/.test(String(e.image.src)) || !filled(e.image.alt)))
+      errors.push(`${where} : image doit avoir src (assets/….svg|png|jpg|webp) et alt`);
     if (e?.document && (!filled(e.document.title) || !Array.isArray(e.document.paragraphs) || e.document.paragraphs.length === 0))
       errors.push(`${where} : document doit avoir title et paragraphs`);
+    if (e?.activity && !c.activities.some((a) => a.id === e.activity)) errors.push(`${where} : activité inconnue « ${e.activity} »`);
+  });
+  (c.activities ?? []).forEach((a, i) => {
+    const where = `activities.json : « ${a?.id ?? i} »`;
+    if (!filled(a?.id) || !filled(a?.title) || !filled(a?.intro) || !filled(a?.conclusion)) errors.push(`${where} : id, title, intro et conclusion sont obligatoires`);
+    if (!c.zones.some((z) => z.id === a?.zone)) errors.push(`${where} : zone inconnue « ${a?.zone} »`);
+    if (a?.kind !== 'quiz' && a?.kind !== 'dilemma') errors.push(`${where} : kind doit être quiz ou dilemma`);
+    if (!Array.isArray(a?.questions) || a.questions.length === 0) errors.push(`${where} : au moins une question`);
+    (a?.questions ?? []).forEach((q, j) => {
+      if (!filled(q?.prompt) || !Array.isArray(q?.options) || q.options.length < 2) errors.push(`${where} : questions[${j}] doit avoir prompt et au moins 2 options`);
+      const right = (q?.options ?? []).filter((o) => o?.correct).length;
+      if (a?.kind === 'quiz' && right !== 1) errors.push(`${where} : questions[${j}] doit avoir exactement une bonne réponse (correct: true)`);
+      if (a?.kind === 'dilemma' && right !== 0) errors.push(`${where} : questions[${j}] : un dilemme n'a pas de bonne réponse`);
+      (q?.options ?? []).forEach((o, k) => {
+        if (!filled(o?.text) || !filled(o?.feedback)) errors.push(`${where} : questions[${j}].options[${k}] doit avoir text et feedback`);
+      });
+    });
+    (a?.clues ?? []).forEach((cl, j) => {
+      if (!c.exhibits.some((e) => e.id === cl?.exhibit)) errors.push(`${where} : clues[${j}] renvoie à une exposition inconnue « ${cl?.exhibit} »`);
+    });
+    if (a?.reveal && !c.exhibits.some((e) => e.id === a.reveal)) errors.push(`${where} : reveal renvoie à une exposition inconnue`);
+    if (!c.exhibits.some((e) => e.activity === a?.id)) errors.push(`${where} : aucune exposition ne lance cette activité (champ activity)`);
   });
   return errors;
 }

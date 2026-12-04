@@ -11,7 +11,7 @@
  "tilewidth": 32,
  "tileheight": 32,
  "nextlayerid": 4,
- "nextobjectid": 143,
+ "nextobjectid": 191,
  "layers": [
   {
    "id": 1,
@@ -261,8 +261,7 @@
     0,
     0,
     0,
-    0,
-    0,
+    1,
     0,
     0,
     0,
@@ -277,6 +276,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -316,7 +316,6 @@
     1,
     1,
     1,
-    0,
     0,
     0,
     0,
@@ -332,7 +331,7 @@
     0,
     0,
     0,
-    0,
+    1,
     0,
     0,
     0,
@@ -347,6 +346,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -386,8 +386,6 @@
     1,
     1,
     1,
-    0,
-    0,
     0,
     0,
     0,
@@ -403,6 +401,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -417,6 +416,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -456,8 +456,6 @@
     1,
     1,
     1,
-    0,
-    0,
     0,
     0,
     0,
@@ -473,6 +471,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -487,6 +486,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -526,7 +526,6 @@
     1,
     1,
     1,
-    0,
     0,
     0,
     0,
@@ -542,7 +541,7 @@
     0,
     0,
     0,
-    0,
+    1,
     0,
     0,
     0,
@@ -557,6 +556,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -596,7 +596,6 @@
     1,
     1,
     1,
-    0,
     0,
     0,
     0,
@@ -612,7 +611,7 @@
     0,
     0,
     0,
-    0,
+    1,
     0,
     0,
     0,
@@ -627,6 +626,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -681,8 +681,7 @@
     0,
     0,
     0,
-    0,
-    0,
+    1,
     0,
     0,
     0,
@@ -697,6 +696,7 @@
     0,
     0,
     0,
+    1,
     0,
     0,
     0,
@@ -3537,7 +3537,7 @@
    "y": 0,
    "objects": [
     {
-     "id": 126,
+     "id": 174,
      "name": "nature",
      "type": "room",
      "x": 384,
@@ -3570,7 +3570,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 175,
      "name": "forest",
      "type": "zone",
      "x": 384,
@@ -3584,6 +3584,11 @@
        "name": "roomId",
        "type": "string",
        "value": "nature"
+      },
+      {
+       "name": "zone",
+       "type": "string",
+       "value": "forest"
       },
       {
        "name": "title",
@@ -3603,7 +3608,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 176,
      "name": "station",
      "type": "zone",
      "x": 896,
@@ -3617,6 +3622,11 @@
        "name": "roomId",
        "type": "string",
        "value": "nature"
+      },
+      {
+       "name": "zone",
+       "type": "string",
+       "value": "station"
       },
       {
        "name": "title",
@@ -3636,7 +3646,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 177,
      "name": "ocean",
      "type": "zone",
      "x": 1344,
@@ -3650,6 +3660,11 @@
        "name": "roomId",
        "type": "string",
        "value": "nature"
+      },
+      {
+       "name": "zone",
+       "type": "string",
+       "value": "ocean"
       },
       {
        "name": "title",
@@ -3669,7 +3684,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 178,
      "name": "hall",
      "type": "room",
      "x": 800,
@@ -3702,7 +3717,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 179,
      "name": "tech",
      "type": "room",
      "x": 64,
@@ -3735,7 +3750,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 180,
      "name": "gallery",
      "type": "zone",
      "x": 64,
@@ -3773,7 +3788,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 181,
      "name": "bioprint",
      "type": "zone",
      "x": 384,
@@ -3811,7 +3826,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 182,
      "name": "dreamvision",
      "type": "zone",
      "x": 64,
@@ -3849,7 +3864,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 183,
      "name": "animalink",
      "type": "zone",
      "x": 64,
@@ -3887,7 +3902,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 184,
      "name": "memotaste",
      "type": "zone",
      "x": 384,
@@ -3925,7 +3940,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 185,
      "name": "culture",
      "type": "room",
      "x": 1536,
@@ -3958,7 +3973,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 186,
      "name": "garden",
      "type": "room",
      "x": 1536,
@@ -3991,7 +4006,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 187,
      "name": "sas-nature",
      "type": "passage",
      "x": 1056,
@@ -4024,7 +4039,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 188,
      "name": "sas-tech",
      "type": "passage",
      "x": 704,
@@ -4057,7 +4072,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 189,
      "name": "sas-culture",
      "type": "passage",
      "x": 1440,
@@ -4090,7 +4105,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 190,
      "name": "sas-garden",
      "type": "passage",
      "x": 1792,
@@ -6383,7 +6398,7 @@
      "name": "al-vetfile",
      "type": "prop",
      "x": 130,
-     "y": 1500,
+     "y": 1494,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6615,7 +6630,7 @@
      "name": "mt-library",
      "type": "prop",
      "x": 440,
-     "y": 1500,
+     "y": 1494,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6644,7 +6659,7 @@
      "name": "mt-dishes",
      "type": "prop",
      "x": 620,
-     "y": 1500,
+     "y": 1494,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6786,9 +6801,38 @@
     },
     {
      "id": 100,
-     "name": "prep-nature",
+     "name": "nat-dodo",
      "type": "prop",
-     "x": 1120,
+     "x": 580,
+     "y": 300,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_dodo"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-dodo"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-dodo"
+      }
+     ]
+    },
+    {
+     "id": 101,
+     "name": "nat-tracks",
+     "type": "prop",
+     "x": 640,
      "y": 420,
      "width": 0,
      "height": 0,
@@ -6799,31 +6843,339 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "sign_preparation"
+       "value": "nat_tracks"
       },
       {
        "name": "id",
        "type": "string",
-       "value": "prep-nature"
+       "value": "nat-tracks"
       },
       {
-       "name": "room",
+       "name": "exhibit",
        "type": "string",
-       "value": "nature"
-      },
-      {
-       "name": "title",
-       "type": "string",
-       "value": "Nature & Grandes Découvertes"
+       "value": "nat-tracks"
       }
      ]
     },
     {
-     "id": 101,
+     "id": 102,
+     "name": "nat-feather",
+     "type": "prop",
+     "x": 470,
+     "y": 470,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_feather"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-feather"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-feather"
+      }
+     ]
+    },
+    {
+     "id": 103,
+     "name": "nat-seeds",
+     "type": "prop",
+     "x": 770,
+     "y": 300,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_seeds"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-seeds"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-seeds"
+      }
+     ]
+    },
+    {
+     "id": 104,
+     "name": "nat-notebook",
+     "type": "prop",
+     "x": 610,
+     "y": 572,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_camp"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-notebook"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-notebook"
+      }
+     ]
+    },
+    {
+     "id": 105,
+     "name": "nat-protect",
+     "type": "prop",
+     "x": 806,
+     "y": 560,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_board"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-protect"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-protect"
+      },
+      {
+       "name": "accent",
+       "type": "string",
+       "value": "forest"
+      }
+     ]
+    },
+    {
+     "id": 106,
+     "name": "",
+     "type": "prop",
+     "x": 412,
+     "y": 140,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": 107,
+     "name": "",
+     "type": "prop",
+     "x": 476,
+     "y": 124,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": 108,
+     "name": "",
+     "type": "prop",
+     "x": 700,
+     "y": 124,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "id": 109,
+     "name": "",
+     "type": "prop",
+     "x": 836,
+     "y": 150,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": 110,
+     "name": "",
+     "type": "prop",
+     "x": 410,
+     "y": 330,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": 111,
+     "name": "",
+     "type": "prop",
+     "x": 412,
+     "y": 600,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 2
+      }
+     ]
+    },
+    {
+     "id": 112,
+     "name": "",
+     "type": "prop",
+     "x": 770,
+     "y": 440,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 1
+      }
+     ]
+    },
+    {
+     "id": 113,
+     "name": "",
+     "type": "prop",
+     "x": 520,
+     "y": 610,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tree"
+      },
+      {
+       "name": "variant",
+       "type": "float",
+       "value": 0
+      }
+     ]
+    },
+    {
+     "id": 114,
      "name": "",
      "type": "light",
-     "x": 640,
-     "y": 370,
+     "x": 560,
+     "y": 250,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6833,7 +7185,346 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 260
+       "value": 220
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.75
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#d8f0a0"
+      }
+     ]
+    },
+    {
+     "id": 115,
+     "name": "",
+     "type": "light",
+     "x": 640,
+     "y": 470,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 200
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#e6f5b0"
+      }
+     ]
+    },
+    {
+     "id": 116,
+     "name": "",
+     "type": "light",
+     "x": 800,
+     "y": 560,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 120
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.5
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#fff1c8"
+      }
+     ]
+    },
+    {
+     "id": 117,
+     "name": "",
+     "type": "light",
+     "x": 440,
+     "y": 560,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 120
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#c8e890"
+      }
+     ]
+    },
+    {
+     "id": 118,
+     "name": "nat-compat",
+     "type": "prop",
+     "x": 1120,
+     "y": 84,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_compat"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-compat"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-compat"
+      }
+     ]
+    },
+    {
+     "id": 119,
+     "name": "nat-specimens-pizzly",
+     "type": "prop",
+     "x": 960,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tank"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-specimens-pizzly"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-specimens"
+      },
+      {
+       "name": "item",
+       "type": "string",
+       "value": "pizzly"
+      }
+     ]
+    },
+    {
+     "id": 120,
+     "name": "nat-specimens-narluga",
+     "type": "prop",
+     "x": 1040,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tank"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-specimens-narluga"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-specimens"
+      },
+      {
+       "name": "item",
+       "type": "string",
+       "value": "narluga"
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "name": "nat-specimens-coyloup",
+     "type": "prop",
+     "x": 1200,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tank"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-specimens-coyloup"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-specimens"
+      },
+      {
+       "name": "item",
+       "type": "string",
+       "value": "coyloup"
+      }
+     ]
+    },
+    {
+     "id": 122,
+     "name": "nat-specimens-morpho",
+     "type": "prop",
+     "x": 1280,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_tank"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-specimens-morpho"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-specimens"
+      },
+      {
+       "name": "item",
+       "type": "string",
+       "value": "morpho"
+      }
+     ]
+    },
+    {
+     "id": 123,
+     "name": "nat-idlab",
+     "type": "prop",
+     "x": 990,
+     "y": 470,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_idlab"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-idlab"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-idlab"
+      }
+     ]
+    },
+    {
+     "id": 124,
+     "name": "nat-ethics",
+     "type": "prop",
+     "x": 1250,
+     "y": 470,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_ethics"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-ethics"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-ethics"
+      }
+     ]
+    },
+    {
+     "id": 125,
+     "name": "",
+     "type": "light",
+     "x": 1120,
+     "y": 230,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 240
       },
       {
        "name": "intensity",
@@ -6843,103 +7534,219 @@
       {
        "name": "color",
        "type": "string",
-       "value": "#cfe8a8"
-      }
-     ]
-    },
-    {
-     "id": 102,
-     "name": "",
-     "type": "light",
-     "x": 500,
-     "y": 200,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "radius",
-       "type": "float",
-       "value": 140
-      },
-      {
-       "name": "intensity",
-       "type": "float",
-       "value": 0.55
-      },
-      {
-       "name": "color",
-       "type": "string",
-       "value": "#e8f5c0"
-      }
-     ]
-    },
-    {
-     "id": 103,
-     "name": "",
-     "type": "light",
-     "x": 780,
-     "y": 540,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "radius",
-       "type": "float",
-       "value": 140
-      },
-      {
-       "name": "intensity",
-       "type": "float",
-       "value": 0.55
-      },
-      {
-       "name": "color",
-       "type": "string",
-       "value": "#e8f5c0"
-      }
-     ]
-    },
-    {
-     "id": 104,
-     "name": "",
-     "type": "light",
-     "x": 1120,
-     "y": 370,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "radius",
-       "type": "float",
-       "value": 230
-      },
-      {
-       "name": "intensity",
-       "type": "float",
-       "value": 0.9
-      },
-      {
-       "name": "color",
-       "type": "string",
        "value": "#fff1d6"
       }
      ]
     },
     {
-     "id": 105,
+     "id": 126,
      "name": "",
      "type": "light",
-     "x": 1600,
-     "y": 370,
+     "x": 990,
+     "y": 500,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 140
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#fff6e6"
+      }
+     ]
+    },
+    {
+     "id": 127,
+     "name": "",
+     "type": "light",
+     "x": 1250,
+     "y": 500,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 140
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#fff6e6"
+      }
+     ]
+    },
+    {
+     "id": 128,
+     "name": "nat-creature",
+     "type": "prop",
+     "x": 1616,
+     "y": 84,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_window"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-creature"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-creature"
+      }
+     ]
+    },
+    {
+     "id": 129,
+     "name": "nat-sonar",
+     "type": "prop",
+     "x": 1470,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_sonar"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-sonar"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-sonar"
+      }
+     ]
+    },
+    {
+     "id": 130,
+     "name": "nat-hydro",
+     "type": "prop",
+     "x": 1784,
+     "y": 340,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_hydro"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-hydro"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-hydro"
+      }
+     ]
+    },
+    {
+     "id": 131,
+     "name": "nat-bmap",
+     "type": "prop",
+     "x": 1616,
+     "y": 480,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_bmap"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-bmap"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-bmap"
+      }
+     ]
+    },
+    {
+     "id": 132,
+     "name": "nat-archive",
+     "type": "prop",
+     "x": 1800,
+     "y": 580,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "nat_archive"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "nat-archive"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "nat-archive"
+      }
+     ]
+    },
+    {
+     "id": 133,
+     "name": "",
+     "type": "light",
+     "x": 1616,
+     "y": 200,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6964,11 +7771,11 @@
      ]
     },
     {
-     "id": 106,
+     "id": 134,
      "name": "",
      "type": "light",
-     "x": 1460,
-     "y": 200,
+     "x": 1470,
+     "y": 400,
      "width": 0,
      "height": 0,
      "point": true,
@@ -6993,10 +7800,39 @@
      ]
     },
     {
-     "id": 107,
+     "id": 135,
      "name": "",
      "type": "light",
-     "x": 1740,
+     "x": 1784,
+     "y": 400,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 140
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.55
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#a9dcff"
+      }
+     ]
+    },
+    {
+     "id": 136,
+     "name": "",
+     "type": "light",
+     "x": 1616,
      "y": 540,
      "width": 0,
      "height": 0,
@@ -7007,22 +7843,22 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 140
+       "value": 170
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.55
+       "value": 0.5
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#a9dcff"
+       "value": "#9fd8ff"
       }
      ]
     },
     {
-     "id": 108,
+     "id": 137,
      "name": "prep-culture",
      "type": "prop",
      "x": 1856,
@@ -7056,7 +7892,7 @@
      ]
     },
     {
-     "id": 109,
+     "id": 138,
      "name": "totem-garden",
      "type": "prop",
      "x": 1950,
@@ -7090,7 +7926,7 @@
      ]
     },
     {
-     "id": 110,
+     "id": 139,
      "name": "",
      "type": "light",
      "x": 1856,
@@ -7119,7 +7955,7 @@
      ]
     },
     {
-     "id": 111,
+     "id": 140,
      "name": "",
      "type": "light",
      "x": 1640,
@@ -7148,7 +7984,7 @@
      ]
     },
     {
-     "id": 112,
+     "id": 141,
      "name": "",
      "type": "light",
      "x": 2070,
@@ -7177,11 +8013,11 @@
      ]
     },
     {
-     "id": 113,
-     "name": "prep-garden",
+     "id": 142,
+     "name": "garden-message",
      "type": "prop",
      "x": 1856,
-     "y": 1300,
+     "y": 1214,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7191,27 +8027,397 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "sign_preparation"
+       "value": "garden_message"
       },
       {
        "name": "id",
        "type": "string",
-       "value": "prep-garden"
+       "value": "garden-message"
       },
       {
-       "name": "room",
+       "name": "exhibit",
        "type": "string",
-       "value": "garden"
+       "value": "garden-message"
       },
       {
        "name": "title",
        "type": "string",
-       "value": "Jardin de mémoire — L'héritage des vies"
+       "value": "La pierre du message"
       }
      ]
     },
     {
-     "id": 114,
+     "id": 143,
+     "name": "garden-ines",
+     "type": "prop",
+     "x": 1604,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-ines"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-ines"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Inès Belkacem"
+      }
+     ]
+    },
+    {
+     "id": 144,
+     "name": "garden-samuel",
+     "type": "prop",
+     "x": 1712,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-samuel"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-samuel"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Samuel Okoro"
+      }
+     ]
+    },
+    {
+     "id": 145,
+     "name": "garden-odette",
+     "type": "prop",
+     "x": 2000,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-odette"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-odette"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Odette Marchal"
+      }
+     ]
+    },
+    {
+     "id": 146,
+     "name": "garden-tavita",
+     "type": "prop",
+     "x": 2108,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-tavita"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-tavita"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Tavita Faleolo"
+      }
+     ]
+    },
+    {
+     "id": 147,
+     "name": "garden-charter",
+     "type": "prop",
+     "x": 1648,
+     "y": 1330,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_charter"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-charter"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-charter"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Charte du souvenir"
+      }
+     ]
+    },
+    {
+     "id": 148,
+     "name": "",
+     "type": "prop",
+     "x": 1856,
+     "y": 1344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_pond"
+      }
+     ]
+    },
+    {
+     "id": 149,
+     "name": "",
+     "type": "prop",
+     "x": 2064,
+     "y": 1330,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bench_modern"
+      }
+     ]
+    },
+    {
+     "id": 150,
+     "name": "",
+     "type": "prop",
+     "x": 1566,
+     "y": 1262,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      }
+     ]
+    },
+    {
+     "id": 151,
+     "name": "",
+     "type": "prop",
+     "x": 2146,
+     "y": 1262,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      }
+     ]
+    },
+    {
+     "id": 152,
+     "name": "",
+     "type": "prop",
+     "x": 1580,
+     "y": 1398,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      },
+      {
+       "name": "variant",
+       "type": "string",
+       "value": "shrub"
+      }
+     ]
+    },
+    {
+     "id": 153,
+     "name": "",
+     "type": "prop",
+     "x": 2132,
+     "y": 1398,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      },
+      {
+       "name": "variant",
+       "type": "string",
+       "value": "shrub"
+      }
+     ]
+    },
+    {
+     "id": 154,
+     "name": "",
+     "type": "prop",
+     "x": 1772,
+     "y": 1236,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 155,
+     "name": "",
+     "type": "prop",
+     "x": 1940,
+     "y": 1236,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 156,
+     "name": "",
+     "type": "prop",
+     "x": 1756,
+     "y": 1396,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 157,
+     "name": "",
+     "type": "prop",
+     "x": 1956,
+     "y": 1396,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 158,
      "name": "hall",
      "type": "waypoint",
      "x": 1120,
@@ -7223,7 +8429,7 @@
      "visible": true
     },
     {
-     "id": 115,
+     "id": 159,
      "name": "tech",
      "type": "waypoint",
      "x": 660,
@@ -7235,7 +8441,7 @@
      "visible": true
     },
     {
-     "id": 116,
+     "id": 160,
      "name": "tech-bioprint",
      "type": "waypoint",
      "x": 528,
@@ -7247,7 +8453,7 @@
      "visible": true
     },
     {
-     "id": 117,
+     "id": 161,
      "name": "tech-dreamvision",
      "type": "waypoint",
      "x": 208,
@@ -7259,7 +8465,7 @@
      "visible": true
     },
     {
-     "id": 118,
+     "id": 162,
      "name": "tech-animalink",
      "type": "waypoint",
      "x": 208,
@@ -7271,7 +8477,7 @@
      "visible": true
     },
     {
-     "id": 119,
+     "id": 163,
      "name": "tech-memotaste",
      "type": "waypoint",
      "x": 528,
@@ -7283,7 +8489,7 @@
      "visible": true
     },
     {
-     "id": 120,
+     "id": 164,
      "name": "nature",
      "type": "waypoint",
      "x": 1120,
@@ -7295,7 +8501,7 @@
      "visible": true
     },
     {
-     "id": 121,
+     "id": 165,
      "name": "culture",
      "type": "waypoint",
      "x": 1580,
@@ -7307,7 +8513,7 @@
      "visible": true
     },
     {
-     "id": 122,
+     "id": 166,
      "name": "garden",
      "type": "waypoint",
      "x": 1856,
@@ -7319,11 +8525,11 @@
      "visible": true
     },
     {
-     "id": 123,
+     "id": 167,
      "name": "",
      "type": "light",
      "x": 1856,
-     "y": 1280,
+     "y": 1300,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7333,26 +8539,142 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 260
+       "value": 220
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.85
+       "value": 0.75
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#ffd9b8"
+       "value": "#ffc98f"
       }
      ]
     },
     {
-     "id": 124,
+     "id": 168,
+     "name": "",
+     "type": "light",
+     "x": 1658,
+     "y": 1210,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 150
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2b8"
+      }
+     ]
+    },
+    {
+     "id": 169,
+     "name": "",
+     "type": "light",
+     "x": 2054,
+     "y": 1210,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 150
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2b8"
+      }
+     ]
+    },
+    {
+     "id": 170,
+     "name": "",
+     "type": "light",
+     "x": 1772,
+     "y": 1250,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 90
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffcf8a"
+      }
+     ]
+    },
+    {
+     "id": 171,
+     "name": "",
+     "type": "light",
+     "x": 1940,
+     "y": 1250,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 90
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffcf8a"
+      }
+     ]
+    },
+    {
+     "id": 172,
      "name": "",
      "type": "light",
      "x": 1640,
-     "y": 1290,
+     "y": 1370,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7362,26 +8684,26 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 140
+       "value": 130
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.55
+       "value": 0.45
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#f3e6ff"
+       "value": "#d9c8ff"
       }
      ]
     },
     {
-     "id": 125,
+     "id": 173,
      "name": "",
      "type": "light",
-     "x": 2070,
-     "y": 1290,
+     "x": 2080,
+     "y": 1370,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7391,17 +8713,17 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 140
+       "value": 130
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.55
+       "value": 0.45
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#f3e6ff"
+       "value": "#d9c8ff"
       }
      ]
     }

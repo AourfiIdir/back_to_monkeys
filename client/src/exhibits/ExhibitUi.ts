@@ -8,6 +8,7 @@
  * Texts come from shared/content/exhibits.json and are inserted as text, never as HTML.
  */
 import {
+  activityContent,
   exhibitContent,
   exhibitsOfZone,
   roomContent,
@@ -24,6 +25,7 @@ import type { Hud } from '../ui/Hud';
 import { isDiscovered, markDiscovered, zoneProgress } from './discovery';
 import { emitExhibitEvent } from './events';
 import { VISUALS } from './visuals';
+import { activityStatus, openActivity } from '../activities/ActivityUi';
 
 export interface ExhibitUiOptions {
   /** Ask the server to move the player to a waypoint. */
@@ -41,6 +43,10 @@ const ROOM_COLORS: Record<string, string> = {
   animalink: '#8fbf7a',
   memotaste: '#e0a060',
   gallery: '#cfdcdc',
+  forest: '#4d9a4f',
+  station: '#c9a46a',
+  ocean: '#2f7fa8',
+  heritage: '#9b84cf',
 };
 
 /** Tiny DOM helper: element with class and text (never HTML). */
@@ -100,7 +106,26 @@ export class ExhibitUi {
 
     // ---- body
     const body = h('div', 'ex-body');
+    if (ex.image) {
+      const fig = h('figure', 'ex-image');
+      const img = document.createElement('img');
+      img.src = ex.image.src;
+      img.alt = ex.image.alt;
+      img.decoding = 'async';
+      fig.append(img);
+      if (ex.image.caption) fig.append(h('figcaption', undefined, ex.image.caption));
+      body.append(fig);
+    }
     body.append(h('p', 'ex-label', ex.label));
+
+    // activity started from this exhibit
+    const act = activityContent(ex.activity);
+    if (act) {
+      const card = h('div', 'ex-activity');
+      card.append(h('p', 'ex-activity-kicker', 'Activité'), h('h3', undefined, act.title), h('p', undefined, act.intro), h('p', 'ex-activity-status', activityStatus(act)));
+      card.append(button("Commencer l'activité", 'ex-action ex-activity-go', () => openActivity(this.hud, act.id, { sound: this.o.sound, onOpen: this.o.onOpen })));
+      body.append(card);
+    }
 
     let item: ExhibitItem | undefined = ex.items?.find((it) => it.id === itemId) ?? ex.items?.[0];
     let step = 0;

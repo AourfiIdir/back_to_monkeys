@@ -233,14 +233,14 @@ kbd {
 }
 
 .hud-minimap-room {
-  margin: 0 2px 6px;
-  font-size: 14px;
-  letter-spacing: 0.06em;
+  margin: 0 18px 6px 2px; /* room for the M hint */
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--gold-light);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 220px;
+  max-width: 200px;
 }
 
 .hud-minimap-hint {
@@ -1051,6 +1051,28 @@ kbd {
   user-select: text;
 }
 
+.ex-image {
+  margin: 0 0 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1d2a33;
+  border: 1px solid rgba(197, 160, 91, 0.45);
+}
+
+.ex-image img {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: contain;
+}
+
+.ex-image figcaption {
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #d9cfbd;
+}
+
 .ex-label {
   margin: 0 0 12px;
   font-size: 17px;
@@ -1418,4 +1440,170 @@ html.reduce-motion .ex-step-bar span {
   background: var(--midnight);
   color: var(--marble);
   cursor: pointer;
+}
+
+/* a panel or modal is open: the interaction prompt and the zone intro step aside */
+body.hud-busy .hud-prompt,
+body.hud-busy .hud-zone-intro,
+body.hud-busy .hud-cartel {
+  visibility: hidden;
+}
+
+/* the "texte provisoire" tag never breaks over two lines */
+.ex-draft {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ room activities (activities/ActivityUi.ts) */
+.ex-activity {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eef4ec;
+  border: 1px solid #b9cfb2;
+}
+.ex-activity h3 {
+  margin: 2px 0 6px;
+  font-size: 18px;
+}
+.ex-activity p {
+  margin: 4px 0;
+}
+.ex-activity-kicker {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #28605c;
+  font-weight: 700;
+}
+.ex-activity-status {
+  font-size: 13px;
+  color: #4a5a52;
+}
+.ex-activity-go {
+  margin-top: 6px;
+}
+.act-clues ul {
+  margin: 6px 0;
+  padding-left: 0;
+  list-style: none;
+}
+.act-clues li {
+  margin: 6px 0;
+  line-height: 1.4;
+}
+.act-clues li.missing {
+  color: #6b6b6b;
+}
+.act-progress {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #28605c;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.act-prompt {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.act-data {
+  margin: 0 0 12px;
+  padding: 8px 12px 8px 28px;
+  background: #142635;
+  color: #bfe9ff;
+  border-radius: 6px;
+  font-family: ui-monospace, 'DejaVu Sans Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.act-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.act-option {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #c9bfa8;
+  background: #fffaf0;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  color: #142635;
+}
+.act-option:hover:not(:disabled),
+.act-option:focus-visible {
+  border-color: #28605c;
+  outline: 2px solid #28605c;
+}
+.act-option:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.act-option.right {
+  opacity: 1;
+  background: #dff1e3;
+  border-color: #3a8a55;
+}
+.act-option.wrong {
+  background: #f6e1e1;
+  border-color: #b35a5a;
+}
+.act-option.chosen {
+  opacity: 1;
+  background: #e8e2f5;
+  border-color: #7a64b8;
+}
+.act-feedback {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f1ece0;
+  line-height: 1.45;
+}
+.act-feedback.right {
+  background: #dff1e3;
+}
+.act-feedback.wrong {
+  background: #f6e1e1;
+}
+.act-score {
+  font-size: 20px;
+  font-weight: 700;
+  color: #28605c;
+}
+
+/* ------------------------------------------------------------ photo souvenir (share/ShareUi.ts) */
+.share .ex-image img {
+  max-height: 42vh;
+}
+.share-status {
+  margin: 10px 0 0;
+  min-height: 1.4em;
+  line-height: 1.45;
+}
+.share-status.ok {
+  color: #1f6b45;
+  font-weight: 700;
+}
+.share-status.error {
+  color: #9a3a3a;
+}
+.share-link {
+  color: #28605c;
+  font-weight: 700;
+}
+.share .ex-foot {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+a.ex-action {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

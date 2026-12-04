@@ -1,0 +1,348 @@
+{
+  "_note": "Activités des salles (Lot 4, D5) : jouables seul ou à côté d'autres visiteurs, jamais notées sur un serveur (pas de classement : en attente de validation de l'équipe). quiz = une bonne réponse par question, expliquée ; dilemma = aucun choix n'est « le bon », chaque choix montre ses conséquences. Textes rédigés par Claude, BROUILLONS à relire par l'équipe narration. Vérifier avec npm run content:check.",
+  "activities": [
+    {
+      "id": "dodo-hunt",
+      "zone": "forest",
+      "title": "Retrouver le dodo",
+      "kind": "quiz",
+      "reveal": "nat-dodo",
+      "intro": "Comme l'équipe de 2037, examinez les trois indices de la forêt (empreintes, plumes, graines), puis déduisez où se cache le dodo.",
+      "clues": [
+        {
+          "exhibit": "nat-tracks",
+          "title": "Les empreintes",
+          "text": "Trois doigts, 20 cm, très profondes, aucune trace d'envol. La piste mène vers le ruisseau, au nord-ouest."
+        },
+        {
+          "exhibit": "nat-feather",
+          "title": "Les plumes",
+          "text": "Plumes douces et courtes, nid creusé à même le sol."
+        },
+        {
+          "exhibit": "nat-seeds",
+          "title": "Les graines",
+          "text": "Graines de tambalacoque usées, comme avalées, nombreuses sous les arbres au bord du ruisseau."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "D'après les empreintes, quel animal cherchons-nous ?",
+          "options": [
+            {
+              "text": "Un grand oiseau lourd qui marche",
+              "correct": true,
+              "feedback": "Oui : trois longs doigts, des traces profondes et aucune trace d'envol."
+            },
+            {
+              "text": "Un sanglier",
+              "feedback": "Non : un sanglier laisse des traces de sabots à deux doigts."
+            },
+            {
+              "text": "Un oiseau de mer",
+              "feedback": "Non : un oiseau de mer est léger et ses pattes sont palmées."
+            }
+          ]
+        },
+        {
+          "prompt": "Que disent les plumes et le nid ?",
+          "options": [
+            {
+              "text": "L'oiseau a des ailes de rapace",
+              "feedback": "Non : les plumes de vol d'un rapace sont longues et rigides."
+            },
+            {
+              "text": "L'oiseau ne vole pas et n'a jamais eu peur des prédateurs",
+              "correct": true,
+              "feedback": "Exact : ailes trop faibles pour voler, et un nid posé au sol, sans protection."
+            },
+            {
+              "text": "L'oiseau vit dans les arbres",
+              "feedback": "Non : le nid est creusé dans le sol."
+            }
+          ]
+        },
+        {
+          "prompt": "Pourquoi les graines de tambalacoque sont-elles un indice ?",
+          "options": [
+            {
+              "text": "Le vent les a transportées",
+              "feedback": "Non : ces graines sont lourdes, le vent ne les déplace pas."
+            },
+            {
+              "text": "Des humains les ont plantées",
+              "feedback": "Non : l'îlot n'était pas habité."
+            },
+            {
+              "text": "L'animal mange les fruits de cet arbre : il vit près d'eux",
+              "correct": true,
+              "feedback": "Bravo : les graines usées ont été avalées. Le dodo se nourrit sous les tambalacoques."
+            }
+          ]
+        },
+        {
+          "prompt": "Alors, où se cache le dodo ?",
+          "options": [
+            {
+              "text": "Sur la plage du sud",
+              "feedback": "Non : aucune piste ne va vers la plage."
+            },
+            {
+              "text": "Sous les tambalacoques, au bord du ruisseau, au nord-ouest",
+              "correct": true,
+              "feedback": "Trouvé ! Empreintes, nid et graines mènent au même endroit. Regardez le dodo dans la forêt."
+            },
+            {
+              "text": "En haut des arbres",
+              "feedback": "Non : le dodo ne vole pas et ne grimpe pas."
+            }
+          ]
+        }
+      ],
+      "conclusion": "C'est exactement le raisonnement de l'équipe de 2037. Mais retrouver le dodo n'était que le début : il fallait ensuite le protéger, sans jamais s'approcher de ses nids.",
+      "draft": true
+    },
+    {
+      "id": "hybrid-id",
+      "zone": "station",
+      "title": "Identifier les hybrides",
+      "kind": "quiz",
+      "intro": "Quatre fiches d'observation venues du terrain. Pour chacune, retrouvez les deux parents de l'hybride. Aide : seules des espèces proches peuvent se croiser.",
+      "questions": [
+        {
+          "prompt": "Fiche 1 : quels sont ses parents ?",
+          "data": [
+            "Pelage crème tirant sur le brun",
+            "Longues griffes, légère bosse sur les épaules",
+            "Vit sur la côte arctique, chasse les phoques"
+          ],
+          "options": [
+            {
+              "text": "Ours brun × ours polaire",
+              "correct": true,
+              "feedback": "C'est le pizzly : la couleur de l'ours polaire, la bosse de l'ours brun."
+            },
+            {
+              "text": "Ours polaire × phoque",
+              "feedback": "Impossible : un ours et un phoque sont bien trop éloignés."
+            },
+            {
+              "text": "Loup × ours",
+              "feedback": "Impossible : loups et ours ne peuvent pas avoir de petits ensemble."
+            }
+          ]
+        },
+        {
+          "prompt": "Fiche 2 : quels sont ses parents ?",
+          "data": [
+            "Tête arrondie, peau grise",
+            "Dents en désordre, pas de longue défense",
+            "Nage avec les groupes de bélugas"
+          ],
+          "options": [
+            {
+              "text": "Béluga × requin",
+              "feedback": "Impossible : un requin est un poisson, le béluga un mammifère."
+            },
+            {
+              "text": "Narval × béluga",
+              "correct": true,
+              "feedback": "C'est le narluga : la tête du béluga, les dents étranges héritées du narval."
+            },
+            {
+              "text": "Orque × dauphin",
+              "feedback": "Bien vu, ce sont des cousins, mais ces caractères sont ceux du narval et du béluga."
+            }
+          ]
+        },
+        {
+          "prompt": "Fiche 3 : quels sont ses parents ?",
+          "data": [
+            "Taille entre un coyote et un loup",
+            "Chasse en meute dans les forêts",
+            "S'approche des villes sans peur"
+          ],
+          "options": [
+            {
+              "text": "Renard × loup",
+              "feedback": "Non : le renard est trop éloigné du loup pour se croiser avec lui."
+            },
+            {
+              "text": "Chien × chat",
+              "feedback": "Impossible : chiens et chats appartiennent à des familles différentes."
+            },
+            {
+              "text": "Coyote × loup",
+              "correct": true,
+              "feedback": "C'est le coyloup : la meute du loup, l'audace du coyote."
+            }
+          ]
+        },
+        {
+          "prompt": "Fiche 4 : quels sont ses parents ?",
+          "data": [
+            "Ailes bleu métallique, revers couvert d'yeux",
+            "Apparu là où la forêt a repoussé",
+            "Vole en lisière de forêt tropicale"
+          ],
+          "options": [
+            {
+              "text": "Deux espèces de papillons morphos",
+              "correct": true,
+              "feedback": "C'est le morpho azur (fictif) : deux cousins réunis par la forêt qui repousse."
+            },
+            {
+              "text": "Papillon × colibri",
+              "feedback": "Impossible : un insecte et un oiseau ne peuvent jamais se croiser."
+            },
+            {
+              "text": "Morpho × libellule",
+              "feedback": "Impossible : ce sont deux groupes d'insectes très éloignés."
+            }
+          ]
+        }
+      ],
+      "conclusion": "Un hybride naturel naît de deux espèces proches qui se rencontrent. Le changement climatique en crée certains ; d'autres naissent quand la nature se répare.",
+      "draft": true
+    },
+    {
+      "id": "protect-dilemma",
+      "zone": "station",
+      "title": "Trancher un dilemme",
+      "kind": "dilemma",
+      "intro": "En 2040, la station a dû répondre à deux propositions difficiles. Il n'y a pas de bonne réponse unique : choisissez, puis découvrez les conséquences.",
+      "questions": [
+        {
+          "prompt": "Une entreprise propose de financer toute la réserve des hybrides pendant dix ans. En échange, elle veut vendre des bébés coyloups comme animaux de compagnie.",
+          "options": [
+            {
+              "text": "Accepter : la réserve a besoin d'argent",
+              "feedback": "La réserve est financée, mais des centaines de coyloups vivent en appartement. Beaucoup sont abandonnés : ce sont des animaux sauvages. Le braconnage augmente."
+            },
+            {
+              "text": "Refuser : un animal sauvage n'est pas une marchandise",
+              "feedback": "La réserve doit trouver d'autres fonds : dons, États, visites virtuelles. C'est plus lent, mais les coyloups restent sauvages."
+            },
+            {
+              "text": "Proposer autre chose : un financement sans vente d'animaux",
+              "feedback": "L'entreprise finance des caméras et des visites virtuelles en échange de son nom sur la station. Les animaux ne sont pas vendus. C'est le choix fait en 2041."
+            }
+          ]
+        },
+        {
+          "prompt": "Une armée veut étudier l'odorat exceptionnel d'un hybride pour détecter des mines enterrées, en capturant plusieurs animaux.",
+          "options": [
+            {
+              "text": "Refuser tout usage militaire",
+              "feedback": "Les animaux sont protégés. Mais certains rappellent que détecter des mines sauve des vies civiles."
+            },
+            {
+              "text": "Accepter une étude civile, sans capture, aux résultats publics",
+              "feedback": "Des chercheurs civils étudient le comportement des animaux dans la nature. Les résultats servent à des associations de déminage : aucun animal n'est capturé."
+            },
+            {
+              "text": "Accepter la proposition",
+              "feedback": "Plusieurs animaux sont capturés et dressés. La population sauvage diminue, et la station perd la confiance des peuples qui protégeaient ces animaux."
+            }
+          ]
+        }
+      ],
+      "conclusion": "Ces débats ont mené en 2041 à une règle simple (dans l'univers du Musée 2046) : les hybrides naturels sont des animaux sauvages, protégés dans leur milieu. On peut les étudier, pas les posséder.",
+      "draft": true
+    },
+    {
+      "id": "expedition-data",
+      "zone": "ocean",
+      "title": "Analyser les données de l'expédition",
+      "kind": "quiz",
+      "reveal": "nat-creature",
+      "intro": "Voici quatre échos enregistrés par le sonar du navire Vigie en août 2043. Comme l'équipe, retrouvez la créature et décidez de la suite.",
+      "questions": [
+        {
+          "prompt": "Lequel de ces échos est la créature ?",
+          "data": [
+            "Écho A : 12 m, 8 km/h, 40 m de fond, en groupe",
+            "Écho B : 80 m, 3 km/h, 1 800 m de fond, seul, revient toutes les 6 h",
+            "Écho C : 300 m, immobile, 2 100 m de fond, forme fixe",
+            "Écho D : 16 m, 10 km/h, 200 m de fond, chante"
+          ],
+          "options": [
+            {
+              "text": "Écho A",
+              "feedback": "Non : un groupe rapide de 12 mètres près de la surface, ce sont des orques ou des dauphins."
+            },
+            {
+              "text": "Écho B",
+              "correct": true,
+              "feedback": "Oui : immense, lent, très profond, seul, et il revient régulièrement. C'est la créature."
+            },
+            {
+              "text": "Écho C",
+              "feedback": "Non : il ne bouge jamais et sa forme est fixe."
+            },
+            {
+              "text": "Écho D",
+              "feedback": "Non : 16 mètres et des chants, c'est une baleine à bosse."
+            }
+          ]
+        },
+        {
+          "prompt": "L'écho C ne bouge jamais et sa forme ne change pas. Qu'est-ce que c'est ?",
+          "options": [
+            {
+              "text": "La créature endormie",
+              "feedback": "Non : la créature mesure 80 mètres, pas 300, et elle se déplace."
+            },
+            {
+              "text": "Une épave ou un relief du fond",
+              "correct": true,
+              "feedback": "Exact : le robot a filmé une ancienne épave couverte de coraux d'eau froide."
+            },
+            {
+              "text": "Un banc de poissons",
+              "feedback": "Non : un banc de poissons change de forme sans arrêt."
+            }
+          ]
+        },
+        {
+          "prompt": "La créature revient toutes les six heures au même endroit. Que faire ?",
+          "options": [
+            {
+              "text": "L'attirer avec des lumières pour mieux la filmer",
+              "feedback": "Non : la lumière vive peut blesser les yeux des animaux des grands fonds et les faire fuir."
+            },
+            {
+              "text": "Poser des hydrophones sur son trajet et l'écouter sans la suivre",
+              "correct": true,
+              "feedback": "C'est la décision de 2043 : observer sans déranger, puis partager les données."
+            },
+            {
+              "text": "La capturer pour l'étudier",
+              "feedback": "Non : capturer un animal de 80 mètres le tuerait sans doute, et l'expédition l'a refusé."
+            }
+          ]
+        },
+        {
+          "prompt": "La créature explique-t-elle les disparitions du triangle des Bermudes ?",
+          "options": [
+            {
+              "text": "Oui, elle attaque les navires",
+              "feedback": "Non : elle vit à 1 800 mètres et ne remonte presque jamais."
+            },
+            {
+              "text": "On ne peut rien savoir",
+              "feedback": "Les données disent beaucoup : profondeur, trajets et horaires montrent qu'elle ne croise pas les navires."
+            },
+            {
+              "text": "Non : les données ne montrent aucun lien ; les accidents s'expliquent par la météo, le courant et le trafic",
+              "correct": true,
+              "feedback": "Exact : les légendes ne résistent pas aux données. Regardez la créature passer derrière la vitre."
+            }
+          ]
+        }
+      ],
+      "conclusion": "Analyser des données, c'est comparer, éliminer, puis décider. L'équipe de 2043 a choisi d'observer sans capturer et de publier ses données pour tous.",
+      "draft": true
+    }
+  ]
+}

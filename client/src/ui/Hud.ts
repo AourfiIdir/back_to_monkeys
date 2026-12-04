@@ -3,8 +3,9 @@
  * room title, interaction prompt, minimap (M), inventory (I), help (H), reading panel,
  * and one full-screen "modal" slot (introduction, timeline…).
  */
-import { exhibitContent, type InteractKind, type RoomArea } from '@museum/shared';
+import { exhibitContent, zoneContent, type InteractKind, type RoomArea } from '@museum/shared';
 import { isDiscovered } from '../exhibits/discovery';
+import { sfx } from '../audio/sfx';
 import type { Interactable } from '../interactions/interactable';
 import { onSettingsChange, setReducedMotion, setSound, settings } from '../settings';
 
@@ -13,6 +14,8 @@ const SPEAKER = '<path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/>';
 const ICON_SOUND_ON = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>`;
 const ICON_SOUND_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9l5 6M21 9l-5 6"/></svg>`;
 const ICON_MOTION_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg>';
+const ICON_CAMERA =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const ICON_MOTION_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M4 4l16 16"/></svg>';
 
 export const KIND_VERB: Record<InteractKind, string> = {
@@ -124,6 +127,7 @@ export class Hud {
   private panelNote: HTMLElement;
   private panelActions: HTMLElement;
   private modal: { el: HTMLElement; opts: ModalOptions } | null = null;
+  private lastPrompt: Interactable | null = null;
   private lastFocus: Element | null = null;
   private items: InventoryItem[] = [];
   private scale: number;
@@ -184,8 +188,10 @@ export class Hud {
     );
     // comfort: sound and animations (also in the help box), always reachable with the mouse
     const quick = el(`<div class="hud-quick">
+      <button type="button" class="hud-photo" aria-label="Photo souvenir (C)" title="Photo souvenir (C)">${ICON_CAMERA}</button>
       <button type="button" class="hud-sound"></button>
       <button type="button" class="hud-motion"></button></div>`);
+    quick.querySelector('.hud-photo')!.addEventListener('click', () => this.onPhoto?.());
     const soundBtn = quick.querySelector('.hud-sound') as HTMLButtonElement;
     const motionBtn = quick.querySelector('.hud-motion') as HTMLButtonElement;
     const sync = () => {
@@ -288,7 +294,12 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ prompt
+  /** Photo souvenir (camera button / C): set by the view. */
+  onPhoto?: () => void;
+
   setPrompt(item: Interactable | null): void {
+    if (item && item !== this.lastPrompt && !this.panelOpen) sfx('focus');
+    this.lastPrompt = item;
     this.setCartel(item);
     if (!item) {
       this.promptEl.hidden = true;
@@ -296,7 +307,9 @@ export class Hud {
     }
     const ex = exhibitContent(String(item.prop.props.exhibit ?? ''));
     const exItem = ex?.items?.find((i) => i.id === item.prop.props.item);
-    const title = (exItem ? `${exItem.name} · ${ex!.name}` : ex?.name) || item.prop.title || KIND_LABEL[item.kind];
+    const zone = item.prop.props.zone ? zoneContent(String(item.prop.props.zone)) : undefined;
+    const title =
+      (exItem ? `${exItem.name} · ${ex!.name}` : ex?.name) || zone?.title || item.prop.title || KIND_LABEL[item.kind];
     this.promptEl.innerHTML = `<kbd>E</kbd><span class="verb"></span><span class="what"></span>`;
     this.promptEl.querySelector('.verb')!.textContent = KIND_VERB[item.kind];
     this.promptEl.querySelector('.what')!.textContent = title;
@@ -324,12 +337,18 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ panel
+  /** While a panel or modal is open, the prompt and the zone intro step aside (CSS). */
+  private syncBusy(): void {
+    document.body.classList.toggle('hud-busy', this.panelOpen);
+  }
+
   /** True while the reading panel or a modal is open (movement is paused). */
   get panelOpen(): boolean {
     return !this.panelEl.hidden || this.modal !== null;
   }
 
   openPanel(c: PanelContent): void {
+    if (!this.panelOpen) sfx('open');
     this.closeModal(false);
     this.cartelEl.hidden = true;
     if (this.panelEl.hidden) this.lastFocus = document.activeElement;
@@ -361,6 +380,7 @@ export class Hud {
       }),
     );
     this.panelEl.hidden = false;
+    this.syncBusy();
     (this.panelEl.querySelector('.panel-action, .panel-close') as HTMLButtonElement).focus();
   }
 
@@ -368,7 +388,9 @@ export class Hud {
   closePanel(notify = true): void {
     if (this.panelEl.hidden) return;
     this.panelEl.hidden = true;
+    this.syncBusy();
     if (notify) {
+      sfx('close');
       (this.lastFocus as HTMLElement | null)?.blur?.();
       this.onPanelClosed();
     }
@@ -376,11 +398,13 @@ export class Hud {
 
   // ------------------------------------------------------------ modal (intro, timeline…)
   openModal(el: HTMLElement, opts: ModalOptions = {}): void {
+    if (!this.panelOpen) sfx('open');
     this.closePanel(false);
     this.cartelEl.hidden = true;
     this.closeModal(false);
     document.getElementById('ui')!.appendChild(el);
     this.modal = { el, opts };
+    this.syncBusy();
     (opts.focus ?? el).focus();
   }
 
@@ -388,9 +412,13 @@ export class Hud {
     const m = this.modal;
     if (!m) return;
     this.modal = null;
+    this.syncBusy();
     m.el.remove();
     m.opts.onClose?.();
-    if (notify) this.onPanelClosed();
+    if (notify) {
+      sfx('close');
+      this.onPanelClosed();
+    }
   }
 
   /** Keyboard while the panel or a modal is open. Returns true if the key was used. */

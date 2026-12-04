@@ -3,6 +3,7 @@
  * Each date says in which room it is told and how it relates to the others.
  * Keyboard: ← → (or Tab) to move, Échap to close.
  */
+import { sfx } from '../audio/sfx';
 import { CONTENT, roomContent } from '@museum/shared';
 import type { Hud } from './Hud';
 
@@ -72,7 +73,9 @@ export function openTimeline(hud: Hud): void {
   }
 
   function select(k: number, focus = true): void {
+    const was = i;
     i = Math.max(0, Math.min(events.length - 1, k));
+    if (i !== was) sfx('page');
     const ev = events[i];
     buttons.forEach((b, n) => {
       b.classList.toggle('on', n === i);

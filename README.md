@@ -106,6 +106,26 @@ It prints a link like `https://something-random.trycloudflare.com`. Send it to t
 
 Health check: `http://localhost:3000/health` gives the player count.
 
+## Always online (deployment)
+
+The game is **one long-running Node server**: Socket.IO, a 20 ticks/s simulation, ONE shared museum in memory, and JSON files for visitors and photos. It needs a host that keeps one process running all the time.
+
+**Can it all run on Vercel? No, not the game server.** Vercel Functions can hold WebSockets, but each connection closes at the function's maximum duration (5 min on Hobby, ~13 min on Pro), two visitors can land on two different instances (they would no longer see each other), instances scale to zero (the simulation stops) and the disk is not kept. Vercel Daemons run all the time but cannot receive traffic. So:
+
+- **Game server, always on: the Docker image** (`Dockerfile`), on Render, Railway, Fly.io or any VPS (the team's D12 choice: Render/Railway). Free plans that sleep when idle are not "always on": take an always-on plan. Mount a volume on `/data` to keep visitors and the photo log across deploys.
+  ```bash
+  docker build -t musee2046 .
+  docker run -p 3000:3000 -v musee-data:/data --env-file .env musee2046
+  ```
+  This image alone is a complete site (it serves the client too): `https://<your-host>/`.
+- **Optional, the page on Vercel** (CDN, your Vercel domain), connected to that server:
+  1. On vercel.com: *Add New → Project → Import* this GitHub repo. `vercel.json` sets everything (install, build, `client/dist`). Every push to `main` then deploys.
+  2. In the Vercel project: *Settings → Environment Variables* → `VITE_GAME_SERVER_URL` = `https://<your-game-server>` (the build stops with an explanation if it is missing or not https).
+  3. On the game server: `CORS_ORIGINS=https://<your-project>.vercel.app` (add `https://<your-project>-*.vercel.app` for previews).
+  4. Deploy the server and the Vercel page from the **same commit**: a page built from another map shows "reload" and the server refuses its moves.
+
+Tested locally: the image builds and runs; a page built with `VITE_GAME_SERVER_URL` on another origin plays with 3 players (3D + 2D) through the container over WebSocket, photo panel included; foreign origins get no CORS headers.
+
 ## Other commands
 
 ```bash
@@ -117,6 +137,25 @@ npm run gen:assets   # regenerate missing placeholder art / map (never overwrite
 ```
 
 Config: copy `.env.example` to `.env` (server-side only). Server logs: one line per event, with an ISO timestamp and JSON context.
+
+## Photo souvenir and Instagram (Zernio)
+
+The camera button (top right) or **C** takes a 1600×1000 photo of the view (the HUD and nicknames are not in it) with the museum's band. The visitor can **download** it, or **publish** it on the museum's Instagram account through the game server.
+
+- Setup in `.env` (never commit it, never put the key in the client): `ZERNIO_API_KEY`, `ZERNIO_INSTAGRAM_USERNAME` and/or `ZERNIO_INSTAGRAM_ACCOUNT_ID`. Without a key, the button only offers the download, and the panel says so.
+- The server writes the caption itself from the exhibit's texts (`museum.json` → `share`): a visitor cannot post their own text.
+- Limits: a known visitor token, a real 1600×1000 JPEG, one post per visitor every `SHARE_COOLDOWN_S` (120 s), 20 s between any two posts, at most `SHARE_DAILY_CAP` (30) per 24 h. Every attempt is logged and kept in `server/data/shares.json`.
+- `SHARE_MODE=draft`: posts are saved as Zernio drafts for the team to check and publish. `SHARE_DRY_RUN=1`: uploads the image, publishes nothing. `SHARE_DISABLED=1`: download only.
+
+**Social agent** (a visitor bot that posts the museum's exhibits one by one): it joins like a visitor in headless Chromium, goes to the next exhibit, takes the photo with the same button and presses Publish, so the same server checks and limits apply.
+
+```bash
+npx playwright install chromium            # once
+npm run social-agent -- --dry              # take the photo only (server/data/social-agent/)
+npm run social-agent                       # one photo of the next exhibit, published
+npm run social-agent -- --every 60         # one every 60 minutes (min 10)
+npm run social-agent -- --exhibit nat-dodo # a chosen exhibit
+```
 
 ## Controls
 
@@ -132,8 +171,9 @@ Config: copy `.env.example` to `.env` (server-side only). Server logs: one line 
 | Switch 3D ↔ 2D light mode | button in the help (H), or `?2d` / `?3d` in the URL |
 | Timeline / intro | ← → to browse, Esc to close |
 | Room plan (where am I, go to a lab, back to the entrance / hall) | P |
-| Sound on/off · fewer animations | V · buttons at the top right |
+| Sound on/off (ambiences and sound effects) · fewer animations | V · buttons at the top right |
 | Exhibit panel | ← → steps or items, Esc to close |
+| Photo souvenir (download or publish on Instagram) | C, or the camera button |
 
 ## Milestones
 

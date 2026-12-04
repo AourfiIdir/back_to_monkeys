@@ -49,6 +49,12 @@ export class VisitorStore {
     return this.byToken.size;
   }
 
+  /** A known visitor by token (no side effect), e.g. for the photo-sharing endpoint. */
+  find(token: string): { id: string } | undefined {
+    const rec = this.byToken.get(token);
+    return rec ? { id: rec.id } : undefined;
+  }
+
   /** Recognise (valid known token) or register a visitor. Unknown tokens get a fresh one. */
   identify(rawToken: unknown, nickname: string): VisitorInfo {
     const token = sanitizeToken(rawToken);

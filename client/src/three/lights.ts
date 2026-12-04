@@ -81,10 +81,14 @@ export class LightRig {
     this.sun.position.set(fx + SUN_OFFSET.x, SUN_OFFSET.y, fz + SUN_OFFSET.z);
 
     if (nowMs < this.nextAssign) return;
-    this.nextAssign = nowMs + 120;
+    this.nextAssign = nowMs + 33; // ~30 times a second: fades stay smooth (42 lamps, cheap)
     const sorted = this.lamps
       .map((l) => ({ l, d: Math.hypot(l.pos.x - focus.x, l.pos.z - focus.z) }))
       .sort((a, b) => a.d - b.d);
+    // In busy rooms (the Tech labs) more lamps are near than the pool holds: the first lamp
+    // left out sets a cut-off, and pool lamps fade out before it, so the lamp that swaps in
+    // or out of the pool is already dark (no popping while walking).
+    const cut = Math.min(21, sorted[this.pool.length]?.d ?? Infinity);
     this.pool.forEach((p, i) => {
       const s = sorted[i];
       if (!s) {
@@ -92,7 +96,7 @@ export class LightRig {
         return;
       }
       // lamps far from the view fade out, so changing the pool never pops
-      const fade = 1 - THREE.MathUtils.smoothstep(s.d, 13, 21);
+      const fade = (1 - THREE.MathUtils.smoothstep(s.d, 13, 21)) * (1 - THREE.MathUtils.smoothstep(s.d, cut - 3, cut));
       p.position.copy(s.l.pos);
       p.color.copy(s.l.color);
       p.distance = s.l.distance;

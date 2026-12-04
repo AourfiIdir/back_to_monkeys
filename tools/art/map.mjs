@@ -25,9 +25,9 @@ export const H = 50;
  */
 const AREAS = [
   { roomId: 'nature', name: 'nature', title: 'Nature & Grandes Découvertes', kind: 'room', x: 12, y: 3, w: 46, h: 17, floor: 'moss', wall: 'foliage' },
-  { roomId: 'nature', name: 'forest', title: "Forêt de l'île", kind: 'zone', x: 12, y: 3, w: 16, h: 17, floor: 'moss', wall: 'foliage' },
-  { roomId: 'nature', name: 'station', title: "Station d'observation", kind: 'zone', x: 28, y: 3, w: 14, h: 17, floor: 'deck', wall: 'station' },
-  { roomId: 'nature', name: 'ocean', title: 'Océan', kind: 'zone', x: 42, y: 3, w: 16, h: 17, floor: 'ocean', wall: 'aquarium' },
+  { roomId: 'nature', zone: 'forest', title: "Forêt de l'île", kind: 'zone', x: 12, y: 3, w: 16, h: 17, floor: 'moss', wall: 'foliage' },
+  { roomId: 'nature', zone: 'station', title: "Station d'observation", kind: 'zone', x: 28, y: 3, w: 14, h: 17, floor: 'deck', wall: 'station' },
+  { roomId: 'nature', zone: 'ocean', title: 'Océan', kind: 'zone', x: 42, y: 3, w: 16, h: 17, floor: 'ocean', wall: 'aquarium' },
   { roomId: 'hall', title: "Hall d'accueil", kind: 'room', x: 25, y: 24, w: 20, h: 20, floor: 'terrazzo', wall: 'modern' },
   // Technology: a research centre. Four labs (zones) around a central gallery; the inner
   // partitions are carved back in buildMap() (TECH_WALLS) with one doorway per lab.
@@ -56,6 +56,11 @@ const TECH_WALLS = [
   [11, 24, 11, 32], // DreamVision | BioPrint 24
   [11, 39, 11, 47], // Animalink | MemoTaste
 ];
+/** Nature: low rock partitions between the three zones, north half only (the south stays open). */
+const NATURE_WALLS = [
+  [27, 3, 27, 9], // forest | station
+  [42, 3, 42, 9], // station | ocean
+];
 const TECH_DOORS = [
   [5, 33, 7, 33],
   [15, 33, 17, 33],
@@ -73,6 +78,7 @@ export function buildMap() {
   };
   TECH_WALLS.forEach((r) => fill(r, true));
   TECH_DOORS.forEach((r) => fill(r, false));
+  NATURE_WALLS.forEach((r) => fill(r, true));
 
   let nextId = 1;
   const objects = [];
@@ -191,7 +197,7 @@ export function buildMap() {
   exhibit('al_cat', 300, 1312, 'al-animals', { item: 'cat' });
   exhibit('al_dog', 310, 1440, 'al-animals', { item: 'dog' });
   exhibit('al_archive', 100, 1440, 'al-archive');
-  exhibit('al_vetfile', 130, 1500, 'al-vetfile');
+  exhibit('al_vetfile', 130, 1494, 'al-vetfile');
   exhibit('al_charter', 280, 1500, 'al-charter');
   light(208, 1380, 210, 0.9, '#f4f8ea');
   light(300, 1300, 110, 0.5, '#fff1d8');
@@ -201,22 +207,54 @@ export function buildMap() {
   exhibit('mt_machine', 544, 1420, 'mt-machine');
   exhibit('mt_helmet', 640, 1300, 'mt-helmet');
   exhibit('mt_screen', 660, 1400, 'mt-screen');
-  exhibit('mt_library', 440, 1500, 'mt-library');
-  exhibit('mt_dishes', 620, 1500, 'mt-dishes');
+  exhibit('mt_library', 440, 1494, 'mt-library');
+  exhibit('mt_dishes', 620, 1494, 'mt-dishes');
   exhibit('mt_notebooks', 440, 1310, 'mt-notebooks');
   light(544, 1380, 230, 1, '#ffe2b6');
   light(620, 1480, 120, 0.55, '#ffd4a3');
   light(440, 1300, 110, 0.5, '#fff0d6');
 
   // ------------------------------------------------------------ nature & grandes découvertes (x 384..1856, y 96..640)
-  prop('sign_preparation', 1120, 420, { id: 'prep-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
-  light(640, 370, 260, 0.85, '#cfe8a8');
-  light(500, 200, 140, 0.55, '#e8f5c0');
-  light(780, 540, 140, 0.55, '#e8f5c0');
-  light(1120, 370, 230, 0.9, '#fff1d6');
-  light(1600, 370, 260, 0.85, '#7cc6ff');
-  light(1460, 200, 140, 0.55, '#a9dcff');
-  light(1740, 540, 140, 0.55, '#a9dcff');
+  // An expedition (plan doc): forest of the island (dodo, 2037) → observation station
+  // (natural hybrids, 2040) → ocean (the Bermuda creature, 2043). Entrance from the hall in the
+  // station's south wall (x 1056..1184).
+  // Zone 1 — forest (x 384..864): the dodo enclosure by the stream (north-west), the three
+  // clues, the ornithologists' camp (start of « Retrouver le dodo »), protection rules.
+  exhibit('nat_dodo', 580, 300, 'nat-dodo');
+  exhibit('nat_tracks', 640, 420, 'nat-tracks');
+  exhibit('nat_feather', 470, 470, 'nat-feather');
+  exhibit('nat_seeds', 770, 300, 'nat-seeds');
+  exhibit('nat_camp', 610, 572, 'nat-notebook');
+  exhibit('nat_board', 806, 560, 'nat-protect', { accent: 'forest' });
+  for (const [x, y, v] of [[412, 140, 0], [476, 124, 1], [700, 124, 2], [836, 150, 0], [410, 330, 1], [412, 600, 2], [770, 440, 1], [520, 610, 0]])
+    prop('nat_tree', x, y, { variant: v });
+  light(560, 250, 220, 0.75, '#d8f0a0');
+  light(640, 470, 200, 0.6, '#e6f5b0');
+  light(800, 560, 120, 0.5, '#fff1c8');
+  light(440, 560, 120, 0.45, '#c8e890');
+  // Zone 2 — station (x 896..1344): compatibility map on the north wall, four specimen tanks,
+  // the identification desk (« Identifier les hybrides »), the ethics board (« Trancher un dilemme »).
+  exhibit('nat_compat', 1120, 84, 'nat-compat');
+  exhibit('nat_tank', 960, 280, 'nat-specimens', { item: 'pizzly' });
+  exhibit('nat_tank', 1040, 280, 'nat-specimens', { item: 'narluga' });
+  exhibit('nat_tank', 1200, 280, 'nat-specimens', { item: 'coyloup' });
+  exhibit('nat_tank', 1280, 280, 'nat-specimens', { item: 'morpho' });
+  exhibit('nat_idlab', 990, 470, 'nat-idlab');
+  exhibit('nat_ethics', 1250, 470, 'nat-ethics');
+  light(1120, 230, 240, 0.85, '#fff1d6');
+  light(990, 500, 140, 0.6, '#fff6e6');
+  light(1250, 500, 140, 0.6, '#fff6e6');
+  // Zone 3 — ocean (x 1376..1856): the big window (creature silhouette), the sonar console
+  // (« Analyser les données de l'expédition »), hydrophones, map of disappearances, archives.
+  exhibit('nat_window', 1616, 84, 'nat-creature');
+  exhibit('nat_sonar', 1470, 340, 'nat-sonar');
+  exhibit('nat_hydro', 1784, 340, 'nat-hydro');
+  exhibit('nat_bmap', 1616, 480, 'nat-bmap');
+  exhibit('nat_archive', 1800, 580, 'nat-archive');
+  light(1616, 200, 260, 0.85, '#7cc6ff');
+  light(1470, 400, 140, 0.55, '#a9dcff');
+  light(1784, 400, 140, 0.55, '#a9dcff');
+  light(1616, 540, 170, 0.5, '#9fd8ff');
 
   // ------------------------------------------------------------ renaissance & avancées culturelles (x 1536..2176, y 768..1088)
   prop('sign_preparation', 1856, 960, { id: 'prep-culture', room: 'culture', title: 'Renaissance & Avancées culturelles' });
@@ -226,7 +264,19 @@ export function buildMap() {
   light(2070, 880, 150, 0.6, '#ffd9a8');
 
   // ------------------------------------------------------------ jardin de mémoire (x 1536..2176, y 1152..1408)
-  prop('sign_preparation', 1856, 1300, { id: 'prep-garden', room: 'garden', title: "Jardin de mémoire — L'héritage des vies" });
+  // Calm garden, evening light, no macabre symbol (plan doc): four stelae against the north wall
+  // (one fictional life each), the message stone at the entrance, a reflecting pool, the charter.
+  exhibit('garden_message', 1856, 1214, 'garden-message', { title: 'La pierre du message' });
+  exhibit('garden_stele', 1604, 1180, 'garden-ines', { title: 'Inès Belkacem' });
+  exhibit('garden_stele', 1712, 1180, 'garden-samuel', { title: 'Samuel Okoro' });
+  exhibit('garden_stele', 2000, 1180, 'garden-odette', { title: 'Odette Marchal' });
+  exhibit('garden_stele', 2108, 1180, 'garden-tavita', { title: 'Tavita Faleolo' });
+  exhibit('garden_charter', 1648, 1330, 'garden-charter', { title: 'Charte du souvenir' });
+  prop('garden_pond', 1856, 1344);
+  prop('bench_modern', 2064, 1330);
+  for (const [x, y] of [[1566, 1262], [2146, 1262]]) prop('garden_tree', x, y);
+  for (const [x, y] of [[1580, 1398], [2132, 1398]]) prop('garden_tree', x, y, { variant: 'shrub' });
+  for (const [x, y] of [[1772, 1236], [1940, 1236], [1756, 1396], [1956, 1396]]) prop('garden_lantern', x, y);
 
   // ------------------------------------------------------------ waypoints (room plan: entrances, back to the hall)
   waypoint('hall', 1120, 1310);
@@ -238,9 +288,13 @@ export function buildMap() {
   waypoint('nature', 1120, 600);
   waypoint('culture', 1580, 990);
   waypoint('garden', 1856, 1190);
-  light(1856, 1280, 260, 0.85, '#ffd9b8');
-  light(1640, 1290, 140, 0.55, '#f3e6ff');
-  light(2070, 1290, 140, 0.55, '#f3e6ff');
+  light(1856, 1300, 220, 0.75, '#ffc98f'); // evening light over the pool
+  light(1658, 1210, 150, 0.6, '#ffe2b8'); // west stelae
+  light(2054, 1210, 150, 0.6, '#ffe2b8'); // east stelae
+  light(1772, 1250, 90, 0.45, '#ffcf8a'); // lanterns
+  light(1940, 1250, 90, 0.45, '#ffcf8a');
+  light(1640, 1370, 130, 0.45, '#d9c8ff'); // lavender dusk in the corners
+  light(2080, 1370, 130, 0.45, '#d9c8ff');
 
   // ------------------------------------------------------------ layers
   const collision = solid.map((s) => (s ? 1 : 0));

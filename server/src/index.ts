@@ -20,6 +20,8 @@ import { GameWorld } from './game';
 import { log } from './logger';
 import { createStaticHandler } from './static';
 import { VisitorStore } from './visitors';
+import { ShareService } from './share';
+import { corsEnabled, corsHeaders, isAllowedOrigin } from './cors';
 
 // Optional .env (Node 22+ built-in loader; missing file is fine)
 try {
@@ -48,18 +50,29 @@ const contentErrors = validateContent();
 if (contentErrors.length > 0) log.error('content has problems (npm run content:check)', { errors: contentErrors });
 else log.info('content ok', { rooms: CONTENT.rooms.length, timeline: CONTENT.timeline.length });
 const serveStatic = createStaticHandler(CLIENT_DIST);
+const shares = new ShareService(DATA_DIR, visitors);
 
 const http = createServer((req, res) => {
+  // a page hosted elsewhere (CORS_ORIGINS) may use /health and /api/*
+  for (const [k, v] of Object.entries(corsHeaders(req))) res.setHeader(k, v);
+  if (req.method === 'OPTIONS' && (req.url?.startsWith('/api/') || req.url === '/health')) {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
   if (req.url === '/health') {
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify({ ok: true, players: world.players.size, tick: world.tick, visitors: visitors.size }));
     return;
   }
+  if (req.url?.startsWith('/api/share') && shares.handle(req, res)) return;
   serveStatic(req, res);
 });
 
 const io = new Server<ClientToServerEvents, ServerToClientEvents>(http, {
   serveClient: false,
+  // polling fallback from a page hosted elsewhere (websocket itself is not subject to CORS)
+  ...(corsEnabled() ? { cors: { origin: (o: string | undefined, cb: (e: Error | null, ok?: boolean) => void) => cb(null, isAllowedOrigin(o)) } } : {}),
   maxHttpBufferSize: 16 * 1024, // inputs are tiny; reject big payloads
   pingInterval: 10_000,
   pingTimeout: 8_000,
@@ -157,7 +170,7 @@ http.listen(PORT, '0.0.0.0', () => {
     .flat()
     .filter((i) => i && i.family === 'IPv4' && !i.internal)
     .map((i) => `http://${i!.address}:${PORT}`);
-  log.info('server listening', { port: PORT, tickRate: TICK_RATE, mapVersion: MAP_VERSION, local: `http://localhost:${PORT}`, network: ips });
+  log.info('server listening', { port: PORT, tickRate: TICK_RATE, mapVersion: MAP_VERSION, local: `http://localhost:${PORT}`, network: ips, corsOrigins: process.env.CORS_ORIGINS || 'same origin only' });
 });
 
 function shutdown(signal: string): void {

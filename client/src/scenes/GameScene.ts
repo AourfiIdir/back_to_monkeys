@@ -28,6 +28,7 @@ import { installMuseumHandlers } from '../interactions/museum';
 import { installExhibitHandlers } from '../interactions/exhibits';
 import { ExhibitUi } from '../exhibits/ExhibitUi';
 import { enterArea } from '../exhibits/places';
+import { Footsteps } from '../audio/sfx';
 import { Soundscape } from '../audio/soundscape';
 import { setSound, settings } from '../settings';
 import type { InteractionContext } from '../interactions/registry';
@@ -36,6 +37,7 @@ import type { Network } from '../net/Network';
 import { Hud, KIND_LABEL, type MinimapDot, type PanelContent } from '../ui/Hud';
 import { openIntro } from '../ui/Intro';
 import { openTimeline } from '../ui/Timeline';
+import { openShare } from '../share/ShareUi';
 import { buildWorld } from '../world/WorldBuilder';
 import { createProps, type Interactable } from '../world/PropLayer';
 import { Lighting } from '../world/Lighting';
@@ -55,6 +57,7 @@ export class GameScene extends Phaser.Scene {
   private hud!: Hud;
   private exhibits!: ExhibitUi;
   private readonly soundscape = new Soundscape();
+  private readonly footsteps = new Footsteps();
   private interactions!: Interactions;
   private lighting!: Lighting;
   private currentRoom?: string;
@@ -92,6 +95,8 @@ export class GameScene extends Phaser.Scene {
     this.lighting.build(getLights(MAP_DATA));
 
     this.hud = new Hud(this.rooms, mapW, mapH);
+    this.hud.onPhoto = () => this.openPhoto();
+    this.hud.addHelpEntry('C', 'Photo souvenir (télécharger ou partager)');
     this.controls = new Controls(this);
     installMuseumHandlers();
     installExhibitHandlers();
@@ -174,6 +179,7 @@ export class GameScene extends Phaser.Scene {
     else if (key === 'h' || key === '?') this.hud.toggleHelp();
     else if (key === 'l') this.toggleLighting();
     else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'c') this.openPhoto();
     else if (key === 'v') setSound(!settings.sound);
   }
 
@@ -189,6 +195,25 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Full-screen overlays (intro, timeline): movement pauses until they close. */
+  /** Photo souvenir (2D): Phaser's snapshot of the next frame. */
+  private openPhoto(): void {
+    void openShare(this.hud, {
+      capture: () =>
+        new Promise((resolve, reject) =>
+          this.game.renderer.snapshot((img) => (img instanceof HTMLImageElement ? resolve(img) : reject(new Error('snapshot')))),
+        ),
+      place: () => {
+        const ex = this.interactions.focused?.prop.props.exhibit;
+        return {
+          room: this.currentRoom,
+          zone: areaAt(this.rooms, this.state.x, this.state.y, 'zone')?.zone,
+          exhibit: ex !== undefined ? String(ex) : undefined,
+        };
+      },
+      onOpen: () => (this.controls.enabled = false),
+    });
+  }
+
   private openModal(open: () => void): void {
     this.controls.enabled = false;
     open();
@@ -284,11 +309,15 @@ export class GameScene extends Phaser.Scene {
 
     // Fixed-step prediction (same step as the server), rendered with interpolation.
     this.accumulator += deltaMs / 1000;
+    let pressing = false;
+    let simSteps = 0;
     while (this.accumulator >= SIM_DT) {
       this.prev.x = this.state.x;
       this.prev.y = this.state.y;
       const input = this.controls.read();
       const k = encodeInput(input);
+      pressing = k !== 0;
+      simSteps++;
       if (k !== 0) {
         const seq = ++this.seq;
         this.pending.push({ seq, input });
@@ -299,6 +328,8 @@ export class GameScene extends Phaser.Scene {
       this.accumulator -= SIM_DT;
     }
     while (this.outbox.length > 0) this.net.sendInputs(this.outbox.splice(0, MAX_INPUTS_PER_MESSAGE));
+    // only on frames that ran a step (fast screens have frames without one)
+    if (simSteps > 0) this.footsteps.update(this.state.x, this.state.y, pressing, simSteps * SIM_DT * 1000);
 
     const a = this.accumulator / SIM_DT;
     const rx = this.prev.x + (this.state.x - this.prev.x) * a;

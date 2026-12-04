@@ -17,6 +17,9 @@ export const ZONE_ACCENT: Record<string, string> = {
   dreamvision: '#7b7fe6',
   animalink: '#7fb36a',
   memotaste: '#e09a52',
+  forest: '#4d9a4f',
+  station: '#c9a46a',
+  ocean: '#2f7fa8',
 };
 
 /** Materials of the labs (created once). */
@@ -25,9 +28,9 @@ function labMaterials() {
   const std = (color: number, roughness: number, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
   return {
-    labWhite: std(0xf2f5f5, 0.32),
-    labGrey: std(0xc9d3d6, 0.4, 0.1),
-    steel: std(0xb7c2c8, 0.28, 0.9),
+    labWhite: std(0xf2f5f5, 0.42),
+    labGrey: std(0xc9d3d6, 0.6, 0.05),
+    steel: std(0xb7c2c8, 0.42, 0.85),
     darkSteel: std(0x4a5660, 0.35, 0.8),
     rubber: std(0x2b3036, 0.8),
     mint: std(0x3fae98, 0.4),
@@ -43,8 +46,8 @@ function labMaterials() {
       roughness: 0.05,
       transparent: true,
       opacity: 0.16,
-      clearcoat: 1,
-      envMapIntensity: 2,
+      clearcoat: 0.3,
+      envMapIntensity: 0.8,
       side: THREE.DoubleSide,
       depthWrite: false,
     }),
@@ -87,6 +90,9 @@ export function tube(points: [number, number, number][], r: number, mat: THREE.M
 }
 
 /** Time for idle (decorative) loops: slowed down when the visitor asked for fewer animations. */
+/** The local visitor's position (tiles), updated by Game3D every frame before the animations run. */
+export const viewer = { x: 0, z: 0 };
+
 export function idle(t: number): number {
   return settings.reducedMotion ? t * 0.2 : t;
 }
@@ -197,7 +203,8 @@ export function monitor(w: number, h: number, y: number, z: number, screen: THRE
 
 /**
  * Museum label (cartel) on a small slanted stand: the exhibit's (or item's) name, in the
- * zone's colour. Placed at (x, z) in the model's frame.
+ * zone's colour. Placed at (x, z) in the model's frame, clamped to the object's collision
+ * box (footprint + frontPad).
  */
 export function plaque(p: PlacedProp, x: number, z: number, height = 0.72): THREE.Group {
   const ex = exhibitContent(String(p.props.exhibit ?? ''));
@@ -228,7 +235,12 @@ export function plaque(p: PlacedProp, x: number, z: number, height = 0.72): THRE
   g.add(plate);
   g.add(box(0.52, 0.02, 0.27, m.darkSteel, 0, height - 0.07, -0.02));
   g.children[g.children.length - 1].rotation.x = -0.75;
-  g.position.set(x, 0, z);
+  // inside the object's width and its collision margin in front (PropDef.frontPad), so
+  // visitors never walk through the stand: plate half-width 0.25, base radius 0.14
+  const fw = (p.def.footprint?.[0] ?? 32) / 32;
+  const pad = (p.def.frontPad ?? 0) / 32;
+  const maxX = Math.max(0, fw / 2 - 0.25);
+  g.position.set(Math.max(-maxX, Math.min(maxX, x)), 0, Math.min(z, Math.max(0.02, pad - 0.2)));
   return g;
 }
 

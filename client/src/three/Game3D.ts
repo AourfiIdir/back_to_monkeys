@@ -33,6 +33,7 @@ import { installMuseumHandlers } from '../interactions/museum';
 import { installExhibitHandlers } from '../interactions/exhibits';
 import { ExhibitUi } from '../exhibits/ExhibitUi';
 import { enterArea } from '../exhibits/places';
+import { Footsteps } from '../audio/sfx';
 import { Soundscape } from '../audio/soundscape';
 import { setSound, settings } from '../settings';
 import { dispatchInteract, emitFocus, type InteractionContext } from '../interactions/registry';
@@ -42,11 +43,13 @@ import { switchRenderMode } from '../renderMode';
 import { Hud, KIND_LABEL, type MinimapDot, type PanelContent } from '../ui/Hud';
 import { openIntro } from '../ui/Intro';
 import { openTimeline } from '../ui/Timeline';
+import { openShare } from '../share/ShareUi';
 import { Keyboard, isTyping } from './keyboard';
 import { Ambience, buildGroundCover } from './ambience';
 import { LightRig } from './lights';
 import { Mochi } from './mochi';
 import { buildProp, setHighlight, type Prop3D } from './props';
+import { viewer } from './tech/common';
 import { buildSurfaces } from './textures';
 import { View3D, saveQuality, savedQuality, type Quality } from './view';
 import { buildWorld3D, type World3D } from './world';
@@ -137,6 +140,7 @@ export class Game3D {
   private ctx: InteractionContext;
   readonly exhibits: ExhibitUi;
   private readonly soundscape = new Soundscape();
+  private readonly footsteps = new Footsteps();
   focused: Item3D | null = null;
   private focusT = 0;
   private bright = false;
@@ -207,6 +211,8 @@ export class Game3D {
     this.hud = new Hud(this.rooms, mapW, mapH);
     this.hud.addHelpEntry('Molette · + −', 'Zoom');
     this.hud.addHelpEntry('G', 'Qualité graphique (haute / légère)');
+    this.hud.addHelpEntry('C', 'Photo souvenir (télécharger ou partager)');
+    this.hud.onPhoto = () => this.openPhoto();
     this.hud.addHelpButton('Passer à la version 2D légère', () => switchRenderMode('2d'));
     installMuseumHandlers();
     installExhibitHandlers();
@@ -264,6 +270,7 @@ export class Game3D {
     else if (key === 'l') this.toggleBright();
     else if (key === 'g') this.toggleQuality();
     else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'c') this.openPhoto();
     else if (key === 'v') setSound(!settings.sound);
     else if (key === '+' || key === '=') this.view.zoomBy(1 / 1.15);
     else if (key === '-' || key === '_') this.view.zoomBy(1.15);
@@ -281,6 +288,27 @@ export class Game3D {
   }
 
   /** Full-screen overlays (intro, timeline): movement pauses until they close. */
+  /** Photo souvenir: render one frame and copy the canvas right away (no preserveDrawingBuffer). */
+  private openPhoto(): void {
+    void openShare(this.hud, {
+      capture: async () => {
+        this.view.render();
+        const src = this.view.renderer.domElement;
+        const c = document.createElement('canvas');
+        c.width = src.width;
+        c.height = src.height;
+        c.getContext('2d')!.drawImage(src, 0, 0);
+        return c;
+      },
+      place: () => ({
+        room: this.currentRoom,
+        zone: areaAt(this.rooms, this.state.x, this.state.y, 'zone')?.zone,
+        exhibit: this.focused?.model.prop.props.exhibit !== undefined ? String(this.focused.model.prop.props.exhibit) : undefined,
+      }),
+      onOpen: () => (this.controls.enabled = false),
+    });
+  }
+
   private openModal(open: () => void): void {
     this.controls.enabled = false;
     open();
@@ -395,11 +423,15 @@ export class Game3D {
 
     // Fixed-step prediction (same step as the server), rendered with interpolation.
     this.accumulator += deltaMs / 1000;
+    let pressing = false;
+    let simSteps = 0;
     while (this.accumulator >= SIM_DT) {
       this.prev.x = this.state.x;
       this.prev.y = this.state.y;
       const input = this.controls.read();
       const k = encodeInput(input);
+      pressing = k !== 0;
+      simSteps++;
       if (k !== 0) {
         const seq = ++this.seq;
         this.pending.push({ seq, input });
@@ -410,6 +442,8 @@ export class Game3D {
       this.accumulator -= SIM_DT;
     }
     while (this.outbox.length > 0) this.net.sendInputs(this.outbox.splice(0, MAX_INPUTS_PER_MESSAGE));
+    // only on frames that ran a step (fast screens have frames without one)
+    if (simSteps > 0) this.footsteps.update(this.state.x, this.state.y, pressing, simSteps * SIM_DT * 1000);
 
     const a = this.accumulator / SIM_DT;
     const rx = this.prev.x + (this.state.x - this.prev.x) * a;
@@ -430,6 +464,8 @@ export class Game3D {
     // reduced motion: no floating particles (the exhibits' own animations stay, slowed down)
     this.ambience.group.visible = !settings.reducedMotion;
     if (!settings.reducedMotion) this.ambience.update(t, this.view.focus);
+    viewer.x = rx / 32;
+    viewer.z = ry / 32;
     for (const fn of this.animated) fn(t);
     this.view.render();
     this.watchPerformance(deltaMs, nowMs);

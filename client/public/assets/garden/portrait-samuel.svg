@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Samuel Okoro (1990–2040), fictional. A free editor to put every language into games. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3f6b"/><stop offset="1" stop-color="#7b4a7a"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0.55"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <g transform="translate(60 90)"><rect x="-34" y="-30" width="68" height="56" rx="10" fill="#e9dec8" opacity="0.9"/><path d="M-10 26 L-18 42 L6 26 Z" fill="#e9dec8" opacity="0.9"/><text x="0" y="12" font-family="Georgia, 'Noto Sans', sans-serif" font-size="36" text-anchor="middle" fill="#28605c">ⵣ</text></g><g transform="translate(330 120)"><rect x="-34" y="-30" width="68" height="56" rx="10" fill="#e9dec8" opacity="0.9"/><path d="M-10 26 L-18 42 L6 26 Z" fill="#e9dec8" opacity="0.9"/><text x="0" y="12" font-family="Georgia, 'Noto Sans', sans-serif" font-size="36" text-anchor="middle" fill="#28605c">Ω</text></g><g transform="translate(70 330)"><rect x="-34" y="-30" width="68" height="56" rx="10" fill="#e9dec8" opacity="0.9"/><path d="M-10 26 L-18 42 L6 26 Z" fill="#e9dec8" opacity="0.9"/><text x="0" y="12" font-family="Georgia, 'Noto Sans', sans-serif" font-size="36" text-anchor="middle" fill="#28605c">A</text></g><g transform="translate(335 330)"><rect x="-34" y="-30" width="68" height="56" rx="10" fill="#e9dec8" opacity="0.9"/><path d="M-10 26 L-18 42 L6 26 Z" fill="#e9dec8" opacity="0.9"/><text x="0" y="12" font-family="Georgia, 'Noto Sans', sans-serif" font-size="36" text-anchor="middle" fill="#28605c">ض</text></g><g transform="translate(200 60)"><rect x="-34" y="-30" width="68" height="56" rx="10" fill="#e9dec8" opacity="0.9"/><path d="M-10 26 L-18 42 L6 26 Z" fill="#e9dec8" opacity="0.9"/><text x="0" y="12" font-family="Georgia, 'Noto Sans', sans-serif" font-size="36" text-anchor="middle" fill="#28605c">ж</text></g>
+      <rect x="20" y="460" width="22" height="22" fill="#c5a05b" opacity="0.25"/><rect x="68" y="460" width="22" height="22" fill="#c5a05b" opacity="0.45"/><rect x="116" y="460" width="22" height="22" fill="#c5a05b" opacity="0.65"/><rect x="164" y="460" width="22" height="22" fill="#c5a05b" opacity="0.25"/><rect x="212" y="460" width="22" height="22" fill="#c5a05b" opacity="0.45"/><rect x="260" y="460" width="22" height="22" fill="#c5a05b" opacity="0.65"/><rect x="308" y="460" width="22" height="22" fill="#c5a05b" opacity="0.25"/><rect x="356" y="460" width="22" height="22" fill="#c5a05b" opacity="0.45"/>
+  <ellipse cx="200" cy="230" rx="190" ry="210" fill="url(#halo)"/>
+  
+  <!-- shoulders -->
+  <path d="M60 500 C64 404 120 362 200 362 C280 362 336 404 340 500 Z" fill="#2f8a6e"/>
+  <path d="M150 372 C170 404 230 404 250 372" stroke="#266e58" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M150 372 L200 430 L250 372" stroke="#e9dec8" stroke-width="6" fill="none"/>
+  <!-- neck and head -->
+  <path d="M176 300 L176 372 C190 384 210 384 224 372 L224 300 Z" fill="#5f3b23"/>
+  <ellipse cx="200" cy="216" rx="74" ry="92" fill="#6e4529"/>
+  <ellipse cx="128" cy="222" rx="12" ry="18" fill="#5f3b23"/><ellipse cx="272" cy="222" rx="12" ry="18" fill="#5f3b23"/>
+  <path d="M130 190 C124 130 164 108 202 108 C244 108 276 132 270 190 C258 160 230 146 200 148 C170 148 142 162 130 190 Z" fill="#151012"/>
+          <path d="M150 128 C176 118 230 116 254 132" stroke="#100c0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- face -->
+  <path d="M154 190 Q172 180 188 190" stroke="#110d0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212 190 Q228 180 246 190" stroke="#110d0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="172" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="175" cy="210" r="3" fill="#fff"/>
+  <ellipse cx="228" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="231" cy="210" r="3" fill="#fff"/>
+  <g fill="none" stroke="#2a2a30" stroke-width="4"><circle cx="172" cy="214" r="17"/><circle cx="228" cy="214" r="17"/><path d="M189 212 L211 212"/></g>
+  <path d="M200 226 Q194 246 202 250" stroke="#5f3b23" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="156" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/><ellipse cx="244" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/>
+  <path d="M176 268 Q200 288 224 268" stroke="#8a3a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  
+  <rect x="8" y="8" width="384" height="484" rx="14" fill="none" stroke="#e9dec8" stroke-opacity="0.55" stroke-width="4"/>
+</svg>

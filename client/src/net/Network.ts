@@ -1,4 +1,6 @@
+import { sfx } from '../audio/sfx';
 import { io, type Socket } from 'socket.io-client';
+import { GAME_SERVER } from './server';
 import { CONTENT, mapFingerprint } from '@museum/shared';
 import { MAP_DATA } from '../map';
 import type {
@@ -36,10 +38,16 @@ export class Network {
   onStatus: (s: 'connected' | 'reconnecting' | 'rejected', detail?: string) => void = () => {};
 
   constructor() {
-    this.socket = io({ autoConnect: false, transports: ['websocket', 'polling'] });
+    const opts = { autoConnect: false, transports: ['websocket', 'polling'] };
+    this.socket = GAME_SERVER ? io(GAME_SERVER, opts) : io(opts);
 
-    this.socket.on('playerJoined', (p) => this.players.set(p.id, p));
-    this.socket.on('playerLeft', (id) => this.players.delete(id));
+    this.socket.on('playerJoined', (p) => {
+      this.players.set(p.id, p);
+      sfx('join');
+    });
+    this.socket.on('playerLeft', (id) => {
+      if (this.players.delete(id)) sfx('leave');
+    });
     this.socket.on('disconnect', (reason) => {
       console.warn('[net] disconnected', reason);
       this.onStatus('reconnecting');

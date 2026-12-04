@@ -12,7 +12,7 @@
  */
 import { INTERACT_KINDS, type InteractKind } from '@museum/shared';
 import type { PanelContent } from '../ui/Hud';
-import type { Interactable } from '../world/PropLayer';
+import type { Interactable } from './interactable';
 
 export interface InteractionContext {
   /** Reading panel: title, subtitle, body, optional bullet list, note and action buttons. */

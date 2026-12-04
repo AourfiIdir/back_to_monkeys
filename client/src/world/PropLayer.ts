@@ -1,21 +1,13 @@
 /** Creates the sprites for every placed prop and describes the interactive ones. */
 import Phaser from 'phaser';
-import type { InteractKind, PlacedProp } from '@museum/shared';
+import type { PlacedProp } from '@museum/shared';
 import { MANIFEST, TEX } from '../assets/manifest';
+import type { Interactable as BaseInteractable } from '../interactions/interactable';
 import { DEPTH } from './depth';
 
-export interface Interactable {
-  id: string;
-  kind: InteractKind;
-  prop: PlacedProp;
+/** 2D (light mode) interactable: the shared data plus its sprite, for the golden outline. */
+export interface Interactable extends BaseInteractable {
   sprite?: Phaser.GameObjects.Image;
-  /** Where the player must be near. */
-  x: number;
-  y: number;
-  radius: number;
-  /** Where the floating marker is drawn. */
-  markerX: number;
-  markerY: number;
 }
 
 export function createProps(scene: Phaser.Scene, placed: PlacedProp[]): Interactable[] {

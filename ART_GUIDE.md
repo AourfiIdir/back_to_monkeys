@@ -1,6 +1,8 @@
 # Art guide: replacing the placeholder graphics
 
-**Style:** stylised, hand-drawn 2D cartoon in a 2.5D look, with a fixed elevated three-quarter top-down camera. Use thick clean outlines (dark navy `#101d28`) and soft cel shading (light from the top-left). Show visible wall faces and object depth. No ceilings, no pixel art, no photorealism, no 3D renders. Everything must be original.
+> **3D view (default since branch `feature/3d`).** The 3D museum builds its floors, walls, visitors and the hall's props in code (`client/src/three/`: `textures.ts`, `mochi.ts`, `props.ts`). The 2D files below are still used: by the **2D light mode** (`?2d`), and **in 3D for every prop that has no 3D model yet**, shown as a cut-out standing in the room (wall art hangs on the wall, decals lie on the floor). So a new exhibit drawn here appears in both views; a developer can give it a 3D model later in `three/props.ts`.
+
+**Style (2D files):** stylised, hand-drawn 2D cartoon in a 2.5D look, with a fixed elevated three-quarter top-down camera. Use thick clean outlines (dark navy `#101d28`) and soft cel shading (light from the top-left). Show visible wall faces and object depth. No ceilings, no pixel art, no photorealism, no 3D renders. Everything must be original.
 
 **Palette:**
 

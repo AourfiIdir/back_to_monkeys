@@ -34,6 +34,7 @@ import { openTimeline } from '../ui/Timeline';
 import { buildWorld } from '../world/WorldBuilder';
 import { createProps, type Interactable } from '../world/PropLayer';
 import { Lighting } from '../world/Lighting';
+import { switchRenderMode } from '../renderMode';
 
 /** Visible area in tiles (at least); zoom adapts to the window. */
 const VIEW_TILES_W = 20;
@@ -94,6 +95,7 @@ export class GameScene extends Phaser.Scene {
       inventory: this.hud.inventory,
     };
     this.hud.onReplayIntro = () => ctx.openIntro();
+    this.hud.addHelpButton('Passer à la vue 3D', () => switchRenderMode('3d'));
     this.interactions = new Interactions(this, interactables, ctx, (item) => this.defaultInteraction(item));
     this.hud.onPanelClosed = () => (this.controls.enabled = true);
     const onFocusChange = () => this.hud.setPrompt(this.interactions.focused);

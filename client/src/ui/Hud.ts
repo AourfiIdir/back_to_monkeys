@@ -4,7 +4,7 @@
  * and one full-screen "modal" slot (introduction, timeline…).
  */
 import type { InteractKind, RoomArea } from '@museum/shared';
-import type { Interactable } from '../world/PropLayer';
+import type { Interactable } from '../interactions/interactable';
 
 export const KIND_VERB: Record<InteractKind, string> = {
   door: 'Examiner la porte',
@@ -179,6 +179,29 @@ export class Hud {
     this.panelEl.addEventListener('click', (e) => {
       if (e.target === this.panelEl) this.closePanel();
     });
+  }
+
+  /** Adds a line to the help box (e.g. keys that only one view has). */
+  addHelpEntry(keys: string, what: string): void {
+    const dl = this.helpEl.querySelector('dl')!;
+    const dt = document.createElement('dt');
+    dt.textContent = keys;
+    const dd = document.createElement('dd');
+    dd.textContent = what;
+    dl.append(dt, dd);
+  }
+
+  /** Adds a button at the bottom of the help box. */
+  addHelpButton(label: string, onClick: () => void): void {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hud-help-intro';
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      this.helpEl.hidden = true;
+      onClick();
+    });
+    this.helpEl.appendChild(b);
   }
 
   // ------------------------------------------------------------ room title

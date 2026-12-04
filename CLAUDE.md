@@ -7,7 +7,7 @@ Several teammates work on this repo, each with their own Claude session, during 
 
 National theme: we came back from 2046 and must build a museum of humanity's achievements from 2006–2046 (inventions, discoveries, human adventures), with themed rooms, guided tours, and permanent and temporary exhibitions. The museum must be open and accessible to as many people as possible.
 
-Our answer is a multiplayer **2.5D cartoon museum**, played in real time in the browser. The full team brief ("PROJET — MUSÉE 2046") was validated on 2026-12-03 with these decisions (the plan doc, with architecture, journeys and decisions, lives in the team's Claude Doc: https://claude.ai/artifact/8rVkafQXPSiYFdo5rKMHdU):
+Our answer is a multiplayer **3D cartoon museum** (with a 2D light mode), played in real time in the browser. The full team brief ("PROJET — MUSÉE 2046") was validated on 2026-12-03 with these decisions (the plan doc, with architecture, journeys and decisions, lives in the team's Claude Doc: https://claude.ai/artifact/8rVkafQXPSiYFdo5rKMHdU):
 - **Story (D1):** AI's drawbacks (2020–2029) led humanity to a responsible "partner AI" (2030), then 15 years of inventions told by the museum. Slogan « Le futur est devenu notre histoire. » The old "fading memory" idea stays as a *light* mechanic: exhibits fade and activities restore them for everyone (Lot 3).
 - **Spaces:** Hall d'accueil (intro, interactive timeline, two counters) → Technologie & Progrès humain (BioPrint 24, DreamVision, Animalink, MemoTaste) · Nature & Grandes Découvertes (forest → observation station → ocean: dodo 2037, natural hybrids, Bermuda giant) · Renaissance & Avancées culturelles (languages revived by a video game, Miaou-Pop) with the calm memorial garden « L'héritage des vies » behind it.
 - **Two ways to visit:** *Discovery Tour* (guided, no competition) and *Mission 2046* (groups of 1–4, missions, XP, skills, leaderboards, 2v2 duels if time allows). One shared museum; groups are a layer on top (D3).
@@ -16,20 +16,22 @@ Our answer is a multiplayer **2.5D cartoon museum**, played in real time in the 
 - **Content is data:** all texts live in `shared/content/*.json` (editable without code, checked by `npm run content:check`). Claude drafts the exhibit texts, marked as drafts for the narrative team (D8). French first (D11).
 - **Honesty rule (from the brief):** never present a feature as working when it is not. Placeholders say so on screen ("en préparation", "bientôt").
 
-**Art direction (v2):**
-- Stylised hand-drawn 2D cartoon. Fixed elevated three-quarter top-down camera. Thick outlines and cel shading.
-- Visible wall faces, cutaway architecture (no ceilings). Spotlights with darker corners; each room has its own light colour.
+**Art direction (v3, 3D, branch `feature/3d` until the team validates it):**
+- Real-time 3D (three.js), stylised shapes with realistic light: PBR materials, soft shadows, ambient occlusion, bloom on screens and lamps, a vignette. Fixed elevated three-quarter camera, north up (like the map), zoom with the mouse wheel or + / −.
+- Cutaway "dollhouse" architecture (no ceilings): walls are extruded from the collision layer; walls on the camera side (a floor just north of them) are cut low so they never hide visitors; light rims outline the wall tops.
+- Each space has its own procedural floor/wall materials (`client/src/three/textures.ts`), light colours (map `light` objects) and ambient particles / walk-through grass (`three/ambience.ts`).
+- The 2D light mode (`?2d`, or the help box button) keeps the v2 look: stylised hand-drawn 2D cartoon, thick outlines, cel shading.
 - Base palette: `#142635` midnight, `#28605C` green, `#C5A05B` gold, `#E9DEC8` marble, `#793D49` burgundy. Room accents: tech mint `#3fae98`, nature green `#4d9a4f`, culture terracotta `#b5542d`, garden lavender `#9b84cf`.
 - The readability and room/corridor architecture are inspired by Among Us, but the visual identity is **100% original**: never copy Among Us characters or any other game's assets.
 
-**Characters:** original round "mochi" visitors with accessories.
+**Characters:** original round "mochi" visitors with accessories (3D: `three/mochi.ts`, same 6 accessories as the 2D sheets).
 
 **Narrative hooks:** the story team plugs into `client/src/interactions/registry.ts`; the hall itself is wired that way (`interactions/museum.ts`). Keep the world configurable (map data, prop catalogue, content JSON).
 
 ## Tech stack (do not add frameworks without asking the team)
 
 - npm workspaces monorepo: `client/`, `server/`, `shared/`. TypeScript everywhere.
-- Client: Vite + Phaser 3. Server: Node.js + Socket.IO, server-authoritative.
+- Client: Vite + three.js (3D view, default; added 2026-12-04 at the user's request, on branch `feature/3d`) + Phaser 3 (2D light mode, loaded only when chosen). Server: Node.js + Socket.IO, server-authoritative (unchanged by the 3D view).
 - Maps: Tiled JSON (`shared/maps/museum.tmj`), read by the client (rendering) and the server (collisions).
 - `shared/`: types, constants (tile size, speed, tick rate), Tiled helpers, deterministic movement physics, and (from M2) message definitions.
 
@@ -77,13 +79,16 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
 - Keep a stub module `server/src/integrations/zernio.ts` with `announceExhibit` and `getEngagement` and no real calls yet. The Zernio social API comes later. API keys go only in server-side `.env`, never in the client. Provide `.env.example`.
 - Log server errors with timestamps and context (there's a logs challenge later).
 - Texts belong in `shared/content/*.json`, not in code. Insert them with `textContent` (never `innerHTML`). Run `npm run content:check` after editing.
-- New interactive behaviour goes through `onInteract()` (registry), not into `GameScene`.
+- New interactive behaviour goes through `onInteract()` (registry), not into `GameScene` / `Game3D`.
+- Two views, one game: `client/src/three/Game3D.ts` (3D) and `scenes/GameScene.ts` (2D) share the network code, prediction, HUD, panels, intro, timeline and narrative hooks. `main.ts` picks the view (`renderMode.ts`: `?2d` / `?3d`, saved choice, WebGL 2 support) and falls back to 2D if WebGL fails.
+- 3D props: add a builder to `MODELS` in `client/src/three/props.ts` (local frame: origin = the prop's map point, +z = south/front; floor props stand on their footprint, wall props hang on the wall face). A prop without a model shows its 2D art as a cut-out, so the artists' files keep working in 3D. Prop texts come from `shared/content/*.json`.
 - Honesty: anything not implemented must say so on screen.
 - Prefer working code over perfect code.
 
 ## Status (update me)
 
-- Last completed: **Musée 2046, Lot 1** (see the plan above). Tested with headless Chromium, 2 players on a local server: intro on first visit only, token kept across reloads, all 14 hall/room interactions, 6 room/zone titles, remote player sync, no console errors. `mapcheck`: every room and interactable reachable.
+- **Branch `feature/3d` (2026-12-04, 02:00): 3D view.** Not merged into `main` yet: the user validates it first. Tested with headless Chromium (software GL, 2 players): intro, every hall interaction, all 6 rooms and zones reachable with the right titles, remote sync exact, no console errors. Software GL runs at 2–6 fps, so the automatic check switches it to light quality; real GPUs are far faster. Keys: G = graphics quality (high / light, saved), L = even lighting, wheel / + / − = zoom.
+- Last completed on `main`: **Musée 2046, Lot 1** (see the plan above). Tested with headless Chromium, 2 players on a local server: intro on first visit only, token kept across reloads, all 14 hall/room interactions, 6 room/zone titles, remote player sync, no console errors. `mapcheck`: every room and interactable reachable.
 - Next: **Lot 2** (counter registration, groups, guide, XP). Add the socket events to `shared/src/protocol.ts` first.
 - The game loop uses `performance.now()` for its timestep. Phaser's smoothed `delta` caused slow motion at low FPS, so don't go back to it.
 - The server is run with `tsx` (no compile step), in dev and in prod.
@@ -92,7 +97,8 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
   - `tools/generate-assets.mjs` never overwrites existing art or the map without `--force` / `--force-map`. The generator is deterministic: `--force` on untouched files changes nothing.
   - SVG art: an attribute must never appear twice in one element (invalid XML: the browser draws the image only up to the error). The `label()` helper in `props-2046.mjs` handles font overrides.
   - The old classic props (columns, paintings, sarcophagus…) are still generated and loaded, for reuse in room décors.
-  - Phaser keyboard capture (`controls.ts`) calls preventDefault on movement letters: a future chat input must disable it while typing.
+  - Phaser keyboard capture (`controls.ts`, 2D) calls preventDefault on movement letters: a future chat input must disable it while typing. The 3D `three/keyboard.ts` already ignores keys typed in text fields.
+  - 3D: point lights come from a fixed pool given to the lamps nearest the camera (changing the light count recompiles shaders). The map's `light` objects keep working as-is.
 
 ## Useful commands
 

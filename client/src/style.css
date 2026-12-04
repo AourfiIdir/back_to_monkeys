@@ -770,3 +770,79 @@ kbd {
   font-size: 14px;
   color: #5a5248;
 }
+
+/* ------------------------------------------------------------ 3D view */
+#game canvas {
+  display: block;
+}
+
+/* soft vignette: darker corners, like the spotlit rooms */
+#game.view3d::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(4, 9, 14, 0.5) 100%);
+}
+
+.labels3d {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* CSS2DRenderer positions each label with `transform`: never set it here */
+.label3d {
+  font: 14px var(--serif);
+  color: #fff;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px #101d28,
+    0 0 3px #101d28,
+    0 1px 2px #101d28;
+  user-select: none;
+}
+
+.label3d.me {
+  color: #f3dfae;
+  font-weight: bold;
+}
+
+.loading3d {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--midnight-deep);
+  color: var(--gold);
+  font: 22px var(--serif);
+}
+
+.toast3d {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(16, 29, 40, 0.88);
+  border: 1px solid rgba(197, 160, 91, 0.6);
+  color: var(--marble);
+  font: 15px var(--serif);
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  pointer-events: none;
+}
+
+.toast3d.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast3d {
+    transition: none;
+  }
+}

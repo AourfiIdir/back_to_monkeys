@@ -17,6 +17,7 @@
  * Muted with the sound button / setting (settings.ts).
  */
 import { onSettingsChange, settings } from '../settings';
+import { attachSfx, setSfxPlace } from './sfx';
 
 type Cue = 'start' | 'step' | 'done';
 
@@ -50,6 +51,7 @@ export class Soundscape {
   /** The place the visitor is in: a zone id, else a room id. */
   setPlace(key: string): void {
     this.wanted = key;
+    setSfxPlace(key);
     if (this.ctx && this.current?.key !== this.placeKey(key)) this.switchTo(this.placeKey(key));
   }
 
@@ -76,6 +78,7 @@ export class Soundscape {
     this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
     const d = this.noise.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    attachSfx(this.ctx, this.master, this.noise);
     this.switchTo(this.placeKey(this.wanted));
     this.timer = window.setInterval(() => {
       if (this.ctx && this.ctx.state === 'running') this.current?.amb.tick?.(this.ctx.currentTime);

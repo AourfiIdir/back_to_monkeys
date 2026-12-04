@@ -3,6 +3,7 @@
  * name and slogan). Shown automatically on a first visit, skippable at any time,
  * replayable from the help box (H) and the welcome desk.
  */
+import { sfx } from '../audio/sfx';
 import { CONTENT } from '@museum/shared';
 import type { Hud } from './Hud';
 
@@ -60,6 +61,7 @@ export function openIntro(hud: Hud): void {
   };
   const go = (d: number) => {
     if (i + d >= steps.length) return hud.closeModal();
+    if (i + d >= 0) sfx('page');
     i = Math.max(0, i + d);
     render();
     next.focus();

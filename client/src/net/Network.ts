@@ -1,3 +1,4 @@
+import { sfx } from '../audio/sfx';
 import { io, type Socket } from 'socket.io-client';
 import { CONTENT, mapFingerprint } from '@museum/shared';
 import { MAP_DATA } from '../map';
@@ -38,8 +39,13 @@ export class Network {
   constructor() {
     this.socket = io({ autoConnect: false, transports: ['websocket', 'polling'] });
 
-    this.socket.on('playerJoined', (p) => this.players.set(p.id, p));
-    this.socket.on('playerLeft', (id) => this.players.delete(id));
+    this.socket.on('playerJoined', (p) => {
+      this.players.set(p.id, p);
+      sfx('join');
+    });
+    this.socket.on('playerLeft', (id) => {
+      if (this.players.delete(id)) sfx('leave');
+    });
     this.socket.on('disconnect', (reason) => {
       console.warn('[net] disconnected', reason);
       this.onStatus('reconnecting');

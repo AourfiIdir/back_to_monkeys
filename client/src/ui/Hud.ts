@@ -5,6 +5,7 @@
  */
 import { exhibitContent, zoneContent, type InteractKind, type RoomArea } from '@museum/shared';
 import { isDiscovered } from '../exhibits/discovery';
+import { sfx } from '../audio/sfx';
 import type { Interactable } from '../interactions/interactable';
 import { onSettingsChange, setReducedMotion, setSound, settings } from '../settings';
 
@@ -126,6 +127,7 @@ export class Hud {
   private panelNote: HTMLElement;
   private panelActions: HTMLElement;
   private modal: { el: HTMLElement; opts: ModalOptions } | null = null;
+  private lastPrompt: Interactable | null = null;
   private lastFocus: Element | null = null;
   private items: InventoryItem[] = [];
   private scale: number;
@@ -296,6 +298,8 @@ export class Hud {
   onPhoto?: () => void;
 
   setPrompt(item: Interactable | null): void {
+    if (item && item !== this.lastPrompt && !this.panelOpen) sfx('focus');
+    this.lastPrompt = item;
     this.setCartel(item);
     if (!item) {
       this.promptEl.hidden = true;
@@ -344,6 +348,7 @@ export class Hud {
   }
 
   openPanel(c: PanelContent): void {
+    if (!this.panelOpen) sfx('open');
     this.closeModal(false);
     this.cartelEl.hidden = true;
     if (this.panelEl.hidden) this.lastFocus = document.activeElement;
@@ -385,6 +390,7 @@ export class Hud {
     this.panelEl.hidden = true;
     this.syncBusy();
     if (notify) {
+      sfx('close');
       (this.lastFocus as HTMLElement | null)?.blur?.();
       this.onPanelClosed();
     }
@@ -392,6 +398,7 @@ export class Hud {
 
   // ------------------------------------------------------------ modal (intro, timeline…)
   openModal(el: HTMLElement, opts: ModalOptions = {}): void {
+    if (!this.panelOpen) sfx('open');
     this.closePanel(false);
     this.cartelEl.hidden = true;
     this.closeModal(false);
@@ -408,7 +415,10 @@ export class Hud {
     this.syncBusy();
     m.el.remove();
     m.opts.onClose?.();
-    if (notify) this.onPanelClosed();
+    if (notify) {
+      sfx('close');
+      this.onPanelClosed();
+    }
   }
 
   /** Keyboard while the panel or a modal is open. Returns true if the key was used. */

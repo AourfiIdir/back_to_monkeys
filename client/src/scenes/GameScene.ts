@@ -28,6 +28,7 @@ import { installMuseumHandlers } from '../interactions/museum';
 import { installExhibitHandlers } from '../interactions/exhibits';
 import { ExhibitUi } from '../exhibits/ExhibitUi';
 import { enterArea } from '../exhibits/places';
+import { Footsteps } from '../audio/sfx';
 import { Soundscape } from '../audio/soundscape';
 import { setSound, settings } from '../settings';
 import type { InteractionContext } from '../interactions/registry';
@@ -56,6 +57,7 @@ export class GameScene extends Phaser.Scene {
   private hud!: Hud;
   private exhibits!: ExhibitUi;
   private readonly soundscape = new Soundscape();
+  private readonly footsteps = new Footsteps();
   private interactions!: Interactions;
   private lighting!: Lighting;
   private currentRoom?: string;
@@ -307,11 +309,15 @@ export class GameScene extends Phaser.Scene {
 
     // Fixed-step prediction (same step as the server), rendered with interpolation.
     this.accumulator += deltaMs / 1000;
+    let pressing = false;
+    let simSteps = 0;
     while (this.accumulator >= SIM_DT) {
       this.prev.x = this.state.x;
       this.prev.y = this.state.y;
       const input = this.controls.read();
       const k = encodeInput(input);
+      pressing = k !== 0;
+      simSteps++;
       if (k !== 0) {
         const seq = ++this.seq;
         this.pending.push({ seq, input });
@@ -322,6 +328,8 @@ export class GameScene extends Phaser.Scene {
       this.accumulator -= SIM_DT;
     }
     while (this.outbox.length > 0) this.net.sendInputs(this.outbox.splice(0, MAX_INPUTS_PER_MESSAGE));
+    // only on frames that ran a step (fast screens have frames without one)
+    if (simSteps > 0) this.footsteps.update(this.state.x, this.state.y, pressing, simSteps * SIM_DT * 1000);
 
     const a = this.accumulator / SIM_DT;
     const rx = this.prev.x + (this.state.x - this.prev.x) * a;

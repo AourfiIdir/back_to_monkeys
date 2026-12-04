@@ -151,7 +151,7 @@ npm run social-agent -- --exhibit nat-dodo # a chosen exhibit
 | Switch 3D ↔ 2D light mode | button in the help (H), or `?2d` / `?3d` in the URL |
 | Timeline / intro | ← → to browse, Esc to close |
 | Room plan (where am I, go to a lab, back to the entrance / hall) | P |
-| Sound on/off · fewer animations | V · buttons at the top right |
+| Sound on/off (ambiences and sound effects) · fewer animations | V · buttons at the top right |
 | Exhibit panel | ← → steps or items, Esc to close |
 | Photo souvenir (download or publish on Instagram) | C, or the camera button |
 

@@ -9,6 +9,7 @@
  */
 import { activityContent, exhibitContent, zoneContent, type ActivityContent } from '@museum/shared';
 import type { Hud } from '../ui/Hud';
+import { sfx } from '../audio/sfx';
 import type { Soundscape } from '../audio/soundscape';
 import { isDiscovered } from '../exhibits/discovery';
 import { emitExhibitEvent } from '../exhibits/events';
@@ -170,6 +171,7 @@ export function openActivity(hud: Hud, id: string, o: ActivityUiOptions): void {
         fb.hidden = false;
         fb.textContent = op.feedback;
         if (a.kind === 'dilemma') {
+          sfx('page');
           buttons.forEach((x) => (x.disabled = true));
           b.classList.add('chosen');
           const others = qu.options.filter((x) => x !== op);
@@ -185,12 +187,14 @@ export function openActivity(hud: Hud, id: string, o: ActivityUiOptions): void {
           return;
         }
         if (op.correct) {
+          sfx('right');
           if (firstTry) score++;
           buttons.forEach((x) => (x.disabled = true));
           b.classList.add('right');
           fb.className = 'act-feedback right';
           setFoot(goOn);
         } else {
+          sfx('wrong');
           firstTry = false;
           b.disabled = true;
           b.classList.add('wrong');

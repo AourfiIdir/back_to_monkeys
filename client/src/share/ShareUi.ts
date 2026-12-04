@@ -16,6 +16,7 @@ import {
   type ShareResult,
   type ShareStatus,
 } from '@museum/shared';
+import { sfx } from '../audio/sfx';
 import type { Hud } from '../ui/Hud';
 
 const BAND = 100;
@@ -79,6 +80,7 @@ export async function openShare(hud: Hud, src: ShareSource): Promise<void> {
     const t = CONTENT.museum.share;
     const place = src.place();
     const shot = await src.capture();
+    sfx('shutter');
     const blob = await compose(shot, place);
     const url = URL.createObjectURL(blob);
     src.onOpen();
@@ -161,6 +163,7 @@ export async function openShare(hud: Hud, src: ShareSource): Promise<void> {
         r = { ok: false, error: 'failed' };
       }
       if (r.ok) {
+        sfx('success');
         status.className = 'share-status ok';
         status.textContent = r.test ? t.doneTest : r.mode === 'draft' ? t.doneDraft : r.status === 'published' ? t.done : t.donePending;
         if (r.url) {
@@ -173,6 +176,7 @@ export async function openShare(hud: Hud, src: ShareSource): Promise<void> {
         pub.hidden = true;
         return;
       }
+      sfx('error');
       status.className = 'share-status error';
       status.textContent = r.error === 'cooldown' ? t.cooldown : r.error === 'limit' ? t.limit : r.error === 'disabled' ? t.disabled : t.failed;
       pub.disabled = r.error === 'limit' || r.error === 'disabled';

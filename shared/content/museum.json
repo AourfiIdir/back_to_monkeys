@@ -57,6 +57,17 @@
     "body": "Les classements de Mission 2046 s'afficheront ici, par joueur et par groupe.",
     "note": "Pas encore actif : les classements ouvriront avec les inscriptions de Mission 2046."
   },
+  "fresco": {
+    "title": "La grande fresque de l'humanité",
+    "subtitle": "Des premiers feux jusqu'à 2006",
+    "body": "Avant que ce musée ne commence son récit, il y a eu la longue marche. Le feu partagé autour d'un foyer, les animaux peints sur les parois des grottes, les pyramides et les temples. Puis les navires, les boussoles, les moulins et l'imprimerie, la vapeur et les usines, l'avion, la fusée et les satellites.\n\nAu bout de la fresque, une porte s'ouvre sur le numérique : c'est là que commence notre histoire, en 2006. La frise du futur, de l'autre côté du portail, raconte la suite.",
+    "note": "Texte provisoire, à valider par l'équipe narrative."
+  },
+  "outdated": {
+    "title": "Le musée a été mis à jour",
+    "body": "Une nouvelle version du musée vient d'être installée pendant votre visite. Rechargez la page pour retrouver les bons murs et les nouvelles salles.",
+    "button": "Recharger la page"
+  },
   "soon": "Ce guichet ouvre très bientôt : les inscriptions sont en préparation.",
   "preparation": "Salle en cours d'installation : les expositions arrivent bientôt. Vous pouvez déjà découvrir le lieu."
 }

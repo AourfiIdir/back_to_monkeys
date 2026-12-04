@@ -12,7 +12,7 @@
  */
 import { INTERACT_KINDS, type InteractKind } from '@museum/shared';
 import type { PanelContent } from '../ui/Hud';
-import type { Interactable } from '../world/PropLayer';
+import type { Interactable } from './interactable';
 
 export interface InteractionContext {
   /** Reading panel: title, subtitle, body, optional bullet list, note and action buttons. */
@@ -22,6 +22,12 @@ export interface InteractionContext {
   openTimeline(): void;
   /** Replays the narrative introduction. */
   openIntro(): void;
+  /** Exhibit panel (shared/content/exhibits.json), optionally with an item preselected. */
+  openExhibit(id: string, item?: string): void;
+  /** Overview of an exhibition zone (at a lab's door). */
+  openZone(id: string): void;
+  /** Plan of a room (default: the one the visitor is in): zones, back to the entrance, back to the hall. */
+  openPlan(roomId?: string): void;
   /** Optional inventory (hidden until used). */
   inventory: {
     add(item: { id: string; name: string; icon?: string }): void;

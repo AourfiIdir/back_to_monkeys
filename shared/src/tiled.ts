@@ -93,6 +93,8 @@ export interface RoomArea {
    * passage = door opening / short corridor between rooms
    */
   kind: 'room' | 'passage' | 'zone';
+  /** Zones only: id of the zone in shared/content/exhibits.json (Tiled property `zone`). */
+  zone?: string;
   /** Art style keys (see manifest floors / walls). */
   floor: string;
   wall: string;
@@ -156,6 +158,19 @@ export function getSpawnPoints(map: TiledMap): SpawnPoint[] {
   return spawns;
 }
 
+/** A named place visitors can be sent to (Tiled object of type "waypoint"; name = id). */
+export interface Waypoint {
+  id: string;
+  x: number;
+  y: number;
+}
+
+export function getWaypoints(map: TiledMap): Waypoint[] {
+  return objects(map, 'waypoint')
+    .filter((o) => o.name)
+    .map((o) => ({ id: o.name, x: o.x, y: o.y }));
+}
+
 export function getRooms(map: TiledMap): RoomArea[] {
   const objs = getObjectLayer(map, 'rooms')?.objects ?? [];
   return objs
@@ -164,6 +179,7 @@ export function getRooms(map: TiledMap): RoomArea[] {
       roomId: getProp(o, 'roomId', o.name),
       title: getProp(o, 'title', o.name),
       kind: o.type as RoomArea['kind'],
+      zone: getProp(o, 'zone', '') || undefined,
       floor: getProp(o, 'floor', 'terrazzo'),
       wall: getProp(o, 'wall', 'modern'),
       x: o.x,
@@ -235,6 +251,30 @@ export function propCollider(p: PlacedProp): Rect | null {
   if (!fp) return null;
   if (p.def.layer === 'wall' && !p.locked) return null;
   return { x: p.x - fp[0] / 2, y: p.y - fp[1], w: fp[0], h: fp[1] };
+}
+
+/**
+ * Short fingerprint of what movement depends on (size + walls + placed objects). The
+ * server sends it on join: a page built from another map version must be reloaded, or
+ * its predicted walls disagree with the server's (the player gets pushed back).
+ */
+export function mapFingerprint(map: TiledMap): string {
+  let h = 0x811c9dc5;
+  const add = (n: number) => {
+    h ^= n & 0xffff;
+    h = Math.imul(h, 0x01000193);
+    h ^= n >>> 16;
+    h = Math.imul(h, 0x01000193);
+  };
+  add(map.width);
+  add(map.height);
+  for (const v of getTileLayer(map, 'collision')?.data ?? []) add(v);
+  for (const p of getPlacedProps(map)) {
+    add(Math.round(p.x));
+    add(Math.round(p.y));
+    for (let i = 0; i < p.prop.length; i++) add(p.prop.charCodeAt(i));
+  }
+  return (h >>> 0).toString(36);
 }
 
 export function buildCollisionGrid(map: TiledMap): CollisionGrid {

@@ -1,0 +1,543 @@
+{
+  "_note": "Zones d'exposition et objets exposés. Textes rédigés par Claude, BROUILLONS à relire par l'équipe narration (draft: true affiche « texte provisoire »). Univers fictif de science-fiction prospective : les inventions, personnes et dates de 2026 à 2046 sont inventées. `zone` = propriété zone de la carte ; `exhibit` (+ `item`) = propriétés des objets de la carte. Cartel (label) : 2 à 4 phrases. Vérifier avec npm run content:check.",
+  "zones": [
+    {
+      "id": "bioprint",
+      "room": "tech",
+      "title": "BioPrint 24",
+      "subtitle": "Impression biologique d'organes",
+      "year": "2031",
+      "intro": "En 2046, l'attente d'un organe compatible appartient progressivement au passé. BioPrint 24 permet de reconstruire des organes personnalisés à partir des propres cellules du patient."
+    },
+    {
+      "id": "dreamvision",
+      "room": "tech",
+      "title": "DreamVision",
+      "subtitle": "L'enregistrement des rêves",
+      "year": "2033",
+      "intro": "Pendant des siècles, les rêves disparaissaient au réveil. DreamVision permet désormais de conserver une représentation visuelle de ces expériences nocturnes."
+    },
+    {
+      "id": "animalink",
+      "room": "tech",
+      "title": "Animalink",
+      "subtitle": "Communication avec les animaux",
+      "year": "2035",
+      "intro": "Et si comprendre un animal ne reposait plus uniquement sur l'observation ? Animalink ouvre une nouvelle forme de dialogue entre les espèces."
+    },
+    {
+      "id": "memotaste",
+      "room": "tech",
+      "title": "MemoTaste",
+      "subtitle": "La mémoire des saveurs",
+      "year": "2041",
+      "intro": "Certains souvenirs ne se racontent pas : ils se goûtent. MemoTaste permet de retrouver les saveurs que le temps avait emportées."
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "bp-printer",
+      "zone": "bioprint",
+      "name": "Imprimante biologique BioPrint 24",
+      "label": "Cette imprimante reconstruit un organe fonctionnel en seulement 24 heures à partir des cellules souches du patient. Dans son enceinte stérile, l'organe prend forme couche après couche.",
+      "action": "Lancer un cycle d'impression",
+      "stepsLabel": "Un cycle d'impression, heure par heure (simulation)",
+      "steps": [
+        { "title": "Préparation des cellules · 0 h → 3 h", "text": "Les cellules souches du patient sont multipliées, puis mélangées à un gel nutritif : la « bio-encre ». Elle remplit les cartouches de l'imprimante." },
+        { "title": "Reconstruction des tissus · 3 h → 14 h", "text": "La tête d'impression dépose la bio-encre en couches plus fines qu'un cheveu, en suivant le modèle 3D de l'organe du patient, réalisé à partir de ses examens." },
+        { "title": "Vascularisation · 14 h → 20 h", "text": "Un réseau de vaisseaux sanguins est imprimé à l'intérieur de l'organe. Sans lui, les cellules du centre ne recevraient ni oxygène ni nourriture." },
+        { "title": "Contrôle final · 20 h → 24 h", "text": "L'organe est testé dans un bioréacteur : battements, filtration ou échanges gazeux selon sa fonction. Il n'est greffé que s'il réussit chaque test." }
+      ],
+      "details": [
+        "Dans l'univers du Musée 2046, BioPrint 24 est mise au point en 2031 par une équipe de biologistes, de chirurgiens et d'ingénieurs. L'intelligence artificielle y joue un rôle de partenaire : elle calcule le modèle 3D de chaque organe et surveille l'impression, mais chaque greffe reste décidée par une équipe médicale.",
+        "Parce que l'organe est fabriqué avec les propres cellules du patient, son corps le reconnaît : le risque de rejet est fortement réduit, et les traitements anti-rejet deviennent plus légers."
+      ],
+      "objectives": ["Comprendre les quatre étapes d'une impression d'organe.", "Savoir pourquoi un organe imprimé avec ses propres cellules est mieux toléré."],
+      "draft": true
+    },
+    {
+      "id": "bp-cells",
+      "zone": "bioprint",
+      "name": "Échantillons de cellules souches",
+      "label": "Prélevées sur le patient, ces cellules constituent la matière première utilisée pour reconstruire ses tissus. Chaque flacon porte l'identifiant anonyme de son propriétaire.",
+      "details": [
+        "Une cellule souche peut se multiplier et se transformer en cellules spécialisées : cellules du cœur, du rein, du foie… C'est ce qui permet de fabriquer un organe entier à partir d'un petit prélèvement.",
+        "Dans le musée, les flacons sont des reconstitutions : ils ne contiennent aucun échantillon réel."
+      ],
+      "objectives": ["Savoir ce qu'est une cellule souche."],
+      "draft": true
+    },
+    {
+      "id": "bp-organs",
+      "zone": "bioprint",
+      "name": "Organes imprimés",
+      "label": "Quatre organes sortis de BioPrint 24, chacun dans son enceinte médicale. Sélectionnez un organe pour découvrir sa fonction et son rôle dans la médecine régénérative.",
+      "itemsLabel": "Choisir un organe",
+      "items": [
+        {
+          "id": "heart",
+          "name": "Le cœur",
+          "subtitle": "Fonction : pomper le sang dans tout le corps",
+          "text": "Le cœur bat environ 100 000 fois par jour. Imprimer un cœur demande de reproduire ses quatre cavités, ses valves et le tissu musculaire qui se contracte. En 2046, il est le symbole de BioPrint 24 : il remplace des greffes autrefois rares et très attendues.",
+          "facts": ["Durée d'impression (fiction) : 23 h", "Couches déposées : environ 40 000", "Contrôle : 2 h de battements en bioréacteur"]
+        },
+        {
+          "id": "kidney",
+          "name": "Le rein",
+          "subtitle": "Fonction : filtrer le sang et produire l'urine",
+          "text": "Chaque jour, nos reins filtrent environ 180 litres de sang. Le rein a longtemps été l'organe le plus attendu sur les listes de greffe. Avec BioPrint 24, un patient sous dialyse peut recevoir un rein fabriqué avec ses propres cellules.",
+          "facts": ["Durée d'impression (fiction) : 21 h", "Le plus imprimé en 2046", "Contrôle : filtration d'un sang de test"]
+        },
+        {
+          "id": "liver",
+          "name": "Le foie",
+          "subtitle": "Fonction : transformer, stocker et nettoyer",
+          "text": "Le foie assure des centaines de fonctions : il stocke l'énergie, produit la bile et élimine des substances toxiques. Il sait déjà se régénérer en partie tout seul ; BioPrint 24 l'aide quand les dégâts sont trop importants.",
+          "facts": ["Durée d'impression (fiction) : 24 h", "L'organe le plus lourd imprimé", "Contrôle : tests de filtration et de production de bile"]
+        },
+        {
+          "id": "lungs",
+          "name": "Les poumons",
+          "subtitle": "Fonction : faire entrer l'oxygène dans le sang",
+          "text": "Les poumons échangent l'oxygène et le dioxyde de carbone à travers des millions de minuscules alvéoles. C'est le défi le plus difficile de BioPrint 24 : imprimer une surface d'échange immense dans un petit volume.",
+          "facts": ["Durée d'impression (fiction) : 24 h", "Imprimés par paire", "Contrôle : respiration assistée en bioréacteur"]
+        }
+      ],
+      "objectives": ["Associer chaque organe à sa fonction."],
+      "draft": true
+    },
+    {
+      "id": "bp-screen",
+      "zone": "bioprint",
+      "name": "Écran de contrôle médical",
+      "label": "Cet écran suit chaque cycle d'impression, étape par étape. Les valeurs affichées sont une simulation créée pour le musée.",
+      "stepsLabel": "Étapes de fabrication (simulation)",
+      "steps": [
+        { "title": "1. Préparation des cellules", "text": "Contrôle de viabilité : 98 % des cellules sont vivantes. La bio-encre est prête quand sa température et sa densité sont stables." },
+        { "title": "2. Reconstruction des tissus", "text": "L'écran compare en continu l'organe imprimé à son modèle 3D. Le moindre écart est corrigé à la couche suivante." },
+        { "title": "3. Vascularisation", "text": "Un liquide nutritif circule pour la première fois dans les vaisseaux imprimés. L'écran repère les fuites et les zones mal irriguées." },
+        { "title": "4. Contrôle final", "text": "Rapport de conformité : tous les voyants doivent être verts. La décision de greffer appartient à l'équipe médicale, jamais à la machine seule." }
+      ],
+      "objectives": ["Retrouver l'ordre des étapes de fabrication."],
+      "draft": true
+    },
+    {
+      "id": "bp-limits",
+      "zone": "bioprint",
+      "name": "Les limites de BioPrint 24",
+      "label": "Le cerveau et les organes reproducteurs primaires sont exclus du dispositif. Ces limites sont à la fois scientifiques et éthiques.",
+      "itemsLabel": "Organes exclus",
+      "items": [
+        {
+          "id": "brain",
+          "name": "Le cerveau",
+          "subtitle": "Exclu pour des raisons scientifiques et éthiques",
+          "text": "Le cerveau compte environ 86 milliards de neurones reliés par des connexions façonnées par toute une vie. Même parfaitement imprimé, un cerveau neuf ne contiendrait ni les souvenirs ni la personnalité de quelqu'un : la question de l'identité rend son impression inacceptable."
+        },
+        {
+          "id": "reproductive",
+          "name": "Les organes reproducteurs primaires",
+          "subtitle": "Exclus pour des raisons éthiques",
+          "text": "Les ovaires et les testicules produisent les cellules qui transmettent l'hérédité aux générations futures. Les imprimer reviendrait à pouvoir agir sur des enfants qui ne sont pas encore nés : les comités d'éthique de 2031 ont refusé ce pouvoir."
+        }
+      ],
+      "details": [
+        "Ces règles ont été fixées avant la première greffe, par des scientifiques, des médecins, des juristes et des citoyens tirés au sort. Elles sont réexaminées tous les cinq ans."
+      ],
+      "objectives": ["Expliquer pourquoi certains organes ne sont pas imprimés."],
+      "draft": true
+    },
+    {
+      "id": "bp-archive",
+      "zone": "bioprint",
+      "name": "Archives médicales",
+      "label": "Un dossier patient, anonymisé et confié au musée avec l'accord de sa propriétaire. Il raconte une greffe de 2034, du diagnostic au retour à la maison.",
+      "document": {
+        "title": "Dossier n° 2034-117 · témoignage",
+        "meta": "Centre de médecine régénérative · 2034 · personnage fictif",
+        "paragraphs": [
+          "« Pendant trois ans, ma vie était rythmée par la dialyse : quatre heures, trois fois par semaine. On m'avait dit que l'attente d'un rein compatible pouvait durer encore longtemps.",
+          "En février 2034, on a prélevé quelques cellules sur mon bras. Vingt-quatre heures plus tard, l'équipe m'a montré mon nouveau rein sur l'écran de contrôle. C'était étrange de se dire qu'il était fait de moi.",
+          "Six semaines après l'opération, j'ai repris le vélo. Mon traitement est beaucoup plus léger qu'avec une greffe classique. Aujourd'hui, je fais partie du comité qui accueille les nouveaux patients. »"
+        ],
+        "signature": "N. B., greffée d'un rein imprimé en 2034"
+      },
+      "objectives": ["Comprendre ce que BioPrint 24 change dans la vie d'un patient."],
+      "draft": true
+    },
+    {
+      "id": "dv-helmet",
+      "zone": "dreamvision",
+      "name": "Casque neuronal DreamVision",
+      "label": "DreamVision analyse l'activité cérébrale pendant le sommeil afin de reconstruire les images et les sensations d'un rêve. Ici, un mannequin d'expérimentation le porte, comme lors d'une nuit d'enregistrement.",
+      "action": "Lancer un enregistrement",
+      "details": [
+        "Le casque compte 512 capteurs souples posés sur le cuir chevelu, sans aiguille ni chirurgie. Il ne fonctionne que pendant le sommeil et ne lit pas les pensées éveillées.",
+        "Les images obtenues ne sont pas des photographies du rêve : ce sont des reconstructions, guidées par ce que le dormeur raconte à son réveil. Elles restent imparfaites, et c'est ce qui les rend si émouvantes."
+      ],
+      "objectives": ["Savoir que DreamVision reconstruit le rêve au lieu de le filmer."],
+      "draft": true
+    },
+    {
+      "id": "dv-station",
+      "zone": "dreamvision",
+      "name": "Station d'enregistrement",
+      "label": "Les signaux du cerveau endormi arrivent ici. Le logiciel les transforme pas à pas en formes, en couleurs, puis en courtes séquences.",
+      "visual": "brainwave",
+      "stepsLabel": "Des signaux aux images",
+      "steps": [
+        { "title": "1. Capter", "text": "Pendant le sommeil paradoxal, la phase des rêves les plus vivants, le casque enregistre l'activité électrique du cerveau." },
+        { "title": "2. Filtrer", "text": "Les mouvements, la respiration et les bruits parasites sont retirés. Il ne reste que les motifs liés au rêve." },
+        { "title": "3. Décoder", "text": "Chaque motif est comparé à ceux enregistrés quand le dormeur, éveillé, regardait des formes, des couleurs ou des visages connus." },
+        { "title": "4. Reconstruire", "text": "Le logiciel assemble une séquence d'images floues. Au réveil, le dormeur la corrige avec ses propres mots." }
+      ],
+      "objectives": ["Retrouver les quatre étapes qui transforment un signal en image."],
+      "draft": true
+    },
+    {
+      "id": "dv-library",
+      "zone": "dreamvision",
+      "name": "Bibliothèque des rêves",
+      "label": "Des rêves enregistrés, confiés au musée par leurs auteurs. Choisissez-en un pour voir une courte séquence.",
+      "visual": "dream",
+      "action": "Projeter dans le laboratoire",
+      "itemsLabel": "Choisir un rêve",
+      "items": [
+        { "id": "city", "name": "La ville flottante", "subtitle": "Rêvé en 2036 par Inès, 12 ans", "text": "Des maisons suspendues au-dessus des nuages, reliées par des ponts de lumière. Inès raconte qu'elle passait d'un toit à l'autre sans jamais avoir peur de tomber." },
+        { "id": "forest", "name": "La forêt irréelle", "subtitle": "Rêvé en 2038 par Malo, 67 ans", "text": "Des arbres aux feuilles bleues qui s'allument quand on les frôle. Malo, ancien garde forestier, dit y retrouver chaque nuit le calme de son métier." },
+        { "id": "childhood", "name": "Le paysage d'enfance", "subtitle": "Rêvé en 2040 par Awa, 45 ans", "text": "Une colline au coucher du soleil, un cerf-volant rouge et la voix de son frère. Awa a reconnu la maison de ses grands-parents, démolie depuis longtemps." },
+        { "id": "ocean", "name": "Le monde sous-marin", "subtitle": "Rêvé en 2042 par Théo, 9 ans", "text": "Une ville engloutie où des poissons lumineux servent de lampadaires. Théo a fait ce rêve juste après sa première leçon de natation." }
+      ],
+      "objectives": ["Comprendre que chaque rêve diffusé l'est avec l'accord de son auteur."],
+      "draft": true
+    },
+    {
+      "id": "dv-brain",
+      "zone": "dreamvision",
+      "name": "Modèle interactif du cerveau",
+      "label": "Ce modèle montre les régions qui travaillent pendant le sommeil. Sélectionnez une région pour l'éclairer et découvrir son rôle.",
+      "itemsLabel": "Choisir une région",
+      "items": [
+        { "id": "brainstem", "name": "Le tronc cérébral", "subtitle": "Le déclencheur du sommeil paradoxal", "text": "Il lance la phase de sommeil paradoxal et met les muscles au repos : c'est pour cela que l'on ne bouge presque pas quand on rêve." },
+        { "id": "hippocampus", "name": "L'hippocampe", "subtitle": "La mémoire", "text": "Pendant le sommeil, l'hippocampe rejoue et trie les souvenirs de la journée. Beaucoup de rêves mélangent ces souvenirs récents." },
+        { "id": "visual", "name": "Le cortex visuel", "subtitle": "Les images", "text": "À l'arrière du cerveau, il fabrique les images des rêves. C'est surtout son activité que DreamVision décode." },
+        { "id": "amygdala", "name": "L'amygdale", "subtitle": "Les émotions", "text": "Très active pendant le rêve, elle donne aux rêves leur couleur émotionnelle : la joie, la surprise ou la peur." },
+        { "id": "prefrontal", "name": "Le cortex préfrontal", "subtitle": "La logique", "text": "Moins actif pendant le rêve, il contrôle moins ce qui est logique ou possible. C'est pourquoi les rêves nous paraissent normaux, même quand on y vole." }
+      ],
+      "objectives": ["Associer trois régions du cerveau au sommeil, à la mémoire et aux perceptions."],
+      "draft": true
+    },
+    {
+      "id": "dv-safe",
+      "zone": "dreamvision",
+      "name": "Coffre de confidentialité",
+      "label": "Les rêves appartiennent à leur auteur. Leur consultation et leur diffusion nécessitent son consentement.",
+      "document": {
+        "title": "Charte de l'intimité mentale",
+        "meta": "Adoptée en 2034 · reconstitution pour le musée",
+        "paragraphs": [
+          "1. Un rêve appartient à la personne qui l'a rêvé, et à elle seule.",
+          "2. Aucun enregistrement sans consentement écrit, donné avant chaque nuit et révocable à tout moment.",
+          "3. Les enregistrements sont chiffrés ; seul le dormeur détient la clé. Il peut les effacer quand il le souhaite.",
+          "4. Un rêve ne peut servir ni de preuve devant un tribunal, ni de publicité, ni de critère pour un emploi ou une assurance.",
+          "5. Les rêves des enfants ne sont enregistrés qu'à des fins médicales, avec l'accord de l'enfant et de ses parents."
+        ]
+      },
+      "objectives": ["Citer une règle qui protège l'intimité mentale."],
+      "draft": true
+    },
+    {
+      "id": "dv-notebook",
+      "zone": "dreamvision",
+      "name": "Carnet de recherche",
+      "label": "Le carnet de l'équipe qui a mis au point DreamVision. Les essais ratés y tiennent autant de place que les réussites.",
+      "document": {
+        "title": "Carnet de laboratoire · extraits",
+        "meta": "Équipe DreamVision · 2029 → 2033 · personnages fictifs",
+        "paragraphs": [
+          "12 octobre 2029 — Nuit 3. Le signal est noyé dans le bruit des muscles du visage. Nous ne voyons rien d'autre que de la neige.",
+          "4 mai 2031 — Nuit 212. Le volontaire n° 7 rêve d'une plage. Nous obtenons une tache bleue et une ligne claire. C'est peut-être un horizon. Toute l'équipe est restée devant l'écran jusqu'au matin.",
+          "19 janvier 2032 — Une volontaire reconnaît sa cuisine dans la séquence reconstruite. Elle pleure de joie ; nous décidons de ne jamais montrer un rêve sans l'accord de son auteur.",
+          "2 septembre 2033 — Première séquence de dix secondes, en couleurs. DreamVision est prêt pour les hôpitaux."
+        ],
+        "signature": "Dr L. Okafor, responsable des essais"
+      },
+      "objectives": ["Comprendre qu'une invention naît d'années d'essais."],
+      "draft": true
+    },
+    {
+      "id": "al-implant",
+      "zone": "animalink",
+      "name": "Implant Animalink",
+      "label": "Animalink interprète certains signaux biologiques afin de rendre les besoins et les émotions des animaux compréhensibles par l'humain. Ce modèle est agrandi : l'implant réel a la taille d'un grain de riz.",
+      "details": [
+        "L'implant est posé sous la peau par un vétérinaire, sous anesthésie, et peut être retiré à tout moment. Il mesure le rythme cardiaque, la température et certains signaux nerveux, puis les combine avec la posture et les sons de l'animal.",
+        "Animalink ne donne pas la parole aux animaux : il propose des interprétations, avec un degré de confiance. Le dernier mot revient toujours à l'observation humaine."
+      ],
+      "objectives": ["Savoir qu'Animalink interprète des signaux au lieu de traduire des mots."],
+      "draft": true
+    },
+    {
+      "id": "al-station",
+      "zone": "animalink",
+      "name": "Station de traduction",
+      "label": "L'écran affiche des signaux captés chez les animaux et leur interprétation. Choisissez un signal pour voir comment il est traduit.",
+      "visual": "signal",
+      "itemsLabel": "Choisir un signal",
+      "items": [
+        { "id": "hunger", "name": "La faim", "subtitle": "Confiance de l'interprétation : 94 %", "text": "Hausse de l'activité digestive, vocalisations répétées près de la gamelle, regard dirigé vers l'humain.", "quote": "J'ai faim." },
+        { "id": "discomfort", "name": "L'inconfort", "subtitle": "Confiance de l'interprétation : 81 %", "text": "Température de la peau en hausse, posture recroquevillée, léchage répété d'une même zone.", "quote": "Quelque chose me gêne, ici." },
+        { "id": "curiosity", "name": "La curiosité", "subtitle": "Confiance de l'interprétation : 88 %", "text": "Oreilles orientées vers l'avant, approche lente, reniflements rapprochés.", "quote": "Qu'est-ce que c'est ?" },
+        { "id": "fear", "name": "La peur", "subtitle": "Confiance de l'interprétation : 90 %", "text": "Rythme cardiaque rapide, oreilles plaquées, recherche d'une cachette.", "quote": "J'ai peur, je veux me cacher." },
+        { "id": "play", "name": "L'envie de jouer", "subtitle": "Confiance de l'interprétation : 92 %", "text": "Mouvements rebondissants, invitations répétées, posture « avant baissé, arrière levé » chez le chien.", "quote": "On joue ?" }
+      ],
+      "objectives": ["Associer un signal à son interprétation."],
+      "draft": true
+    },
+    {
+      "id": "al-animals",
+      "zone": "animalink",
+      "name": "Animaux de démonstration",
+      "label": "Pixel le chat et Biscuit le chien sont des reconstitutions animées des premiers animaux suivis par Animalink. Sélectionnez un animal pour observer son comportement, puis activez la traduction.",
+      "action": "Activer la traduction",
+      "itemsLabel": "Choisir un animal",
+      "items": [
+        {
+          "id": "cat",
+          "name": "Pixel, le chat",
+          "subtitle": "Chat européen · 6 ans",
+          "text": "Pixel observe beaucoup et s'approche peu. Ses signaux sont discrets : un clignement lent, la position de sa queue, un léger mouvement des oreilles.",
+          "facts": ["Clignement lent des yeux : confiance", "Queue dressée en arrivant : salutation", "Oreilles tournées en arrière : inquiétude"],
+          "quote": "La lumière est trop forte. Je vais dormir sur l'étagère."
+        },
+        {
+          "id": "dog",
+          "name": "Biscuit, le chien",
+          "subtitle": "Chien croisé · 3 ans",
+          "text": "Biscuit exprime presque tout avec son corps. Animalink a surtout aidé ses humains à repérer les petits signes de stress qu'ils ne voyaient pas.",
+          "facts": ["Avant baissé, arrière levé : invitation au jeu", "Bâillement ou babines léchées : léger stress", "Queue basse et corps tassé : besoin de calme"],
+          "quote": "On sort ? J'ai entendu les clés !"
+        }
+      ],
+      "objectives": ["Reconnaître deux comportements d'un chat et d'un chien."],
+      "draft": true
+    },
+    {
+      "id": "al-archive",
+      "zone": "animalink",
+      "name": "Archives de communication",
+      "label": "Les premières communications réussies, entre 2035 et 2037. Chaque séquence est une reconstitution fictive réalisée pour le musée.",
+      "itemsLabel": "Choisir une archive",
+      "items": [
+        { "id": "tango", "name": "2035 · Tango et la patte avant", "subtitle": "Première alerte de douleur confirmée", "text": "Tango, un vieux chien de berger, boitait à peine. Animalink a signalé une douleur forte à la patte avant gauche ; la radio a révélé une petite fracture que personne n'avait vue.", "quote": "Ça fait mal, quand je pose cette patte." },
+        { "id": "refuge", "name": "2036 · Le refuge des Tilleuls", "subtitle": "Adopter sans se tromper", "text": "Dans un refuge, les soigneurs ont découvert qu'une chatte jugée « agressive » avait surtout peur des bruits métalliques. Elle a été adoptée par une famille qui vit dans une maison calme.", "quote": "Ce bruit me fait peur. Ce n'est pas vous." },
+        { "id": "lune", "name": "2037 · Lune, la jument", "subtitle": "Une réponse à une question humaine", "text": "Pour la première fois, une question posée par une humaine a reçu une réponse claire : la jument Lune préférait la prairie du nord, plus ombragée, à celle du sud.", "quote": "Là-bas, il y a de l'ombre." }
+      ],
+      "objectives": ["Citer un exemple de communication réussie."],
+      "draft": true
+    },
+    {
+      "id": "al-vetfile",
+      "zone": "animalink",
+      "name": "Dossier vétérinaire",
+      "label": "Les animaux cachent souvent leur douleur. Ce dossier montre comment Animalink aide les vétérinaires à la repérer plus tôt.",
+      "document": {
+        "title": "Dossier vétérinaire · Moka",
+        "meta": "Chatte de 9 ans · clinique de quartier · 2039 · cas fictif",
+        "paragraphs": [
+          "Motif de la visite : Moka mange moins depuis une semaine. Aucun autre signe visible.",
+          "Données Animalink : inconfort localisé à la mâchoire (confiance 86 %), pics de douleur au moment des repas, sommeil fragmenté.",
+          "Examen : une dent abîmée, invisible sans anesthésie. Soins réalisés le jour même.",
+          "Suivi à quinze jours : appétit normal, plus aucun signal de douleur. Sans l'alerte, le problème aurait pu durer des mois."
+        ],
+        "signature": "Dr R. Lemaire, vétérinaire"
+      },
+      "objectives": ["Comprendre comment la technologie aide à détecter la douleur."],
+      "draft": true
+    },
+    {
+      "id": "al-charter",
+      "zone": "animalink",
+      "name": "Charte du bien-être animal",
+      "label": "Les règles qui encadrent l'usage d'Animalink depuis 2035. Elles fixent aussi les limites de l'intervention humaine.",
+      "document": {
+        "title": "Charte Animalink",
+        "meta": "Version de 2035 · reconstitution pour le musée",
+        "paragraphs": [
+          "1. L'implant n'est posé que par un vétérinaire, dans l'intérêt de l'animal, et peut être retiré à tout moment.",
+          "2. Une interprétation n'est pas une parole : elle est toujours affichée avec son degré de confiance.",
+          "3. Comprendre un animal ne donne pas le droit de lui demander davantage : aucun travail, aucun spectacle ne peut être imposé.",
+          "4. Les données d'un animal ne peuvent pas être vendues ni servir à la publicité.",
+          "5. Les animaux sauvages ne sont suivis que pour les soigner ou les protéger, jamais pour les domestiquer."
+        ]
+      },
+      "objectives": ["Citer une limite fixée par la charte."],
+      "draft": true
+    },
+    {
+      "id": "mt-machine",
+      "zone": "memotaste",
+      "name": "Machine MemoTaste",
+      "label": "MemoTaste transforme les souvenirs gustatifs en recettes reproductibles, même lorsque leurs ingrédients exacts ont été oubliés. À gauche, l'analyse des sensations ; à droite, l'unité qui reconstruit le plat.",
+      "action": "Lancer la reconstruction",
+      "itemsLabel": "Choisir un souvenir",
+      "stepsLabel": "Reconstruction pas à pas",
+      "steps": [
+        { "title": "Lecture du souvenir", "text": "La personne évoque le plat, les yeux fermés, avec le casque d'analyse sensorielle." },
+        { "title": "Identification des sensations", "text": "MemoTaste repère les saveurs, les odeurs et les textures présentes dans le souvenir." },
+        { "title": "Estimation des ingrédients", "text": "Les sensations sont comparées à la bibliothèque des saveurs pour retrouver les ingrédients probables." },
+        { "title": "Reconstruction du plat", "text": "Le plat est préparé, goûté, puis ajusté jusqu'à ce que la personne reconnaisse son souvenir." }
+      ],
+      "items": [
+        {
+          "id": "cake",
+          "name": "Le gâteau de Mamie Rose",
+          "subtitle": "Souvenir d'enfance de Clara, 34 ans",
+          "text": "Clara se souvient d'un gâteau dont la croûte craquait et dont le cœur restait tiède, servi le mercredi après l'école.",
+          "stages": [
+            "Clara revoit la cuisine de sa grand-mère, la toile cirée jaune et le gâteau qui refroidit près de la fenêtre.",
+            "Sucré doux, une pointe d'acidité, une odeur de fleur d'oranger ; croûte craquante, cœur fondant.",
+            "Amandes en poudre, beurre noisette, zeste de citron, eau de fleur d'oranger, sucre roux.",
+            "Après trois essais, Clara reconnaît le gâteau : « C'est lui. Il manquait juste ce goût de beurre un peu brûlé. »"
+          ]
+        },
+        {
+          "id": "soup",
+          "name": "La chorba du vendredi",
+          "subtitle": "Souvenir familial de Yanis, 41 ans",
+          "text": "Yanis se souvient de la soupe que préparait son père le vendredi, sans jamais suivre de recette écrite.",
+          "stages": [
+            "Yanis entend la cocotte qui frémit et revoit son père goûter la soupe avec une grande cuillère en bois.",
+            "Tomate et épices chaudes, fraîcheur de la menthe et de la coriandre, petits grains tendres sous la dent.",
+            "Blé vert concassé (frik), tomate, pois chiches, coriandre, menthe séchée, une pointe de cannelle.",
+            "La soupe reconstruite est servie à toute la famille. La sœur de Yanis ajoute un détail oublié : un filet de citron au moment de servir."
+          ]
+        },
+        {
+          "id": "harvest",
+          "name": "La galette des moissons",
+          "subtitle": "Plat d'un village fictif, recette disparue en 2019",
+          "text": "Plus personne ne savait préparer la galette servie à la fin des moissons à Saint-Aurel. Trois anciens habitants ont prêté leurs souvenirs.",
+          "stages": [
+            "Trois souvenirs sont lus séparément, puis comparés : la grange, le four à bois, le miel qui coule sur les doigts.",
+            "Pain légèrement fumé, miel de fleurs, graines grillées ; texture épaisse et moelleuse.",
+            "Farine de seigle, miel, graines de tournesol et de lin grillées, levain, cuisson au four à bois.",
+            "La galette est servie de nouveau à Saint-Aurel en 2042, à la fin des moissons, pour la première fois depuis 23 ans."
+          ]
+        }
+      ],
+      "objectives": ["Retrouver les quatre étapes d'une reconstruction."],
+      "draft": true
+    },
+    {
+      "id": "mt-helmet",
+      "zone": "memotaste",
+      "name": "Casque d'analyse sensorielle",
+      "label": "Une version spécialisée de la technologie DreamVision. Il ne lit pas les rêves mais les souvenirs de goût, d'odeur et de texture que l'on évoque, les yeux fermés.",
+      "details": [
+        "MemoTaste est né en 2041 de la rencontre de deux inventions : DreamVision pour lire les souvenirs sensoriels, BioPrint 24 pour ses techniques de dépôt de matière, adaptées ici à la cuisine.",
+        "Comme pour DreamVision, rien n'est enregistré sans accord, et le souvenir reste la propriété de la personne."
+      ],
+      "objectives": ["Relier MemoTaste aux deux inventions qui l'ont rendu possible."],
+      "draft": true
+    },
+    {
+      "id": "mt-library",
+      "zone": "memotaste",
+      "name": "Bibliothèque des saveurs",
+      "label": "Chaque flacon conserve une saveur, une odeur ou une texture de référence. MemoTaste les compare aux sensations retrouvées dans un souvenir.",
+      "itemsLabel": "Explorer la bibliothèque",
+      "items": [
+        { "id": "tastes", "name": "Les cinq saveurs", "subtitle": "Ce que perçoit la langue", "text": "Le sucré, le salé, l'acide, l'amer et l'umami, la saveur des bouillons et des aliments mijotés. Chaque souvenir en contient un mélange.", "facts": ["Sucré", "Salé", "Acide", "Amer", "Umami"] },
+        { "id": "smells", "name": "Les odeurs", "subtitle": "Ce que perçoit le nez", "text": "L'essentiel de ce que l'on appelle « le goût » vient en réalité de l'odorat. La bibliothèque compte plus de 4 000 odeurs de référence.", "facts": ["Fleur d'oranger", "Pain grillé", "Herbes fraîches", "Fumée de bois"] },
+        { "id": "textures", "name": "Les textures", "subtitle": "Ce que perçoit la bouche", "text": "Le craquant, le fondant ou le moelleux changent complètement le souvenir d'un plat. MemoTaste les mesure aussi précisément que les saveurs.", "facts": ["Croustillant", "Fondant", "Moelleux", "Granuleux"] }
+      ],
+      "objectives": ["Citer les cinq saveurs de base."],
+      "draft": true
+    },
+    {
+      "id": "mt-dishes",
+      "zone": "memotaste",
+      "name": "Plats reconstruits",
+      "label": "Trois plats retrouvés grâce à des souvenirs, présentés sous cloche. Sélectionnez un plat pour comparer la recette incomplète et sa version reconstituée.",
+      "itemsLabel": "Choisir un plat",
+      "items": [
+        {
+          "id": "cake",
+          "name": "Le gâteau de Mamie Rose",
+          "subtitle": "Reconstruit en 2042",
+          "text": "Un gâteau aux amandes et à la fleur d'oranger, croûte craquante et cœur fondant.",
+          "compare": {
+            "beforeTitle": "Ce qu'il restait",
+            "before": ["« Amandes ? »", "« Un verre de sucre »", "« Cuire jusqu'à ce que ça sente bon »"],
+            "afterTitle": "Recette reconstituée",
+            "after": ["150 g d'amandes en poudre", "120 g de beurre noisette", "100 g de sucre roux", "3 œufs, 1 zeste de citron", "1 cuillère d'eau de fleur d'oranger", "35 min à 180 °C"]
+          },
+          "story": "Mamie Rose ne pesait jamais rien. Après sa disparition, ses petits-enfants n'ont retrouvé qu'une liste de trois lignes. Clara prépare aujourd'hui le gâteau chaque mercredi, pour ses propres enfants."
+        },
+        {
+          "id": "soup",
+          "name": "La chorba du vendredi",
+          "subtitle": "Reconstruite en 2043",
+          "text": "Une soupe épicée au blé vert, aux pois chiches et aux herbes fraîches.",
+          "compare": {
+            "beforeTitle": "Ce qu'il restait",
+            "before": ["Aucune recette écrite", "Le souvenir d'une cuillère en bois", "« Il mettait de la menthe à la fin »"],
+            "afterTitle": "Recette reconstituée",
+            "after": ["Blé vert concassé (frik)", "Tomates, oignon, pois chiches", "Coriandre fraîche, menthe séchée", "Cannelle, paprika", "Un filet de citron au service"]
+          },
+          "story": "Le père de Yanis cuisinait au jugé. La famille s'est réunie pour la reconstruction ; chacun a reconnu un détail différent. La recette est désormais écrite, et signée de tous."
+        },
+        {
+          "id": "harvest",
+          "name": "La galette des moissons",
+          "subtitle": "Reconstruite en 2042",
+          "text": "Un pain épais au seigle, au miel et aux graines grillées, cuit au four à bois.",
+          "compare": {
+            "beforeTitle": "Ce qu'il restait",
+            "before": ["Une photographie de 1987", "Trois souvenirs qui ne concordent pas", "Le four à bois du village"],
+            "afterTitle": "Recette reconstituée",
+            "after": ["Farine de seigle et levain", "Miel de fleurs", "Graines de tournesol et de lin grillées", "Cuisson au four à bois", "Servie tiède, en parts carrées"]
+          },
+          "story": "Saint-Aurel est un village inventé pour le musée. Sa galette raconte une réalité : chaque année, des recettes disparaissent avec les personnes qui les connaissaient par cœur."
+        }
+      ],
+      "objectives": ["Comparer une recette incomplète et sa version reconstituée."],
+      "draft": true
+    },
+    {
+      "id": "mt-notebooks",
+      "zone": "memotaste",
+      "name": "Carnets de recettes oubliées",
+      "label": "Des pages incomplètes, des photographies et des témoignages de familles. C'est souvent tout ce qui reste d'une recette avant MemoTaste.",
+      "document": {
+        "title": "Le carnet de Mamie Rose",
+        "meta": "Page reconstituée · personnage fictif",
+        "paragraphs": [
+          "« Gâteau du mercredi : amandes ? un verre de sucre, le beurre comme d'habitude. Cuire jusqu'à ce que ça sente bon. »",
+          "Au dos, une photographie jaunie : une table, une toile cirée, un gâteau entamé, et trois enfants qui attendent leur part.",
+          "Témoignage de Clara : « Ma grand-mère disait qu'une recette ne s'écrit pas, elle se regarde faire. Le problème, c'est qu'on ne regardait pas assez. »"
+        ],
+        "signature": "Carnet confié au musée par la famille"
+      },
+      "objectives": ["Comprendre pourquoi tant de recettes se perdent."],
+      "draft": true
+    },
+    {
+      "id": "mt-screen",
+      "zone": "memotaste",
+      "name": "Écran de reconstruction",
+      "label": "L'écran montre comment MemoTaste passe d'un souvenir à une assiette. Le calcul est une simulation conçue pour le musée.",
+      "visual": "taste",
+      "stepsLabel": "Du souvenir à l'assiette",
+      "steps": [
+        { "title": "1. Lecture du souvenir", "text": "Le casque capte l'activité liée au goût, à l'odorat et au toucher pendant que la personne se souvient." },
+        { "title": "2. Identification des sensations", "text": "Les sensations sont classées : saveurs, odeurs, textures, température, et même l'émotion associée." },
+        { "title": "3. Estimation des ingrédients", "text": "Chaque sensation est rapprochée des références de la bibliothèque des saveurs. Plusieurs recettes possibles sont proposées." },
+        { "title": "4. Reconstruction du plat", "text": "Un cuisinier prépare la recette la plus probable. La personne goûte, corrige, et l'on recommence jusqu'au « c'est ça ! »." }
+      ],
+      "objectives": ["Expliquer le rôle de l'humain dans la reconstruction."],
+      "draft": true
+    }
+  ]
+}

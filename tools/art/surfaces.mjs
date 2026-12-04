@@ -46,6 +46,22 @@ ${chips}
 <rect x="-2.5" y="-2.5" width="5" height="5" rx="1" fill="#8fdcc8"/><rect x="61.5" y="-2.5" width="5" height="5" rx="1" fill="#8fdcc8"/>
 <rect x="-2.5" y="61.5" width="5" height="5" rx="1" fill="#8fdcc8"/><rect x="61.5" y="61.5" width="5" height="5" rx="1" fill="#8fdcc8"/>
 <path d="M6 10 L14 10" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/><path d="M38 42 L46 42" stroke="#ffffff" stroke-width="1.4" opacity="0.8"/>`,
+  // technology labs (Lot 3): BioPrint cleanroom, DreamVision carpet, Animalink wood, MemoTaste tiles
+  medlab: () => `<rect width="64" height="64" fill="#e7f0f3"/>
+<path d="M0 0.5 H64 M0.5 0 V64 M0 32 H64 M32 0 V64" stroke="#9fd0e2" stroke-width="0.8"/>
+<path d="M29 16 H35 M32 13 V19" stroke="#5fb7d8" stroke-width="1.2"/>`,
+  dreamlab: () => `<rect width="64" height="64" fill="#2e325f"/>
+<circle cx="12" cy="18" r="1" fill="#d9d6ff" opacity="0.6"/><circle cx="44" cy="9" r="0.8" fill="#d9d6ff" opacity="0.5"/>
+<circle cx="36" cy="46" r="1.2" fill="#d9d6ff" opacity="0.55"/><circle cx="56" cy="34" r="0.7" fill="#d9d6ff" opacity="0.5"/>
+<ellipse cx="20" cy="44" rx="14" ry="8" fill="#3a3a70" opacity="0.5"/>`,
+  vetlab: () => `<rect width="64" height="64" fill="#d6b088"/>
+<path d="M0 0.5 H64 M0 16.5 H64 M0 32.5 H64 M0 48.5 H64" stroke="#a57a50" stroke-width="1"/>
+<path d="M22 0 V16 M50 16 V32 M10 32 V48 M38 48 V64" stroke="#a57a50" stroke-width="1"/>
+<path d="M4 8 Q14 6 20 9 M30 24 Q40 22 48 25 M14 40 Q26 38 36 41" stroke="#c49a70" stroke-width="0.7" fill="none"/>`,
+  tastelab: () => `<rect width="64" height="64" fill="#8a6a4f"/>
+<rect x="1" y="1" width="30" height="30" fill="#c9774a"/><rect x="33" y="33" width="30" height="30" fill="#c9774a"/>
+<rect x="33" y="1" width="30" height="30" fill="#efe2c8"/><rect x="1" y="33" width="30" height="30" fill="#efe2c8"/>
+<circle cx="48" cy="16" r="5" fill="#c9774a" opacity="0.35"/><circle cx="16" cy="48" r="5" fill="#c9774a" opacity="0.35"/>`,
   // nature / forest: mossy ground, fallen leaves, pebbles, grass tufts
   moss: () => {
     const r = rng(31);
@@ -156,6 +172,27 @@ ${baseboard('#22343f')}`,
 <rect y="33" width="32" height="1" fill="#c9f3e6"/>
 <rect y="38" width="32" height="20" fill="#e3eaea"/>
 ${baseboard('#8ea5a8')}`,
+  // technology labs (Lot 3)
+  medlab: () => `<rect width="32" height="64" fill="#f4f8fa"/>
+<path d="M0.5 5 V58" stroke="#c8d8de" stroke-width="1"/>
+<rect y="30" width="32" height="3" fill="#5fb7d8"/>
+${baseboard('#9fb7c0')}`,
+  dreamlab: () => `<rect width="32" height="64" fill="#26294f"/>
+<rect x="1" y="2" width="14" height="14" rx="3" fill="#323668"/><rect x="17" y="2" width="14" height="14" rx="3" fill="#323668"/>
+<rect x="1" y="18" width="14" height="14" rx="3" fill="#323668"/><rect x="17" y="18" width="14" height="14" rx="3" fill="#323668"/>
+<rect y="35" width="32" height="1.6" fill="#7b7fe6"/>
+<rect x="1" y="38" width="14" height="18" rx="3" fill="#2e3160"/><rect x="17" y="38" width="14" height="18" rx="3" fill="#2e3160"/>
+${baseboard('#1a1c38')}`,
+  vetlab: () => `<rect width="32" height="64" fill="#bcd2b0"/>
+<rect y="36" width="32" height="2.4" fill="#7fb36a"/>
+<rect y="38" width="32" height="20" fill="#d9b48a"/>
+<path d="M8 38 V58 M16 38 V58 M24 38 V58" stroke="#a57a50" stroke-width="0.8"/>
+${baseboard('#8a6a4a')}`,
+  tastelab: () => `<rect width="32" height="64" fill="#f0dcc0"/>
+<rect y="30" width="32" height="2" fill="#c27a4a"/>
+<rect y="32" width="32" height="26" fill="#cdb89a"/>
+${[32, 38.5, 45, 51.5].map((y, i) => [0, 1, 2].map((k) => `<rect x="${(k * 12 - (i % 2) * 6 + 0.6).toFixed(1)}" y="${y + 0.6}" width="10.8" height="5.3" rx="0.6" fill="#f8efe0"/>`).join('')).join('')}
+${baseboard('#6e4a32')}`,
   // nature / forest: dense leafy wall
   foliage: () => {
     const r = rng(71);

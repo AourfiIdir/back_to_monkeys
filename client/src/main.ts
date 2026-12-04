@@ -1,8 +1,6 @@
-import Phaser from 'phaser';
 import './style.css';
-import { BootScene } from './scenes/BootScene';
-import { GameScene } from './scenes/GameScene';
 import { Network } from './net/Network';
+import { chosenRenderMode } from './renderMode';
 import { showStartScreen, showStatus } from './ui/StartScreen';
 
 async function start(): Promise<void> {
@@ -12,30 +10,24 @@ async function start(): Promise<void> {
     else if (s === 'reconnecting') showStatus('Connexion perdue… reconnexion en cours');
     else showStatus(detail ?? 'Connexion refusée');
   };
+  (window as unknown as { net: Network }).net = net;
+
+  // The view's code downloads while the visitor types a nickname.
+  const mode = chosenRenderMode();
+  const load3d = () => import('./three/Game3D').then((m) => m.startGame3D);
+  const load2d = () => import('./startPhaser').then((m) => m.startPhaser);
+  const loading = mode === '3d' ? load3d() : load2d();
 
   const welcome = await showStartScreen(net);
-
-  const game = new Phaser.Game({
-    type: Phaser.AUTO,
-    parent: 'game',
-    backgroundColor: '#0b1620',
-    // smooth 2.5D cartoon art (not pixel art): linear filtering, no pixel snapping
-    pixelArt: false,
-    antialias: true,
-    roundPixels: false,
-    scale: {
-      mode: Phaser.Scale.RESIZE,
-      width: window.innerWidth,
-      height: window.innerHeight,
-    },
-    scene: [BootScene, GameScene],
-  });
-  game.registry.set('net', net);
-  game.registry.set('welcome', welcome);
-
-  // Expose for debugging in the browser console
-  (window as unknown as { game: Phaser.Game; net: Network }).game = game;
-  (window as unknown as { net: Network }).net = net;
+  try {
+    await (await loading)(net, welcome);
+  } catch (err) {
+    if (mode !== '3d') throw err;
+    // No usable WebGL (old GPU, disabled acceleration…): fall back to the 2D light mode.
+    console.error('[main] 3D view failed, starting the 2D light mode', err);
+    document.getElementById('game')!.replaceChildren();
+    (await load2d())(net, welcome);
+  }
 }
 
 start().catch((err) => console.error('[main] failed to start', err));

@@ -12,11 +12,12 @@
  *   │                 │       │                │       │ Jardin de   │
  *   └─────────────────┘       └────────────────┘       │ mémoire     │
  *                                                       └─────────────┘
- * Rooms are empty in this version (honest "en préparation" signs): exhibits come next.
+ * Technology is furnished (four labs around a gallery); the other rooms still show their
+ * honest "en préparation" signs.
  */
 const T = 32;
 export const W = 70;
-export const H = 47;
+export const H = 50;
 
 /**
  * Interior areas in tiles. `wall` = style of the wall faces seen FROM this area.
@@ -28,14 +29,38 @@ const AREAS = [
   { roomId: 'nature', name: 'station', title: "Station d'observation", kind: 'zone', x: 28, y: 3, w: 14, h: 17, floor: 'deck', wall: 'station' },
   { roomId: 'nature', name: 'ocean', title: 'Océan', kind: 'zone', x: 42, y: 3, w: 16, h: 17, floor: 'ocean', wall: 'aquarium' },
   { roomId: 'hall', title: "Hall d'accueil", kind: 'room', x: 25, y: 24, w: 20, h: 20, floor: 'terrazzo', wall: 'modern' },
-  { roomId: 'tech', title: 'Technologie & Progrès humain', kind: 'room', x: 2, y: 24, w: 20, h: 20, floor: 'labtile', wall: 'lab' },
+  // Technology: a research centre. Four labs (zones) around a central gallery; the inner
+  // partitions are carved back in buildMap() (TECH_WALLS) with one doorway per lab.
+  { roomId: 'tech', title: 'Technologie & Progrès humain', kind: 'room', x: 2, y: 24, w: 20, h: 24, floor: 'labtile', wall: 'lab' },
+  { roomId: 'tech', zone: 'gallery', title: 'Galerie des inventions', kind: 'zone', x: 2, y: 34, w: 20, h: 4, floor: 'labtile', wall: 'lab' },
+  { roomId: 'tech', zone: 'bioprint', title: 'BioPrint 24', kind: 'zone', x: 12, y: 24, w: 10, h: 10, floor: 'medlab', wall: 'medlab' },
+  { roomId: 'tech', zone: 'dreamvision', title: 'DreamVision', kind: 'zone', x: 2, y: 24, w: 9, h: 10, floor: 'dreamlab', wall: 'dreamlab' },
+  { roomId: 'tech', zone: 'animalink', title: 'Animalink', kind: 'zone', x: 2, y: 38, w: 9, h: 10, floor: 'vetlab', wall: 'vetlab' },
+  { roomId: 'tech', zone: 'memotaste', title: 'MemoTaste', kind: 'zone', x: 12, y: 38, w: 10, h: 10, floor: 'tastelab', wall: 'tastelab' },
   { roomId: 'culture', title: 'Renaissance & Avancées culturelles', kind: 'room', x: 48, y: 24, w: 20, h: 10, floor: 'culture', wall: 'culture' },
   { roomId: 'garden', title: "Jardin de mémoire — L'héritage des vies", kind: 'room', x: 48, y: 36, w: 20, h: 8, floor: 'garden', wall: 'garden' },
   // airlocks ("sas") between spaces: walkable, no title change
   { roomId: 'sas-nature', title: '', kind: 'passage', x: 33, y: 20, w: 4, h: 4, floor: 'sas', wall: 'sas' },
-  { roomId: 'sas-tech', title: '', kind: 'passage', x: 22, y: 29, w: 3, h: 4, floor: 'sas', wall: 'sas' },
+  { roomId: 'sas-tech', title: '', kind: 'passage', x: 22, y: 34, w: 3, h: 4, floor: 'sas', wall: 'sas' },
   { roomId: 'sas-culture', title: '', kind: 'passage', x: 45, y: 29, w: 3, h: 4, floor: 'sas', wall: 'sas' },
   { roomId: 'sas-garden', title: '', kind: 'passage', x: 56, y: 34, w: 4, h: 2, floor: 'garden', wall: 'garden' },
+];
+
+/**
+ * Inner walls of the Technology room, in tiles: [x0, y0, x1, y1] inclusive, then the
+ * doorways carved back into them (one 3-tile door per lab, on the gallery side).
+ */
+const TECH_WALLS = [
+  [2, 33, 21, 33], // north labs | gallery
+  [2, 38, 21, 38], // gallery | south labs
+  [11, 24, 11, 32], // DreamVision | BioPrint 24
+  [11, 39, 11, 47], // Animalink | MemoTaste
+];
+const TECH_DOORS = [
+  [5, 33, 7, 33],
+  [15, 33, 17, 33],
+  [5, 38, 7, 38],
+  [15, 38, 17, 38],
 ];
 
 export function buildMap() {
@@ -43,6 +68,11 @@ export function buildMap() {
   const solid = new Array(W * H).fill(true);
   for (const a of AREAS)
     for (let y = a.y; y < a.y + a.h; y++) for (let x = a.x; x < a.x + a.w; x++) solid[idx(x, y)] = false;
+  const fill = ([x0, y0, x1, y1], v) => {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) solid[idx(x, y)] = v;
+  };
+  TECH_WALLS.forEach((r) => fill(r, true));
+  TECH_DOORS.forEach((r) => fill(r, false));
 
   let nextId = 1;
   const objects = [];
@@ -63,17 +93,25 @@ export function buildMap() {
       ],
     });
   };
+  /** Named places the server can move a visitor to (room plan: "back to the entrance"…). */
+  const waypoint = (name, x, y) =>
+    objects.push({ id: nextId++, name, type: 'waypoint', x, y, width: 0, height: 0, point: true, rotation: 0, visible: true });
+  /** An exhibit object: `exhibit` = id in shared/content/exhibits.json, `item` = preselected item. */
+  const exhibit = (key, x, y, id, extra = {}) => prop(key, x, y, { id: extra.item ? `${id}-${extra.item}` : id, exhibit: id, ...extra });
   const spawn = (x, y) =>
     objects.push({ id: nextId++, name: `spawn-${nextId}`, type: 'spawn', x, y, width: 0, height: 0, point: true, rotation: 0, visible: true });
 
   // ------------------------------------------------------------ hall d'accueil (x 800..1440, y 768..1408)
-  // north wall: the timeline, the portal to Nature, the leaderboard screen
-  prop('timeline_wall', 928, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // north wall, read left to right: the fresco of humanity (up to 2006), the portal to
+  // Nature, the timeline of the future (2006 -> 2046)
+  prop('hall_fresco', 920, 756, { id: 'hall-fresco', title: "La grande fresque de l'humanité" });
   prop('portal_nature', 1120, 768);
-  prop('leaderboard_screen', 1312, 756, { id: 'hall-leaderboard', title: 'Classements' });
+  prop('timeline_wall', 1322, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // Mission 2046 leaderboard: a free-standing screen next to the Mission counter
+  prop('leaderboard_kiosk', 1336, 1076, { id: 'hall-leaderboard', title: 'Classements' });
   // signposts next to each airlock (property `room` = room id in shared/content/rooms.json)
   prop('totem_nature', 1222, 832, { id: 'totem-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
-  prop('totem_tech', 846, 916, { id: 'totem-tech', room: 'tech', title: 'Technologie & Progrès humain' });
+  prop('totem_tech', 846, 1072, { id: 'totem-tech', room: 'tech', title: 'Technologie & Progrès humain' });
   prop('totem_culture', 1394, 916, { id: 'totem-culture', room: 'culture', title: 'Renaissance & Avancées culturelles' });
   // centre: the sculpture, the two counters, the meeting point
   prop('hall_sculpture', 1120, 1000, { id: 'hall-sculpture', title: 'Le Sablier de 2046', description: "Le haut du sablier est rempli d'étoiles, le bas de sable doré : ce que l'on imaginait est devenu ce que l'on raconte. Le futur est devenu notre histoire." });
@@ -84,16 +122,16 @@ export function buildMap() {
   prop('info_desk', 906, 1290, { id: 'hall-info', title: "Point d'accueil" });
   prop('slogan_floor', 1120, 1402);
   prop('bench_modern', 1334, 1262);
-  prop('bench_modern', 906, 1070);
-  prop('bench_modern', 1334, 1070);
-  for (const [x, y] of [[836, 812], [1404, 812], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
+  prop('bench_modern', 930, 900);
+  // (not against the north wall: they would hide the fresco and the timeline)
+  for (const [x, y] of [[836, 960], [1404, 1190], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
   for (const x of [1040, 1090, 1150, 1200]) {
     spawn(x, 1310);
     spawn(x, 1356);
   }
   light(1120, 1080, 320, 1, '#fff6e6');
-  light(928, 800, 150, 0.8, '#fff1d6');
-  light(1312, 800, 120, 0.7, '#fff1d6');
+  light(920, 820, 170, 0.85, '#fff1d6');
+  light(1322, 800, 150, 0.8, '#fff1d6');
   light(1000, 1160, 120, 0.7, '#e6fff4');
   light(1240, 1160, 120, 0.7, '#ffe6ec');
   light(906, 1300, 130, 0.7, '#fff6e6');
@@ -102,14 +140,73 @@ export function buildMap() {
 
   // ------------------------------------------------------------ airlocks
   light(1120, 704, 110, 0.85, '#bfefff');
-  light(752, 992, 90, 0.85, '#bfefff');
+  light(752, 1152, 90, 0.85, '#bfefff');
   light(1488, 992, 90, 0.85, '#bfefff');
   light(1856, 1120, 90, 0.75, '#ffd9b8');
 
-  // ------------------------------------------------------------ technologie & progrès humain (x 64..704, y 768..1408)
-  prop('sign_preparation', 384, 1088, { id: 'prep-tech', room: 'tech', title: 'Technologie & Progrès humain' });
-  light(384, 1088, 300, 0.95, '#e6f3ff');
-  for (const [x, y] of [[180, 860], [590, 860], [180, 1320], [590, 1320]]) light(x, y, 150, 0.6, '#d8f7ee');
+  // ------------------------------------------------------------ technologie & progrès humain (x 64..704, y 768..1536)
+  // Gallery (y 1088..1216): the room's entrance, its plan, the four lab doors.
+  prop('tech_plan', 650, 1112, { id: 'tech-plan', room: 'tech', title: 'Plan du centre de recherche' });
+  prop('planter_modern', 92, 1118);
+  prop('planter_modern', 92, 1210);
+  // lab doors (bottom-centre of the doorway) and the glass panes on the low partitions
+  prop('lab_portal', 528, 1088, { id: 'portal-bioprint', zone: 'bioprint' });
+  prop('lab_portal', 208, 1088, { id: 'portal-dreamvision', zone: 'dreamvision' });
+  prop('lab_portal', 208, 1248, { id: 'portal-animalink', zone: 'animalink' });
+  prop('lab_portal', 528, 1248, { id: 'portal-memotaste', zone: 'memotaste' });
+  for (const y of [1088, 1248])
+    for (const [x0, x1] of [[2, 4], [8, 10], [12, 14], [18, 21]])
+      prop('glass_partition', ((x0 + x1 + 1) / 2) * 32, y, { tiles: x1 - x0 + 1 });
+  light(200, 1150, 170, 0.7, '#eef7f5');
+  light(540, 1150, 170, 0.75, '#eef7f5');
+
+  // Zone 1 — BioPrint 24 (north-east lab, x 384..704, y 768..1056): regenerative medicine
+  exhibit('bp_printer', 544, 950, 'bp-printer');
+  exhibit('bp_screen', 600, 756, 'bp-screen');
+  exhibit('bp_cells', 436, 812, 'bp-cells');
+  exhibit('bp_archive', 672, 808, 'bp-archive');
+  exhibit('bp_limits', 480, 862, 'bp-limits');
+  exhibit('bp_organ', 420, 920, 'bp-organs', { item: 'heart' });
+  exhibit('bp_organ', 420, 1000, 'bp-organs', { item: 'kidney' });
+  exhibit('bp_organ', 670, 920, 'bp-organs', { item: 'liver' });
+  exhibit('bp_organ', 670, 1000, 'bp-organs', { item: 'lungs' });
+  light(544, 900, 230, 1, '#eef7ff');
+  light(600, 800, 110, 0.55, '#c9ecff');
+  light(420, 960, 110, 0.5, '#ffeef0');
+
+  // Zone 2 — DreamVision (north-west lab, x 64..352): sleep and brain lab, darker and blue
+  exhibit('dv_bed', 208, 950, 'dv-helmet');
+  exhibit('dv_library', 150, 756, 'dv-library');
+  exhibit('dv_station', 290, 812, 'dv-station');
+  exhibit('dv_brain', 96, 900, 'dv-brain');
+  exhibit('dv_safe', 316, 990, 'dv-safe');
+  exhibit('dv_notebook', 100, 1010, 'dv-notebook');
+  light(208, 900, 200, 0.5, '#8ea6ff');
+  light(150, 810, 120, 0.45, '#c3b4ff');
+  light(300, 830, 100, 0.4, '#9fd8ff');
+
+  // Zone 3 — Animalink (south-west lab, x 64..352, y 1248..1536): veterinary and behaviour lab
+  exhibit('al_implant', 208, 1410, 'al-implant');
+  exhibit('al_station', 120, 1310, 'al-station');
+  exhibit('al_cat', 300, 1312, 'al-animals', { item: 'cat' });
+  exhibit('al_dog', 310, 1440, 'al-animals', { item: 'dog' });
+  exhibit('al_archive', 100, 1440, 'al-archive');
+  exhibit('al_vetfile', 130, 1500, 'al-vetfile');
+  exhibit('al_charter', 280, 1500, 'al-charter');
+  light(208, 1380, 210, 0.9, '#f4f8ea');
+  light(300, 1300, 110, 0.5, '#fff1d8');
+  light(120, 1460, 110, 0.5, '#eaf6ff');
+
+  // Zone 4 — MemoTaste (south-east lab, x 384..704): sensory food lab, warmer
+  exhibit('mt_machine', 544, 1420, 'mt-machine');
+  exhibit('mt_helmet', 640, 1300, 'mt-helmet');
+  exhibit('mt_screen', 660, 1400, 'mt-screen');
+  exhibit('mt_library', 440, 1500, 'mt-library');
+  exhibit('mt_dishes', 620, 1500, 'mt-dishes');
+  exhibit('mt_notebooks', 440, 1310, 'mt-notebooks');
+  light(544, 1380, 230, 1, '#ffe2b6');
+  light(620, 1480, 120, 0.55, '#ffd4a3');
+  light(440, 1300, 110, 0.5, '#fff0d6');
 
   // ------------------------------------------------------------ nature & grandes découvertes (x 384..1856, y 96..640)
   prop('sign_preparation', 1120, 420, { id: 'prep-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
@@ -130,6 +227,17 @@ export function buildMap() {
 
   // ------------------------------------------------------------ jardin de mémoire (x 1536..2176, y 1152..1408)
   prop('sign_preparation', 1856, 1300, { id: 'prep-garden', room: 'garden', title: "Jardin de mémoire — L'héritage des vies" });
+
+  // ------------------------------------------------------------ waypoints (room plan: entrances, back to the hall)
+  waypoint('hall', 1120, 1310);
+  waypoint('tech', 660, 1160);
+  waypoint('tech-bioprint', 528, 1030);
+  waypoint('tech-dreamvision', 208, 1030);
+  waypoint('tech-animalink', 208, 1276);
+  waypoint('tech-memotaste', 528, 1276);
+  waypoint('nature', 1120, 600);
+  waypoint('culture', 1580, 990);
+  waypoint('garden', 1856, 1190);
   light(1856, 1280, 260, 0.85, '#ffd9b8');
   light(1640, 1290, 140, 0.55, '#f3e6ff');
   light(2070, 1290, 140, 0.55, '#f3e6ff');
@@ -138,7 +246,7 @@ export function buildMap() {
   const collision = solid.map((s) => (s ? 1 : 0));
   const rooms = AREAS.map((a) => ({
     id: nextId++,
-    name: a.name ?? a.roomId,
+    name: a.name ?? a.zone ?? a.roomId,
     type: a.kind,
     x: a.x * T,
     y: a.y * T,
@@ -148,6 +256,7 @@ export function buildMap() {
     visible: true,
     properties: [
       { name: 'roomId', type: 'string', value: a.roomId },
+      ...(a.zone ? [{ name: 'zone', type: 'string', value: a.zone }] : []),
       { name: 'title', type: 'string', value: a.title },
       { name: 'floor', type: 'string', value: a.floor },
       { name: 'wall', type: 'string', value: a.wall },

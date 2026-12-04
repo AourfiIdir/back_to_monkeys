@@ -330,5 +330,5 @@ export const GENERATED_CHARACTER = {
   "accessories": 6
 } as const;
 
-export const GENERATED_FLOOR_STYLES = ["terrazzo","labtile","moss","deck","ocean","culture","garden","sas"] as const;
-export const GENERATED_WALL_STYLES = ["modern","lab","foliage","station","aquarium","culture","garden","sas"] as const;
+export const GENERATED_FLOOR_STYLES = ["terrazzo","labtile","medlab","dreamlab","vetlab","tastelab","moss","deck","ocean","culture","garden","sas"] as const;
+export const GENERATED_WALL_STYLES = ["modern","lab","medlab","dreamlab","vetlab","tastelab","foliage","station","aquarium","culture","garden","sas"] as const;

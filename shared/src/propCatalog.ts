@@ -25,7 +25,11 @@ export type InteractKind =
   /** Information point: desk, room sign, "en préparation" sign. */
   | 'info'
   /** Wall screen (leaderboard…). */
-  | 'screen';
+  | 'screen'
+  /** Museum exhibit: Tiled property `exhibit` = id in shared/content/exhibits.json (optional `item`). */
+  | 'exhibit'
+  /** Room plan: zones of the room, back to the entrance, back to the hall. */
+  | 'plan';
 
 export const INTERACT_KINDS: readonly InteractKind[] = [
   'door',
@@ -38,6 +42,8 @@ export const INTERACT_KINDS: readonly InteractKind[] = [
   'timeline',
   'info',
   'screen',
+  'exhibit',
+  'plan',
 ];
 
 export interface PropDef {
@@ -70,6 +76,9 @@ export const PROP_CATALOG: Record<string, PropDef> = {
   info_desk: { layer: 'object', footprint: [104, 24], interact: 'info', interactOffset: [0, 20], interactRadius: 62 },
   timeline_wall: { layer: 'wall', interact: 'timeline', interactOffset: [0, 40], interactRadius: 96, depthOffset: 12 },
   leaderboard_screen: { layer: 'wall', interact: 'screen', interactOffset: [0, 40], interactRadius: 60, depthOffset: 12 },
+  leaderboard_kiosk: { layer: 'object', footprint: [72, 14], interact: 'screen', interactOffset: [0, 20], interactRadius: 56 },
+  /** The big fresco of humanity (image provided by the team), on the hall's north wall. */
+  hall_fresco: { layer: 'wall', interact: 'painting', interactOffset: [0, 40], interactRadius: 110, depthOffset: 12 },
   hall_sculpture: { layer: 'object', footprint: [58, 24], interact: 'statue', interactRadius: 66 },
   slogan_floor: { layer: 'decal' },
   meeting_point: { layer: 'decal' },
@@ -84,6 +93,44 @@ export const PROP_CATALOG: Record<string, PropDef> = {
   totem_garden: { layer: 'object', footprint: [20, 10], interact: 'info', interactRadius: 52 },
   /** "Salle en préparation" easel (honest placeholder until the room is furnished). */
   sign_preparation: { layer: 'object', footprint: [34, 10], interact: 'info', interactRadius: 54 },
+
+  // ---- Musée 2046: Technologie & Progrès humain (salle 1). Every exhibit prop carries a Tiled
+  // property `exhibit` (id in shared/content/exhibits.json) and optionally `item` (preselected item).
+  /** Room plan lectern at the room's entrance. */
+  tech_plan: { layer: 'object', footprint: [40, 12], interact: 'plan', interactOffset: [0, 18], interactRadius: 52 },
+  /** Frame + sign over a lab doorway (x, y = bottom-centre of the doorway); `zone` = zone id. */
+  lab_portal: { layer: 'object', interact: 'info', interactOffset: [0, -16], interactRadius: 34 },
+  /** Glass panes on a low partition wall (decorative); `tiles` = length. */
+  glass_partition: { layer: 'object' },
+  // BioPrint 24
+  bp_printer: { layer: 'object', footprint: [84, 48], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 74 },
+  bp_screen: { layer: 'wall', interact: 'exhibit', interactOffset: [0, 46], interactRadius: 62, depthOffset: 12 },
+  bp_cells: { layer: 'object', footprint: [70, 22], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 56 },
+  bp_archive: { layer: 'object', footprint: [40, 20], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 52 },
+  bp_limits: { layer: 'object', footprint: [40, 10], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 50 },
+  bp_organ: { layer: 'object', footprint: [30, 22], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 42 },
+  // DreamVision
+  dv_bed: { layer: 'object', footprint: [96, 44], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 74 },
+  dv_library: { layer: 'wall', interact: 'exhibit', interactOffset: [0, 46], interactRadius: 62, depthOffset: 12 },
+  dv_station: { layer: 'object', footprint: [64, 22], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 56 },
+  dv_brain: { layer: 'object', footprint: [30, 20], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 50 },
+  dv_safe: { layer: 'object', footprint: [36, 24], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 50 },
+  dv_notebook: { layer: 'object', footprint: [56, 22], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 52 },
+  // Animalink
+  al_implant: { layer: 'object', footprint: [44, 30], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 60 },
+  al_station: { layer: 'object', footprint: [64, 22], interact: 'exhibit', interactOffset: [0, 20], interactRadius: 56 },
+  al_cat: { layer: 'object', footprint: [32, 24], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 52 },
+  al_dog: { layer: 'object', footprint: [44, 26], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 56 },
+  al_archive: { layer: 'object', footprint: [36, 16], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 50 },
+  al_vetfile: { layer: 'object', footprint: [52, 22], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 52 },
+  al_charter: { layer: 'object', footprint: [36, 10], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 50 },
+  // MemoTaste
+  mt_machine: { layer: 'object', footprint: [80, 40], interact: 'exhibit', interactOffset: [0, 22], interactRadius: 70 },
+  mt_helmet: { layer: 'object', footprint: [26, 18], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 48 },
+  mt_screen: { layer: 'object', footprint: [48, 14], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 52 },
+  mt_library: { layer: 'object', footprint: [80, 18], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 56 },
+  mt_dishes: { layer: 'object', footprint: [86, 26], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 60 },
+  mt_notebooks: { layer: 'object', footprint: [56, 22], interact: 'exhibit', interactOffset: [0, 18], interactRadius: 52 },
 
   // ---- entrance hall (classic set, kept for reuse)
   column: { layer: 'object', footprint: [28, 14] },

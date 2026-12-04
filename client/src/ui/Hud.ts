@@ -3,8 +3,17 @@
  * room title, interaction prompt, minimap (M), inventory (I), help (H), reading panel,
  * and one full-screen "modal" slot (introduction, timeline…).
  */
-import type { InteractKind, RoomArea } from '@museum/shared';
-import type { Interactable } from '../world/PropLayer';
+import { exhibitContent, type InteractKind, type RoomArea } from '@museum/shared';
+import { isDiscovered } from '../exhibits/discovery';
+import type { Interactable } from '../interactions/interactable';
+import { onSettingsChange, setReducedMotion, setSound, settings } from '../settings';
+
+/** Static SVG icons of the comfort buttons (no text inside: labels are aria-label). */
+const SPEAKER = '<path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/>';
+const ICON_SOUND_ON = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>`;
+const ICON_SOUND_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9l5 6M21 9l-5 6"/></svg>`;
+const ICON_MOTION_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg>';
+const ICON_MOTION_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M4 4l16 16"/></svg>';
 
 export const KIND_VERB: Record<InteractKind, string> = {
   door: 'Examiner la porte',
@@ -17,6 +26,8 @@ export const KIND_VERB: Record<InteractKind, string> = {
   timeline: 'Parcourir',
   info: 'Lire',
   screen: 'Regarder',
+  exhibit: 'Examiner',
+  plan: 'Consulter',
 };
 
 export const KIND_LABEL: Record<InteractKind, string> = {
@@ -30,6 +41,8 @@ export const KIND_LABEL: Record<InteractKind, string> = {
   timeline: 'Frise',
   info: 'Information',
   screen: 'Écran',
+  exhibit: 'Objet exposé',
+  plan: 'Plan de la salle',
 };
 
 /** Minimap colour of each floor style (see tools/art/surfaces.mjs). */
@@ -42,6 +55,10 @@ const FLOOR_COLORS: Record<string, string> = {
   culture: '#c27a4a',
   garden: '#8fb46e',
   sas: '#b9d3dc',
+  medlab: '#eef4f7',
+  dreamlab: '#3a4378',
+  vetlab: '#cfe0c8',
+  tastelab: '#f2e2cc',
 };
 
 export interface PanelAction {
@@ -91,6 +108,9 @@ export class Hud {
   private roomEl: HTMLElement;
   private roomTimer = 0;
   private promptEl: HTMLElement;
+  private cartelEl: HTMLElement;
+  private introEl: HTMLElement;
+  private introTimer = 0;
   private mapWrap: HTMLElement;
   private mapCanvas: HTMLCanvasElement;
   private mapRoomEl: HTMLElement;
@@ -128,6 +148,8 @@ export class Hud {
 
     this.roomEl = el(`<div class="hud-room" role="status" aria-live="polite"></div>`);
     this.promptEl = el(`<div class="hud-prompt" aria-live="polite" hidden></div>`);
+    this.cartelEl = el(`<div class="hud-cartel" hidden></div>`);
+    this.introEl = el(`<div class="hud-zone-intro" role="status" aria-live="polite" hidden></div>`);
 
     this.mapWrap = el(`<div class="hud-minimap" aria-label="Plan du musée">
       <div class="hud-minimap-room"></div><canvas width="220" height="165"></canvas>
@@ -147,6 +169,8 @@ export class Hud {
         <dt>Échap</dt><dd>Fermer</dd>
         <dt>M</dt><dd>Plan du musée</dd>
         <dt>I</dt><dd>Inventaire</dd>
+        <dt>P</dt><dd>Plan de la salle (entrée, retour au hall)</dd>
+        <dt>V</dt><dd>Son</dd>
         <dt>L</dt><dd>Éclairage d'ambiance</dd>
         <dt>H</dt><dd>Aide</dd>
       </dl>
@@ -158,6 +182,27 @@ export class Hud {
     el(`<button class="hud-help-btn" type="button" aria-label="Aide (H)">?</button>`).addEventListener('click', () =>
       this.toggleHelp(),
     );
+    // comfort: sound and animations (also in the help box), always reachable with the mouse
+    const quick = el(`<div class="hud-quick">
+      <button type="button" class="hud-sound"></button>
+      <button type="button" class="hud-motion"></button></div>`);
+    const soundBtn = quick.querySelector('.hud-sound') as HTMLButtonElement;
+    const motionBtn = quick.querySelector('.hud-motion') as HTMLButtonElement;
+    const sync = () => {
+      // inline icons (emoji fonts are not available everywhere)
+      soundBtn.innerHTML = settings.sound ? ICON_SOUND_ON : ICON_SOUND_OFF;
+      soundBtn.setAttribute('aria-label', settings.sound ? 'Couper le son (V)' : 'Activer le son (V)');
+      soundBtn.title = soundBtn.getAttribute('aria-label')!;
+      soundBtn.setAttribute('aria-pressed', String(!settings.sound));
+      motionBtn.innerHTML = settings.reducedMotion ? ICON_MOTION_OFF : ICON_MOTION_ON;
+      motionBtn.setAttribute('aria-label', settings.reducedMotion ? 'Animations réduites : rétablir' : 'Réduire les animations');
+      motionBtn.title = motionBtn.getAttribute('aria-label')!;
+      motionBtn.setAttribute('aria-pressed', String(settings.reducedMotion));
+    };
+    soundBtn.addEventListener('click', () => setSound(!settings.sound));
+    motionBtn.addEventListener('click', () => setReducedMotion(!settings.reducedMotion));
+    onSettingsChange(sync);
+    sync();
 
     this.panelEl = el(`<div class="panel-backdrop" hidden>
       <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
@@ -181,7 +226,51 @@ export class Hud {
     });
   }
 
+  /** Adds a line to the help box (e.g. keys that only one view has). */
+  addHelpEntry(keys: string, what: string): void {
+    const dl = this.helpEl.querySelector('dl')!;
+    const dt = document.createElement('dt');
+    dt.textContent = keys;
+    const dd = document.createElement('dd');
+    dd.textContent = what;
+    dl.append(dt, dd);
+  }
+
+  /** Adds a button at the bottom of the help box. */
+  addHelpButton(label: string, onClick: () => void): void {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hud-help-intro';
+    b.textContent = label;
+    b.addEventListener('click', () => {
+      this.helpEl.hidden = true;
+      onClick();
+    });
+    this.helpEl.appendChild(b);
+  }
+
   // ------------------------------------------------------------ room title
+  /** The main text of an exhibition zone, shown for a few seconds on entering it. */
+  showZoneIntro(title: string, subtitle: string, text: string): void {
+    this.introEl.replaceChildren();
+    const t = document.createElement('strong');
+    t.textContent = title;
+    const s = document.createElement('span');
+    s.textContent = subtitle;
+    const p = document.createElement('p');
+    p.textContent = text;
+    this.introEl.append(t, s, p);
+    this.introEl.hidden = false;
+    this.introEl.classList.remove('show');
+    void this.introEl.offsetWidth;
+    this.introEl.classList.add('show');
+    clearTimeout(this.introTimer);
+    this.introTimer = window.setTimeout(() => {
+      this.introEl.classList.remove('show');
+      this.introTimer = window.setTimeout(() => (this.introEl.hidden = true), 600);
+    }, 7000);
+  }
+
   /** Big title on entering a room; `sub` = the zone inside it (e.g. "Océan"). */
   showRoom(title: string, sub?: string): void {
     this.mapRoomEl.textContent = sub ? `${title} · ${sub}` : title;
@@ -200,15 +289,38 @@ export class Hud {
 
   // ------------------------------------------------------------ prompt
   setPrompt(item: Interactable | null): void {
+    this.setCartel(item);
     if (!item) {
       this.promptEl.hidden = true;
       return;
     }
-    const title = item.prop.title || KIND_LABEL[item.kind];
+    const ex = exhibitContent(String(item.prop.props.exhibit ?? ''));
+    const exItem = ex?.items?.find((i) => i.id === item.prop.props.item);
+    const title = (exItem ? `${exItem.name} · ${ex!.name}` : ex?.name) || item.prop.title || KIND_LABEL[item.kind];
     this.promptEl.innerHTML = `<kbd>E</kbd><span class="verb"></span><span class="what"></span>`;
     this.promptEl.querySelector('.verb')!.textContent = KIND_VERB[item.kind];
     this.promptEl.querySelector('.what')!.textContent = title;
     this.promptEl.hidden = false;
+  }
+
+  /** The museum label (cartel) of the exhibit the visitor stands next to: name + 2-4 sentences. */
+  private setCartel(item: Interactable | null): void {
+    const ex = item ? exhibitContent(String(item.prop.props.exhibit ?? '')) : undefined;
+    if (!ex || this.panelOpen) {
+      this.cartelEl.hidden = true;
+      return;
+    }
+    const exItem = ex.items?.find((i) => i.id === item!.prop.props.item);
+    this.cartelEl.replaceChildren();
+    const name = document.createElement('strong');
+    name.textContent = exItem ? `${exItem.name}` : ex.name;
+    const tag = document.createElement('span');
+    tag.className = 'hud-cartel-tag';
+    tag.textContent = isDiscovered(ex.id) ? '✓ découvert' : 'nouveau';
+    const p = document.createElement('p');
+    p.textContent = exItem ? exItem.subtitle ?? ex.label : ex.label;
+    this.cartelEl.append(name, tag, p);
+    this.cartelEl.hidden = false;
   }
 
   // ------------------------------------------------------------ panel
@@ -219,6 +331,7 @@ export class Hud {
 
   openPanel(c: PanelContent): void {
     this.closeModal(false);
+    this.cartelEl.hidden = true;
     if (this.panelEl.hidden) this.lastFocus = document.activeElement;
     this.panelTitle.textContent = c.title;
     this.panelSub.textContent = c.subtitle ?? '';
@@ -264,6 +377,7 @@ export class Hud {
   // ------------------------------------------------------------ modal (intro, timeline…)
   openModal(el: HTMLElement, opts: ModalOptions = {}): void {
     this.closePanel(false);
+    this.cartelEl.hidden = true;
     this.closeModal(false);
     document.getElementById('ui')!.appendChild(el);
     this.modal = { el, opts };

@@ -71,6 +71,8 @@ export interface Welcome {
   players: PlayerInfo[];
   snapshot: Snapshot;
   visitor: VisitorInfo;
+  /** mapFingerprint() of the server's map: if the page's differs, it must be reloaded. */
+  mapVersion?: string;
 }
 
 export interface JoinRequest {
@@ -91,6 +93,12 @@ export interface ServerToClientEvents {
 export interface ClientToServerEvents {
   join: (req: JoinRequest, ack: (res: JoinResult) => void) => void;
   input: (cmds: InputCommand[]) => void;
+  /**
+   * Room plan: "take me to <waypoint>" (map object of type "waypoint", e.g. "hall", "tech",
+   * "tech-bioprint"). The server checks the name and moves the player; the next snapshot
+   * carries the new position. Rate-limited server-side.
+   */
+  warp: (waypoint: string) => void;
 }
 
 // ------------------------------------------------------------ validation
@@ -108,6 +116,11 @@ export function sanitizeNickname(raw: unknown): string | null {
     .slice(0, NICKNAME_MAX)
     .trim();
   return cleaned.length >= NICKNAME_MIN ? cleaned : null;
+}
+
+/** Waypoint names: 1 to 40 chars of [a-z0-9-]. Returns null for anything else. */
+export function sanitizeWaypoint(raw: unknown): string | null {
+  return typeof raw === 'string' && /^[a-z0-9-]{1,40}$/.test(raw) ? raw : null;
 }
 
 /** Visitor tokens: 16 to 64 chars of [A-Za-z0-9_-]. Returns null for anything else. */

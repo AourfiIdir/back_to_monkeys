@@ -68,6 +68,10 @@ export const MANIFEST = {
    */
   props: {
     ...GENERATED_PROP_ART,
+    /** The fresco of humanity (image provided by the team), hall north wall. */
+    hall_fresco: { url: 'assets/props/hall_fresco.jpg', width: 170, height: 56, anchorY: 1 },
+    /** Free-standing leaderboard screen: same picture as the old wall screen. */
+    leaderboard_kiosk: GENERATED_PROP_ART.leaderboard_screen,
   } as Record<string, ImageAsset>,
 };
 

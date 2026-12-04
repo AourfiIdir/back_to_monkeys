@@ -106,6 +106,26 @@ It prints a link like `https://something-random.trycloudflare.com`. Send it to t
 
 Health check: `http://localhost:3000/health` gives the player count.
 
+## Always online (deployment)
+
+The game is **one long-running Node server**: Socket.IO, a 20 ticks/s simulation, ONE shared museum in memory, and JSON files for visitors and photos. It needs a host that keeps one process running all the time.
+
+**Can it all run on Vercel? No, not the game server.** Vercel Functions can hold WebSockets, but each connection closes at the function's maximum duration (5 min on Hobby, ~13 min on Pro), two visitors can land on two different instances (they would no longer see each other), instances scale to zero (the simulation stops) and the disk is not kept. Vercel Daemons run all the time but cannot receive traffic. So:
+
+- **Game server, always on: the Docker image** (`Dockerfile`), on Render, Railway, Fly.io or any VPS (the team's D12 choice: Render/Railway). Free plans that sleep when idle are not "always on": take an always-on plan. Mount a volume on `/data` to keep visitors and the photo log across deploys.
+  ```bash
+  docker build -t musee2046 .
+  docker run -p 3000:3000 -v musee-data:/data --env-file .env musee2046
+  ```
+  This image alone is a complete site (it serves the client too): `https://<your-host>/`.
+- **Optional, the page on Vercel** (CDN, your Vercel domain), connected to that server:
+  1. On vercel.com: *Add New → Project → Import* this GitHub repo. `vercel.json` sets everything (install, build, `client/dist`). Every push to `main` then deploys.
+  2. In the Vercel project: *Settings → Environment Variables* → `VITE_GAME_SERVER_URL` = `https://<your-game-server>` (the build stops with an explanation if it is missing or not https).
+  3. On the game server: `CORS_ORIGINS=https://<your-project>.vercel.app` (add `https://<your-project>-*.vercel.app` for previews).
+  4. Deploy the server and the Vercel page from the **same commit**: a page built from another map shows "reload" and the server refuses its moves.
+
+Tested locally: the image builds and runs; a page built with `VITE_GAME_SERVER_URL` on another origin plays with 3 players (3D + 2D) through the container over WebSocket, photo panel included; foreign origins get no CORS headers.
+
 ## Other commands
 
 ```bash

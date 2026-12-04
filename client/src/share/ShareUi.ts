@@ -17,6 +17,7 @@ import {
   type ShareStatus,
 } from '@museum/shared';
 import { sfx } from '../audio/sfx';
+import { serverUrl } from '../net/server';
 import type { Hud } from '../ui/Hud';
 
 const BAND = 100;
@@ -131,7 +132,7 @@ export async function openShare(hud: Hud, src: ShareSource): Promise<void> {
     // is Instagram sharing enabled on this server?
     let st: ShareStatus = { enabled: false, mode: 'publish' };
     try {
-      st = (await (await fetch(SHARE_STATUS_PATH, { cache: 'no-store' })).json()) as ShareStatus;
+      st = (await (await fetch(serverUrl(SHARE_STATUS_PATH), { cache: 'no-store' })).json()) as ShareStatus;
     } catch {
       /* server without the endpoint: download only */
     }
@@ -153,7 +154,7 @@ export async function openShare(hud: Hud, src: ShareSource): Promise<void> {
       for (const [k, v] of Object.entries(place)) if (v) q.set(k, v);
       let r: ShareResult = { ok: false, error: 'failed' };
       try {
-        const res = await fetch(`${SHARE_PATH}?${q}`, {
+        const res = await fetch(serverUrl(`${SHARE_PATH}?${q}`), {
           method: 'POST',
           headers: { 'content-type': 'image/jpeg', 'x-visitor-token': localStorage.getItem('musee.visitor') ?? '' },
           body: blob,

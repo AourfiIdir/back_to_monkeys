@@ -41,6 +41,8 @@ npm run content:check   # lists every problem (empty text, unknown room, dates o
 
 The server also checks the content at startup and logs problems.
 
+Exhibits are in `shared/content/exhibits.json`: `zones` (title, year, intro shown on entry) and `exhibits` (the 2–4 sentence label shown next to the object, items to pick, steps, a document, an action button, `draft: true` while the narrative team hasn't validated the text). Each exhibit is placed on the map by a prop with an `exhibit` property (and `item` for one item of a group). `npm run content:check` checks both the texts and that the map and the texts agree.
+
 ### Plugging in narrative (for the story team)
 
 ```ts
@@ -129,6 +131,9 @@ Config: copy `.env.example` to `.env` (server-side only). Server logs: one line 
 | Graphics quality high / light (3D) | G |
 | Switch 3D ↔ 2D light mode | button in the help (H), or `?2d` / `?3d` in the URL |
 | Timeline / intro | ← → to browse, Esc to close |
+| Room plan (where am I, go to a lab, back to the entrance / hall) | P |
+| Sound on/off · fewer animations | V · buttons at the top right |
+| Exhibit panel | ← → steps or items, Esc to close |
 
 ## Milestones
 
@@ -138,6 +143,6 @@ Config: copy `.env.example` to `.env` (server-side only). Server logs: one line 
 - [x] **Musée 2046, Lot 1**: content in JSON, visitor token, new map (hall + 3 distinct rooms + garden), intro, interactive timeline, counters
 - [x] **3D view** (branch `feature/3d`, to validate): three.js museum built from the same map, soft shadows, ambient occlusion, bloom, 3D visitors, 2D light mode kept
 - [ ] **Lot 2** Counter registration, groups (max 4), guide, XP
-- [ ] **Lot 3** Room décors, 11 exhibits, light fading memory, captions
+- [~] **Lot 3** Rooms and exhibits: **Technology room done** (4 labs, 24 exhibits, cartels, animations, ambience, room plan); Nature and Culture next; fading memory later
 - [ ] **Lot 4** One activity per room, skills, leaderboard (2v2 duel if time)
 - [ ] **Freeze** High contrast, sound toggle, `/collection`, chat, deploy

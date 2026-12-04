@@ -122,3 +122,18 @@ Today's placeholder sizes are listed in `client/src/assets/generated.ts`, which 
 - A prop's point is the **bottom-centre of its footprint**, where it touches the floor.
 - In the game: **L** toggles the lighting, **M** the minimap.
 - `npm run gen:assets` regenerates missing placeholders. `--force` overwrites the art; `--force-map` overwrites the map, **erasing Tiled edits**.
+
+## 6. Technology room (Lot 3): what is provisional, what we still need
+
+Everything in the Technology room is **procedural**: three.js primitives and canvas textures (`client/src/three/tech/*.ts`, `three/textures.ts`), Web Audio synthesis (`client/src/audio/soundscape.ts`), and SVG surfaces from `tools/art/surfaces.mjs`. No external model, texture or sound file is used, so there is no licence to track yet. These are working stand-ins, not final art.
+
+| Zone | Procedural today | Resources that would replace it |
+|---|---|---|
+| Gallery | lab doors, glass partitions, plan lectern | — (fine as is) |
+| BioPrint 24 | printer with a heart printed layer by layer, 4 organ cases, cell bench, control screen, archives, limits panel | 3D models of the organs (heart, kidney, liver, lungs), a lab ambience sound (soft hum, pumps), a short "printing" video loop for the control screen |
+| DreamVision | sleeping figure with a neural helmet, dream library, recording station, brain model, safe, notebook | brain and helmet models, 4 short dream videos (city, forest, childhood, ocean) to replace the canvas animations, a calm night ambience |
+| Animalink | Pixel the cat and Biscuit the dog (simple round shapes), implant, translation station, archives, vet desk, charter | rigged cat and dog models with idle/happy animations, recorded animal sounds (purr, meow, bark), an implant model |
+| MemoTaste | reconstruction machine, the three dishes, sensory helmet, flavour library, dishes table, notebooks, screen | dish models (cake, chorba, galette), kitchen ambience (simmering, cutlery), a cosy music loop |
+| 2D light mode | labelled coloured blocks marked "maquette 2D" | 2D art for each exhibit prop (`assets/props/<key>.svg`, keys `bp_*`, `dv_*`, `al_*`, `mt_*`) |
+
+To plug in a real model: replace the builder in `client/src/three/tech/index.ts` (same local frame: origin = the prop's map point, +z = front/south, 1 unit = 1 tile). Keep the exhibit events (`listen()` in `three/tech/common.ts`) so the model still reacts to the panel. If you add files, note their source and licence next to them.

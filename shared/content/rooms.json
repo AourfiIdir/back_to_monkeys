@@ -15,7 +15,7 @@
       "tagline": "Un laboratoire où l'on répare, rêve, écoute et se souvient.",
       "description": "Quatre inventions nées entre 2031 et 2041 : BioPrint 24, DreamVision, Animalink et MemoTaste. Chacune s'appuie sur la précédente, et chacune soulève ses propres questions.",
       "zones": ["BioPrint 24", "DreamVision", "Animalink", "MemoTaste"],
-      "status": "preparation"
+      "status": "open"
     },
     {
       "id": "nature",

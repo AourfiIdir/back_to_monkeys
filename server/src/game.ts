@@ -22,6 +22,7 @@ import {
   type SpawnPoint,
   type TiledMap,
 } from '@museum/shared';
+import { boxCollides, getWaypoints, type Waypoint } from '@museum/shared';
 import { log } from './logger';
 
 /** Normal = SIM_RATE / TICK_RATE (3) steps per tick; allow catching up after network jitter. */
@@ -54,12 +55,36 @@ export interface ServerPlayer extends PlayerInfo {
 export class GameWorld {
   readonly grid: CollisionGrid;
   private readonly spawns: SpawnPoint[];
+  /** Named places for the room plan ("back to the entrance"…), checked at startup. */
+  readonly waypoints = new Map<string, Waypoint>();
+  private lastWarp = new Map<string, number>();
   readonly players = new Map<string, ServerPlayer>();
   tick = 0;
 
   constructor(map: TiledMap) {
     this.grid = buildCollisionGrid(map);
     this.spawns = getSpawnPoints(map);
+    for (const w of getWaypoints(map)) {
+      if (boxCollides(this.grid, w.x, w.y)) log.warn('waypoint inside a wall, ignored', { waypoint: w.id, x: w.x, y: w.y });
+      else this.waypoints.set(w.id, w);
+    }
+  }
+
+  /**
+   * Moves a player to a named waypoint (room plan). At most one warp per second per player.
+   * Inputs already queued are applied from the new position, exactly as the client replays them.
+   */
+  warp(id: string, name: string): 'ok' | 'unknown' | 'limited' {
+    const p = this.players.get(id);
+    const w = this.waypoints.get(name);
+    if (!p || !w) return 'unknown';
+    const now = Date.now();
+    if (now - (this.lastWarp.get(id) ?? 0) < 1000) return 'limited';
+    this.lastWarp.set(id, now);
+    p.state.x = w.x;
+    p.state.y = w.y;
+    p.state.facing = 'down';
+    return 'ok';
   }
 
   addPlayer(id: string, nickname: string): ServerPlayer {
@@ -86,6 +111,7 @@ export class GameWorld {
 
   removePlayer(id: string): ServerPlayer | undefined {
     const p = this.players.get(id);
+    this.lastWarp.delete(id);
     this.players.delete(id);
     return p;
   }

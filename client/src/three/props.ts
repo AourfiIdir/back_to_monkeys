@@ -16,6 +16,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { CONTENT, roomContent, type PlacedProp } from '@museum/shared';
 import { ART_SCALE, MANIFEST } from '../assets/manifest';
 import { makeCanvas } from './textures';
+import { TECH_MODELS } from './tech';
 
 const ROOM_ACCENT: Record<string, { c: string; d: string; l: string }> = {
   hall: { c: '#c5a05b', d: '#957637', l: '#e4c98d' },
@@ -24,11 +25,16 @@ const ROOM_ACCENT: Record<string, { c: string; d: string; l: string }> = {
   culture: { c: '#b5542d', d: '#7f3519', l: '#f0b48e' },
   garden: { c: '#9b84cf', d: '#6c58a3', l: '#d9cdf3' },
 };
-const SANS = "Verdana, 'DejaVu Sans', sans-serif";
-const SERIF = "Georgia, 'DejaVu Serif', 'Times New Roman', serif";
+export const SANS = "Verdana, 'DejaVu Sans', sans-serif";
+export const SERIF = "Georgia, 'DejaVu Serif', 'Times New Roman', serif";
 
 // ---------------------------------------------------------------- shared materials
 let M: ReturnType<typeof makeMaterials> | null = null;
+/** The shared materials (created on first use). */
+export function mats(): ReturnType<typeof makeMaterials> {
+  M ??= makeMaterials();
+  return M;
+}
 function makeMaterials() {
   const std = (color: number, roughness: number, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
@@ -68,7 +74,7 @@ function makeMaterials() {
 }
 
 // ---------------------------------------------------------------- helpers
-function setShadows(o: THREE.Object3D, cast = true, receive = true): void {
+export function setShadows(o: THREE.Object3D, cast = true, receive = true): void {
   o.traverse((c) => {
     if ((c as THREE.Mesh).isMesh) {
       c.castShadow = cast;
@@ -78,7 +84,7 @@ function setShadows(o: THREE.Object3D, cast = true, receive = true): void {
 }
 
 /** Box by its size; y0 = bottom. r > 0 = rounded edges. */
-function box(w: number, h: number, d: number, mat: THREE.Material, x: number, y0: number, z: number, r = 0): THREE.Mesh {
+export function box(w: number, h: number, d: number, mat: THREE.Material, x: number, y0: number, z: number, r = 0): THREE.Mesh {
   const g = r > 0 ? new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2, h / 2, d / 2)) : new THREE.BoxGeometry(w, h, d);
   const m = new THREE.Mesh(g, mat);
   m.position.set(x, y0 + h / 2, z);
@@ -86,13 +92,13 @@ function box(w: number, h: number, d: number, mat: THREE.Material, x: number, y0
 }
 
 /** Cylinder; y0 = bottom. */
-function cyl(rTop: number, rBottom: number, h: number, mat: THREE.Material, x: number, y0: number, z: number, seg = 32): THREE.Mesh {
+export function cyl(rTop: number, rBottom: number, h: number, mat: THREE.Material, x: number, y0: number, z: number, seg = 32): THREE.Mesh {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, h, seg), mat);
   m.position.set(x, y0 + h / 2, z);
   return m;
 }
 
-function canvasTexture(w: number, h: number, draw: (x: CanvasRenderingContext2D, w: number, h: number) => void): THREE.CanvasTexture {
+export function canvasTexture(w: number, h: number, draw: (x: CanvasRenderingContext2D, w: number, h: number) => void): THREE.CanvasTexture {
   const [c, x] = makeCanvas(w, h);
   draw(x, w, h);
   const t = new THREE.CanvasTexture(c);
@@ -102,7 +108,7 @@ function canvasTexture(w: number, h: number, draw: (x: CanvasRenderingContext2D,
 }
 
 /** A printed or glowing flat panel facing +z. glow > 0 makes it a light source (screens). */
-function panel(w: number, h: number, tex: THREE.Texture, glow = 0, opts: THREE.MeshStandardMaterialParameters = {}): THREE.Mesh {
+export function panel(w: number, h: number, tex: THREE.Texture, glow = 0, opts: THREE.MeshStandardMaterialParameters = {}): THREE.Mesh {
   const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, ...opts });
   if (glow > 0) {
     mat.emissiveMap = tex;
@@ -113,7 +119,7 @@ function panel(w: number, h: number, tex: THREE.Texture, glow = 0, opts: THREE.M
 }
 
 /** Largest font size (px) <= size at which `text` fits in maxW. */
-function fit(x: CanvasRenderingContext2D, text: string, maxW: number, size: number, font: string, weight = '700'): number {
+export function fit(x: CanvasRenderingContext2D, text: string, maxW: number, size: number, font: string, weight = '700'): number {
   let s = size;
   for (; s > 8; s -= 1) {
     x.font = `${weight} ${s}px ${font}`;
@@ -122,7 +128,7 @@ function fit(x: CanvasRenderingContext2D, text: string, maxW: number, size: numb
   return s;
 }
 
-function wrapLines(x: CanvasRenderingContext2D, text: string, maxW: number): string[] {
+export function wrapLines(x: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const words = text.split(/\s+/);
   const lines: string[] = [];
   let cur = '';
@@ -281,7 +287,7 @@ function postSign(icon: string, bg: string, fg: string, ring: THREE.Material, y:
 }
 
 // ---------------------------------------------------------------- models
-type Builder = (p: PlacedProp) => THREE.Object3D;
+export type Builder = (p: PlacedProp) => THREE.Object3D;
 
 function counter(color: string, colorL: string, colorD: string, title: string, icon: string): Builder {
   return () => {
@@ -780,6 +786,8 @@ const MODELS: Record<string, Builder> = {
   totem_culture: totem('culture'),
   totem_garden: totem('garden'),
   sign_preparation: easel,
+  // Technologie & Progrès humain (salle 1): see three/tech/
+  ...TECH_MODELS,
 };
 
 // ---------------------------------------------------------------- 2D art as a cut-out (fallback)
@@ -868,7 +876,8 @@ export function buildProp(p: PlacedProp): Prop3D {
       const mesh = c as THREE.Mesh;
       if (!mesh.isMesh || Array.isArray(mesh.material)) return;
       const src = mesh.material as THREE.MeshStandardMaterial;
-      if (!src.isMeshStandardMaterial || src.emissiveMap || src.transparent) return;
+      // userData.keep: materials animated by the model itself (screens, lights) stay shared
+      if (!src.isMeshStandardMaterial || src.emissiveMap || src.transparent || src.userData.keep) return;
       let cl = clones.get(src) as THREE.MeshStandardMaterial | undefined;
       if (!cl) {
         cl = src.clone();

@@ -25,6 +25,11 @@ import { Character } from '../entities/Character';
 import { RemotePlayer } from '../entities/RemotePlayer';
 import { Interactions } from '../interactions/Interactions';
 import { installMuseumHandlers } from '../interactions/museum';
+import { installExhibitHandlers } from '../interactions/exhibits';
+import { ExhibitUi } from '../exhibits/ExhibitUi';
+import { enterArea } from '../exhibits/places';
+import { Soundscape } from '../audio/soundscape';
+import { setSound, settings } from '../settings';
 import type { InteractionContext } from '../interactions/registry';
 import { MAP_DATA } from '../map';
 import type { Network } from '../net/Network';
@@ -48,6 +53,8 @@ export class GameScene extends Phaser.Scene {
   private controls!: Controls;
   private net!: Network;
   private hud!: Hud;
+  private exhibits!: ExhibitUi;
+  private readonly soundscape = new Soundscape();
   private interactions!: Interactions;
   private lighting!: Lighting;
   private currentRoom?: string;
@@ -87,11 +94,21 @@ export class GameScene extends Phaser.Scene {
     this.hud = new Hud(this.rooms, mapW, mapH);
     this.controls = new Controls(this);
     installMuseumHandlers();
+    installExhibitHandlers();
+    this.exhibits = new ExhibitUi(this.hud, this.rooms, {
+      warp: (w) => this.net.warp(w),
+      here: () => ({ x: this.state.x, y: this.state.y }),
+      sound: this.soundscape,
+      onOpen: () => (this.controls.enabled = false),
+    });
     const ctx: InteractionContext = {
       openPanel: (c) => this.openPanel(c),
       closePanel: () => this.hud.closePanel(),
       openTimeline: () => this.openModal(() => openTimeline(this.hud)),
       openIntro: () => this.openModal(() => openIntro(this.hud)),
+      openExhibit: (id, item) => this.exhibits.openExhibit(id, item),
+      openZone: (id) => this.exhibits.openZone(id),
+      openPlan: (room) => this.exhibits.openPlan(room),
       inventory: this.hud.inventory,
     };
     this.hud.onReplayIntro = () => ctx.openIntro();
@@ -156,6 +173,8 @@ export class GameScene extends Phaser.Scene {
     else if (key === 'i') this.hud.toggleInventory();
     else if (key === 'h' || key === '?') this.hud.toggleHelp();
     else if (key === 'l') this.toggleLighting();
+    else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'v') setSound(!settings.sound);
   }
 
   private lightingOn = true;
@@ -301,7 +320,7 @@ export class GameScene extends Phaser.Scene {
       if (area !== this.currentArea) {
         this.currentArea = area;
         this.currentRoom = room.roomId;
-        this.hud.showRoom(roomContent(room.roomId)?.title ?? room.title, zone?.title);
+        enterArea(this.hud, this.soundscape, room, zone);
       }
     }
     this.minimapTimer -= deltaMs;

@@ -243,6 +243,119 @@ const FLOORS: Record<string, SurfaceSpec> = {
     },
   },
 
+  /** BioPrint 24: clinical cleanroom resin, pale blue-white, fine cyan grid. */
+  medlab: {
+    w: F, h: F, rep: FLOOR_REP, roughness: 0.3, normal: 2,
+    paint(x, hx, w, h, r) {
+      x.fillStyle = '#e4eef2';
+      x.fillRect(0, 0, w, h);
+      clouds(x, w, h, r, ['#d4e4ea', '#f2f8fa', '#dbe9ee'], 40, 40, 140, 0.15);
+      const s = w / 4;
+      x.fillStyle = 'rgba(95,183,216,0.35)';
+      hx.fillStyle = grey(0.42);
+      for (let i = 0; i < 4; i++) {
+        x.fillRect(i * s, 0, 2, h);
+        x.fillRect(0, i * s, w, 2);
+        hx.fillRect(i * s, 0, 2, h);
+        hx.fillRect(0, i * s, w, 2);
+      }
+      x.fillStyle = 'rgba(95,183,216,0.6)';
+      x.fillRect(w / 2 - 10, h / 2 - 1, 20, 3);
+      x.fillRect(w / 2 - 1, h / 2 - 10, 3, 20);
+    },
+  },
+
+  /** DreamVision: soft night-blue carpet with a few faint stars. */
+  dreamlab: {
+    w: F, h: F, rep: FLOOR_REP, roughness: 0.95, normal: 1.5,
+    paint(x, hx, w, h, r) {
+      x.fillStyle = '#2c2f5c';
+      x.fillRect(0, 0, w, h);
+      clouds(x, w, h, r, ['#363a72', '#252850', '#3b3266'], 60, 30, 120, 0.35);
+      for (let i = 0; i < 9000; i++) {
+        const v = r();
+        x.fillStyle = v < 0.5 ? 'rgba(20,22,50,0.25)' : 'rgba(120,125,200,0.12)';
+        x.fillRect(r() * w, r() * h, 1.5, 1.5);
+        hx.fillStyle = grey(0.4 + r() * 0.2);
+        hx.fillRect(r() * w, r() * h, 2, 2);
+      }
+      for (let i = 0; i < 26; i++) {
+        const px = r() * w;
+        const py = r() * h;
+        x.fillStyle = `rgba(230,225,255,${0.35 + r() * 0.4})`;
+        x.beginPath();
+        x.arc(px, py, 1 + r() * 2, 0, Math.PI * 2);
+        x.fill();
+      }
+    },
+  },
+
+  /** Animalink: warm light wooden floor, comfortable for animals. */
+  vetlab: {
+    w: F, h: F, rep: FLOOR_REP, roughness: 0.6, normal: 3,
+    paint(x, hx, w, h, r) {
+      const rows = 8;
+      const bh = h / rows;
+      for (let j = 0; j < rows; j++) {
+        const off = r() * w;
+        let px = -off;
+        while (px < w) {
+          const len = w * (0.35 + r() * 0.4);
+          const col = jitter(['#d9b48a', '#cfa77b', '#e2c098'][Math.floor(r() * 3)], r, 0.05);
+          for (const ox of [0, w]) {
+            x.fillStyle = col;
+            x.fillRect(px + ox - w, j * bh, len, bh);
+            x.fillRect(px + ox, j * bh, len, bh);
+          }
+          for (let k = 0; k < 5; k++) {
+            x.strokeStyle = 'rgba(140,95,55,0.18)';
+            x.beginPath();
+            const yy = j * bh + 4 + r() * (bh - 8);
+            x.moveTo(px, yy);
+            x.bezierCurveTo(px + len * 0.3, yy + 2, px + len * 0.6, yy - 2, px + len, yy);
+            x.stroke();
+          }
+          x.fillStyle = 'rgba(110,75,45,0.55)';
+          x.fillRect(((px % w) + w) % w, j * bh, 2, bh);
+          hx.fillStyle = grey(0.3);
+          hx.fillRect(((px % w) + w) % w, j * bh, 2, bh);
+          px += len;
+        }
+        x.fillStyle = 'rgba(110,75,45,0.5)';
+        x.fillRect(0, j * bh, w, 2);
+        hx.fillStyle = grey(0.3);
+        hx.fillRect(0, j * bh, w, 2);
+      }
+    },
+  },
+
+  /** MemoTaste: cream and terracotta kitchen tiles. */
+  tastelab: {
+    w: F, h: F, rep: FLOOR_REP, roughness: 0.45, normal: 3,
+    paint(x, hx, w, h, r) {
+      const n = 4;
+      const s = w / n;
+      x.fillStyle = '#8a6a4f';
+      x.fillRect(0, 0, w, h);
+      hx.fillStyle = grey(0.25);
+      hx.fillRect(0, 0, w, h);
+      for (let j = 0; j < n; j++)
+        for (let i = 0; i < n; i++) {
+          const terracotta = (i + j) % 2 === 0;
+          x.fillStyle = jitter(terracotta ? '#c9774a' : '#efe2c8', r, 0.04);
+          x.fillRect(i * s + 3, j * s + 3, s - 6, s - 6);
+          if (!terracotta) {
+            x.fillStyle = 'rgba(201,119,74,0.35)';
+            x.beginPath();
+            x.arc(i * s + s / 2, j * s + s / 2, s * 0.18, 0, Math.PI * 2);
+            x.fill();
+          }
+          hx.fillStyle = grey(0.62);
+          hx.fillRect(i * s + 3, j * s + 3, s - 6, s - 6);
+        }
+    },
+  },
+
   /** Forest: moss, grass blades, pebbles. */
   moss: {
     w: F, h: F, rep: FLOOR_REP, roughness: 0.95, normal: 3,
@@ -583,6 +696,103 @@ const WALLS: Record<string, SurfaceSpec> = {
         hx.fillStyle = grey(0.25);
         hx.fillRect(40 + i * 10, 20, 5, 26);
       }
+    },
+  },
+
+  /** BioPrint 24: white clinical panels, sky-blue stripe. */
+  medlab: {
+    w: 128, h: WH, rep: 1, roughness: 0.4, normal: 3, repeatV: false,
+    paint(x, hx, w, h) {
+      x.fillStyle = '#f4f8fa';
+      x.fillRect(0, 0, w, h);
+      x.fillStyle = '#c8d8de';
+      x.fillRect(0, 0, 2, h);
+      hx.fillStyle = grey(0.3);
+      hx.fillRect(0, 0, 2, h);
+      x.fillStyle = '#5fb7d8';
+      x.fillRect(0, atH(1.1), w, 10);
+      hx.fillStyle = grey(0.68);
+      hx.fillRect(0, atH(1.1), w, 10);
+      x.fillStyle = '#9fb7c0';
+      x.fillRect(0, atH(0.08), w, h);
+    },
+  },
+
+  /** DreamVision: quilted midnight-blue acoustic panels, indigo light line. */
+  dreamlab: {
+    w: 128, h: WH, rep: 1, roughness: 0.9, normal: 4, repeatV: false,
+    paint(x, hx, w, h) {
+      x.fillStyle = '#26294f';
+      x.fillRect(0, 0, w, h);
+      const ph = 64;
+      for (let y = atH(2.25); y < atH(0.1); y += ph)
+        for (const px of [0, w / 2]) {
+          const g = x.createRadialGradient(px + w / 4, y + ph / 2, 2, px + w / 4, y + ph / 2, ph * 0.7);
+          g.addColorStop(0, '#363a6e');
+          g.addColorStop(1, '#22254a');
+          x.fillStyle = g;
+          x.fillRect(px + 2, y + 2, w / 2 - 4, ph - 4);
+          const hg = hx.createRadialGradient(px + w / 4, y + ph / 2, 2, px + w / 4, y + ph / 2, ph * 0.7);
+          hg.addColorStop(0, grey(0.75));
+          hg.addColorStop(1, grey(0.4));
+          hx.fillStyle = hg;
+          hx.fillRect(px + 2, y + 2, w / 2 - 4, ph - 4);
+        }
+      x.fillStyle = '#7b7fe6';
+      x.fillRect(0, atH(1.25), w, 5);
+      x.fillStyle = '#1a1c38';
+      x.fillRect(0, atH(0.1), w, h);
+    },
+  },
+
+  /** Animalink: sage green walls over a light wood wainscot. */
+  vetlab: {
+    w: 128, h: WH, rep: 1, roughness: 0.75, normal: 3, repeatV: false,
+    paint(x, hx, w, h) {
+      x.fillStyle = '#bcd2b0';
+      x.fillRect(0, 0, w, h);
+      x.fillStyle = '#d9b48a';
+      x.fillRect(0, atH(0.95), w, h);
+      for (let i = 0; i < 4; i++) {
+        x.fillStyle = 'rgba(120,85,50,0.45)';
+        x.fillRect(i * (w / 4), atH(0.95), 2, h);
+        hx.fillStyle = grey(0.32);
+        hx.fillRect(i * (w / 4), atH(0.95), 2, h);
+      }
+      x.fillStyle = '#7fb36a';
+      x.fillRect(0, atH(0.98), w, 8);
+      hx.fillStyle = grey(0.7);
+      hx.fillRect(0, atH(0.98), w, 8);
+      x.fillStyle = '#8a6a4a';
+      x.fillRect(0, atH(0.07), w, h);
+    },
+  },
+
+  /** MemoTaste: cream metro tiles below, warm plaster above, copper rail. */
+  tastelab: {
+    w: 128, h: WH, rep: 1, roughness: 0.5, normal: 3, repeatV: false,
+    paint(x, hx, w, h, r) {
+      x.fillStyle = '#f0dcc0';
+      x.fillRect(0, 0, w, h);
+      clouds(x, w, atH(1.2), r, ['#e8cfae', '#f6e6d0'], 10, 20, 60, 0.4);
+      const tw = 32;
+      const th = 16;
+      x.fillStyle = '#cdb89a';
+      x.fillRect(0, atH(1.2), w, h);
+      hx.fillStyle = grey(0.3);
+      hx.fillRect(0, atH(1.2), w, h);
+      let row = 0;
+      for (let y = atH(1.2); y < h; y += th, row++)
+        for (let px = row % 2 ? -tw / 2 : 0; px < w; px += tw) {
+          x.fillStyle = jitter('#f8efe0', r, 0.03);
+          x.fillRect(px + 1, y + 1, tw - 2, th - 2);
+          hx.fillStyle = grey(0.66);
+          hx.fillRect(px + 1, y + 1, tw - 2, th - 2);
+        }
+      x.fillStyle = '#c27a4a';
+      x.fillRect(0, atH(1.22), w, 6);
+      x.fillStyle = '#6e4a32';
+      x.fillRect(0, atH(0.08), w, h);
     },
   },
 

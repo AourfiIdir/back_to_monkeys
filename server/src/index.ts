@@ -8,7 +8,7 @@ import {
   SERVER_PORT,
   TICK_RATE,
   CONTENT,
-  sanitizeNickname,
+  sanitizeNickname, sanitizeWaypoint,
   validateContent,
   type ClientToServerEvents,
   type ServerToClientEvents,
@@ -95,6 +95,18 @@ io.on('connection', (socket) => {
       }
     } catch (err) {
       log.error('input handling failed', { sid: socket.id, err });
+    }
+  });
+
+  socket.on('warp', (raw) => {
+    try {
+      const name = sanitizeWaypoint(raw);
+      if (!name) return log.warn('malformed warp', { sid: socket.id, sample: String(raw).slice(0, 60) });
+      const res = world.warp(socket.id, name);
+      if (res === 'unknown') log.warn('warp to unknown waypoint', { sid: socket.id, waypoint: name });
+      else if (res === 'ok') log.info('warp', { id: socket.id, waypoint: name });
+    } catch (err) {
+      log.error('warp failed', { sid: socket.id, err });
     }
   });
 

@@ -93,6 +93,8 @@ export interface RoomArea {
    * passage = door opening / short corridor between rooms
    */
   kind: 'room' | 'passage' | 'zone';
+  /** Zones only: id of the zone in shared/content/exhibits.json (Tiled property `zone`). */
+  zone?: string;
   /** Art style keys (see manifest floors / walls). */
   floor: string;
   wall: string;
@@ -156,6 +158,19 @@ export function getSpawnPoints(map: TiledMap): SpawnPoint[] {
   return spawns;
 }
 
+/** A named place visitors can be sent to (Tiled object of type "waypoint"; name = id). */
+export interface Waypoint {
+  id: string;
+  x: number;
+  y: number;
+}
+
+export function getWaypoints(map: TiledMap): Waypoint[] {
+  return objects(map, 'waypoint')
+    .filter((o) => o.name)
+    .map((o) => ({ id: o.name, x: o.x, y: o.y }));
+}
+
 export function getRooms(map: TiledMap): RoomArea[] {
   const objs = getObjectLayer(map, 'rooms')?.objects ?? [];
   return objs
@@ -164,6 +179,7 @@ export function getRooms(map: TiledMap): RoomArea[] {
       roomId: getProp(o, 'roomId', o.name),
       title: getProp(o, 'title', o.name),
       kind: o.type as RoomArea['kind'],
+      zone: getProp(o, 'zone', '') || undefined,
       floor: getProp(o, 'floor', 'terrazzo'),
       wall: getProp(o, 'wall', 'modern'),
       x: o.x,

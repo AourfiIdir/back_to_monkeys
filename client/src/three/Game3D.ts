@@ -18,7 +18,6 @@ import {
   getLights,
   getPlacedProps,
   getRooms,
-  roomContent,
   type CollisionGrid,
   type InputCommand,
   type PlayerInfo,
@@ -31,6 +30,11 @@ import {
 } from '@museum/shared';
 import { closestInteractable, interactableOf, type Interactable } from '../interactions/interactable';
 import { installMuseumHandlers } from '../interactions/museum';
+import { installExhibitHandlers } from '../interactions/exhibits';
+import { ExhibitUi } from '../exhibits/ExhibitUi';
+import { enterArea } from '../exhibits/places';
+import { Soundscape } from '../audio/soundscape';
+import { setSound, settings } from '../settings';
 import { dispatchInteract, emitFocus, type InteractionContext } from '../interactions/registry';
 import { MAP_DATA } from '../map';
 import type { Network } from '../net/Network';
@@ -131,6 +135,8 @@ export class Game3D {
   private animated: ((t: number) => void)[] = [];
   private marker: THREE.Mesh;
   private ctx: InteractionContext;
+  readonly exhibits: ExhibitUi;
+  private readonly soundscape = new Soundscape();
   focused: Item3D | null = null;
   private focusT = 0;
   private bright = false;
@@ -203,11 +209,24 @@ export class Game3D {
     this.hud.addHelpEntry('G', 'Qualité graphique (haute / légère)');
     this.hud.addHelpButton('Passer à la version 2D légère', () => switchRenderMode('2d'));
     installMuseumHandlers();
+    installExhibitHandlers();
+    this.exhibits = new ExhibitUi(this.hud, this.rooms, {
+      warp: (w) => {
+        this.net.warp(w);
+        this.snapCamera = true;
+      },
+      here: () => ({ x: this.state.x, y: this.state.y }),
+      sound: this.soundscape,
+      onOpen: () => (this.controls.enabled = false),
+    });
     this.ctx = {
       openPanel: (c) => this.openPanel(c),
       closePanel: () => this.hud.closePanel(),
       openTimeline: () => this.openModal(() => openTimeline(this.hud)),
       openIntro: () => this.openModal(() => openIntro(this.hud)),
+      openExhibit: (id, item) => this.exhibits.openExhibit(id, item),
+      openZone: (id) => this.exhibits.openZone(id),
+      openPlan: (room) => this.exhibits.openPlan(room),
       inventory: this.hud.inventory,
     };
     this.hud.onReplayIntro = () => this.ctx.openIntro();
@@ -244,6 +263,8 @@ export class Game3D {
     else if (key === 'h' || key === '?') this.hud.toggleHelp();
     else if (key === 'l') this.toggleBright();
     else if (key === 'g') this.toggleQuality();
+    else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'v') setSound(!settings.sound);
     else if (key === '+' || key === '=') this.view.zoomBy(1 / 1.15);
     else if (key === '-' || key === '_') this.view.zoomBy(1.15);
   }
@@ -406,7 +427,9 @@ export class Game3D {
     this.lights.update(this.view.focus, nowMs);
     const t = nowMs / 1000;
     this.world.update(t);
-    this.ambience.update(t, this.view.focus);
+    // reduced motion: no floating particles (the exhibits' own animations stay, slowed down)
+    this.ambience.group.visible = !settings.reducedMotion;
+    if (!settings.reducedMotion) this.ambience.update(t, this.view.focus);
     for (const fn of this.animated) fn(t);
     this.view.render();
     this.watchPerformance(deltaMs, nowMs);
@@ -440,7 +463,7 @@ export class Game3D {
     if (area === this.currentArea) return;
     this.currentArea = area;
     this.currentRoom = room.roomId;
-    this.hud.showRoom(roomContent(room.roomId)?.title ?? room.title, zone?.title);
+    enterArea(this.hud, this.soundscape, room, zone);
   }
 
   private updateMinimap(x: number, y: number, dtMs: number): void {

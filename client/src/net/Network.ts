@@ -86,6 +86,11 @@ export class Network {
     return res;
   }
 
+  /** Room plan: ask the server to move us to a named waypoint (see shared protocol `warp`). */
+  warp(waypoint: string): void {
+    if (this.socket.connected) this.socket.emit('warp', waypoint);
+  }
+
   sendInputs(cmds: InputCommand[]): void {
     if (this.socket.connected && cmds.length > 0) this.socket.emit('input', cmds);
   }

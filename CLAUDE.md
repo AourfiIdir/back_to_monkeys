@@ -64,13 +64,17 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
 - Counter registration for real: choose Discovery Tour / Mission 2046, create / list / join groups (max 4), a lobby, leave/disconnect handling, incomplete groups. New socket events in `shared/src/protocol.ts` first; server module `server/src/groups.ts`.
 - Virtual guide NPC for Discovery Tour (D4). XP and levels in the visitor store (D7).
 
-**Lot 3: rooms + exhibits.** TODO
-- Room décors in each room's own style, 11 exhibits (Claude drafts, marked "brouillon"), fading memory (light), per-room lighting/sound, captions, debate corner.
+**Lot 3: rooms + exhibits.** IN PROGRESS. The team asked for the rooms before Lot 2 (2026-12-04, 03:00): room by room, no ticketing, groups or game features without their validation.
+- **Room 1, Technology & Human Progress: DONE** (branch `feature/3d`). 4 labs around a "Galerie des inventions": BioPrint 24 (2031), DreamVision (2033), Animalink (2035), MemoTaste (2041). Each has its own floor/wall (`medlab`, `dreamlab`, `vetlab`, `tastelab`), light, Web Audio ambience and 6 exhibits (24 in all).
+- Exhibit system (shared by every room): texts in `shared/content/exhibits.json` (`zones` + `exhibits`: label of 2–4 sentences, items, steps, document, action, visual, objectives, `draft`). Map props carry `exhibit` (+ `item`) properties; `npm run content:check` cross-checks the map. Client: `exhibits/ExhibitUi.ts` (side panel, zone panel, room plan), `exhibits/discovery.ts` (discovered state, localStorage), `exhibits/events.ts` (panel → 3D model events), `exhibits/visuals.ts` (canvas animations), `exhibits/places.ts` (zone intro + ambience on entry), `audio/soundscape.ts`, `settings.ts` (sound, reduced motion). 3D models: `three/tech/*.ts` (all procedural); 2D mode shows labelled "maquette 2D" blocks.
+- Navigation: lab doors (number, name, year; E = zone panel), plan lectern, **P** = room plan with "vous êtes ici", "Y aller", back to the room entrance, back to the hall. Server event `warp(waypoint)` (map objects of type `waypoint`, validated, 1/s max).
+- Next rooms: Nature (forest → station → ocean), then Culture + garden, same system (zones + exhibits in JSON, models in `three/<room>/`).
+- Still to do in Lot 3: fading memory (light), debate corner.
 
 **Lot 4: activities.** TODO
 - One activity per room (D5), skills/badges, leaderboard on the hall screen; 2v2 duel only if time is left.
 
-**Freeze (before 07:30):** high-contrast toggle, sound on/off, `/collection` plain HTML page, chat if time, stable deploy (Render/Railway, D12).
+**Freeze (before 07:30):** high-contrast toggle, sound on/off (done: V or the speaker button, plus "reduce animations"), `/collection` plain HTML page, chat if time, stable deploy (Render/Railway, D12).
 
 ## Architecture rules
 
@@ -89,7 +93,8 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
 
 - **Branch `feature/3d` (2026-12-04, 02:00): 3D view.** Not merged into `main` yet: the user validates it first. Tested with headless Chromium (software GL, 2 players): intro, every hall interaction, all 6 rooms and zones reachable with the right titles, remote sync exact, no console errors. Software GL runs at 2–6 fps, so the automatic check switches it to light quality; real GPUs are far faster. Keys: G = graphics quality (high / light, saved), L = even lighting, wheel / + / − = zoom.
 - Last completed on `main`: **Musée 2046, Lot 1** (see the plan above). Tested with headless Chromium, 2 players on a local server: intro on first visit only, token kept across reloads, all 14 hall/room interactions, 6 room/zone titles, remote player sync, no console errors. `mapcheck`: every room and interactable reachable.
-- Next: **Lot 2** (counter registration, groups, guide, XP). Add the socket events to `shared/src/protocol.ts` first.
+- **Branch `feature/3d` (2026-12-04, 04:00): Lot 3, room 1 (Technology) built.** Tested with headless Chromium: all 24 exhibits open from their spot with the right cartel and panel, actions and steps run (printer, dream projection, animal translation, MemoTaste reconstruction), 4 lab door panels, plan lectern, P → room entrance and → hall warps, sound/animation buttons saved, 2D placeholders, no console errors. **The map changed** (Tech room rebuilt, H = 50): tell the team chat before anyone edits `museum.tmj`.
+- Next: **Nature room** (waiting for the team's validation of the Tech room), then Culture + garden. Lot 2 (counters, groups) only after the team validates.
 - The game loop uses `performance.now()` for its timestep. Phaser's smoothed `delta` caused slow motion at low FPS, so don't go back to it.
 - The server is run with `tsx` (no compile step), in dev and in prod.
 - Known notes:

@@ -1,5 +1,31 @@
 # Musée 2046 — Le futur est devenu notre histoire
 
+## ▶ Jouer maintenant
+
+**Lien public : https://ddxdo-194-199-84-87.free.pinggy.net**
+
+- Le musée tourne sur l'ordinateur de l'équipe, ouvert au public par un tunnel gratuit (Pinggy). **Lien temporaire** : il expire vers 08 h 40 (heure de Paris) le 4 décembre 2026, et change si le tunnel est relancé. Pour un serveur toujours en ligne, voir « Always online » plus bas.
+- Une page d'avertissement de Pinggy s'affiche d'abord : cliquez sur **« Enter site »**.
+- Choisissez un pseudo et entrez. Ouvrez le lien dans un deuxième onglet, ou envoyez-le à quelqu'un, pour vous voir bouger en direct.
+- Ordinateur modeste ? Ajoutez `?2d` à la fin du lien pour le mode 2D léger.
+- Une photo publiée (touche **C**, puis « Publier sur Instagram ») part vraiment sur le compte du musée **@back.to.menkeys2046**.
+
+## En français
+
+**Musée 2046** est un musée en 3D, multijoueur, qui se visite dans le navigateur. Nous sommes en 2046 : après les dérives de l'intelligence artificielle dans les années 2020, l'humanité a choisi une IA partenaire et responsable, et le musée raconte les inventions et les découvertes des années qui ont suivi. *Fiction : les inventions et découvertes après 2026 sont imaginées.*
+
+Ce que l'on peut faire aujourd'hui :
+- **Entrer sans compte** : un pseudo suffit, et la visite est retenue dans le navigateur.
+- **Visiter à plusieurs en temps réel** : chaque visiteur voit les autres bouger, avec leur pseudo.
+- **Le hall d'accueil** : une introduction en quatre tableaux, la fresque de l'humanité, une frise interactive 2006–2046, et deux guichets qui présentent la Visite découverte et Mission 2046 (inscriptions pas encore ouvertes).
+- **Technologie & Progrès humain** : quatre laboratoires (BioPrint 24, DreamVision, Animalink, MemoTaste) et 24 objets exposés, chacun avec son cartel, ses étapes et une action qui anime la maquette 3D.
+- **Nature & Grandes Découvertes** : la forêt du dodo retrouvé, la station d'observation des hybrides, l'océan des Bermudes, et quatre activités (quiz que l'on peut réessayer, dilemme éthique).
+- **Le jardin « L'héritage des vies »** : un lieu calme, quatre vies imaginées et le projet que d'autres ont repris.
+- **Photo souvenir** (touche C) : à télécharger, ou à publier sur l'Instagram du musée. Un petit agent, Guide-bot 2046, y publie aussi une œuvre par heure.
+- **Pour tout le monde** : ambiances et effets sonores (V pour couper), animations réduites, qualité graphique réglable, tout au clavier, et un mode 2D léger.
+
+En préparation : la salle Culture, l'inscription aux visites et aux missions, les classements.
+
 Nuit de l'Info 2026. A multiplayer 3D cartoon museum in the browser (with a 2D light mode for modest computers). We are in 2046: after the drawbacks of AI in the 2020s, humanity chose a responsible, partner AI, and the museum tells the inventions, discoveries and cultural revivals of the years that followed. Visitors meet in a contemporary hall (intro, interactive timeline, two counters), then explore three rooms with their own look: Technology, Nature (forest → station → ocean) and Culture, with the memory garden « L'héritage des vies ». *Fiction: the inventions shown are imaginary.*
 
 Two ways to visit are planned: **Discovery Tour** (guided, no competition) and **Mission 2046** (groups of up to 4, missions, XP, leaderboards). In this version the counters present them; registration and groups come next (the game says so on screen).

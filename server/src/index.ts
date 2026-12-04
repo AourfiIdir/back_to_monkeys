@@ -20,6 +20,7 @@ import { GameWorld } from './game';
 import { log } from './logger';
 import { createStaticHandler } from './static';
 import { VisitorStore } from './visitors';
+import { ShareService } from './share';
 
 // Optional .env (Node 22+ built-in loader; missing file is fine)
 try {
@@ -48,6 +49,7 @@ const contentErrors = validateContent();
 if (contentErrors.length > 0) log.error('content has problems (npm run content:check)', { errors: contentErrors });
 else log.info('content ok', { rooms: CONTENT.rooms.length, timeline: CONTENT.timeline.length });
 const serveStatic = createStaticHandler(CLIENT_DIST);
+const shares = new ShareService(DATA_DIR, visitors);
 
 const http = createServer((req, res) => {
   if (req.url === '/health') {
@@ -55,6 +57,7 @@ const http = createServer((req, res) => {
     res.end(JSON.stringify({ ok: true, players: world.players.size, tick: world.tick, visitors: visitors.size }));
     return;
   }
+  if (req.url?.startsWith('/api/share') && shares.handle(req, res)) return;
   serveStatic(req, res);
 });
 

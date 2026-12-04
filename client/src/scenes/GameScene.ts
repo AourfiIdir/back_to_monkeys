@@ -36,6 +36,7 @@ import type { Network } from '../net/Network';
 import { Hud, KIND_LABEL, type MinimapDot, type PanelContent } from '../ui/Hud';
 import { openIntro } from '../ui/Intro';
 import { openTimeline } from '../ui/Timeline';
+import { openShare } from '../share/ShareUi';
 import { buildWorld } from '../world/WorldBuilder';
 import { createProps, type Interactable } from '../world/PropLayer';
 import { Lighting } from '../world/Lighting';
@@ -92,6 +93,8 @@ export class GameScene extends Phaser.Scene {
     this.lighting.build(getLights(MAP_DATA));
 
     this.hud = new Hud(this.rooms, mapW, mapH);
+    this.hud.onPhoto = () => this.openPhoto();
+    this.hud.addHelpEntry('C', 'Photo souvenir (télécharger ou partager)');
     this.controls = new Controls(this);
     installMuseumHandlers();
     installExhibitHandlers();
@@ -174,6 +177,7 @@ export class GameScene extends Phaser.Scene {
     else if (key === 'h' || key === '?') this.hud.toggleHelp();
     else if (key === 'l') this.toggleLighting();
     else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'c') this.openPhoto();
     else if (key === 'v') setSound(!settings.sound);
   }
 
@@ -189,6 +193,25 @@ export class GameScene extends Phaser.Scene {
   }
 
   /** Full-screen overlays (intro, timeline): movement pauses until they close. */
+  /** Photo souvenir (2D): Phaser's snapshot of the next frame. */
+  private openPhoto(): void {
+    void openShare(this.hud, {
+      capture: () =>
+        new Promise((resolve, reject) =>
+          this.game.renderer.snapshot((img) => (img instanceof HTMLImageElement ? resolve(img) : reject(new Error('snapshot')))),
+        ),
+      place: () => {
+        const ex = this.interactions.focused?.prop.props.exhibit;
+        return {
+          room: this.currentRoom,
+          zone: areaAt(this.rooms, this.state.x, this.state.y, 'zone')?.zone,
+          exhibit: ex !== undefined ? String(ex) : undefined,
+        };
+      },
+      onOpen: () => (this.controls.enabled = false),
+    });
+  }
+
   private openModal(open: () => void): void {
     this.controls.enabled = false;
     open();

@@ -39,6 +39,8 @@ export interface MuseumContent {
   fresco: { title: string; subtitle: string; body: string; note?: string };
   /** Shown when the server runs a newer map than this page (reload needed). */
   outdated: { title: string; body: string; button: string };
+  /** Photo souvenir (screenshot + Instagram share through the server). */
+  share: ShareTexts;
   /** Shown at a counter whose registration is not open yet. */
   soon: string;
   /** Shown on the "en préparation" sign of rooms that are not furnished yet. */
@@ -156,6 +158,32 @@ export interface ExhibitContent {
  *  - dilemma: choices without a right answer, each with its consequences (protection dilemma).
  * `clues`: exhibits to examine first; their text is shown once the exhibit has been opened.
  */
+export interface ShareTexts {
+  title: string;
+  intro: string;
+  download: string;
+  publish: string;
+  publishing: string;
+  done: string;
+  /** Accepted, Instagram still processing it. */
+  donePending: string;
+  doneDraft: string;
+  doneTest: string;
+  openPost: string;
+  failed: string;
+  cooldown: string;
+  limit: string;
+  disabled: string;
+  notice: string;
+  /** Line drawn in the band under the picture. */
+  band: string;
+  /** Caption templates ({place}, {exhibit}); the SERVER writes the caption, never the visitor. */
+  captionPlace: string;
+  captionExhibit: string;
+  captionEnd: string;
+  hashtags: string;
+}
+
 export interface ActivityOption {
   text: string;
   correct?: boolean;
@@ -250,6 +278,10 @@ export function validateContent(c: Content = CONTENT): string[] {
   if (!filled(m?.fresco?.title) || !filled(m?.fresco?.body)) errors.push('museum.json : « fresco » doit avoir title et body');
   if (!filled(m?.outdated?.title) || !filled(m?.outdated?.body) || !filled(m?.outdated?.button))
     errors.push('museum.json : « outdated » doit avoir title, body et button');
+  for (const k of ['title', 'intro', 'download', 'publish', 'publishing', 'done', 'donePending', 'doneDraft', 'doneTest', 'openPost', 'failed', 'cooldown', 'limit', 'disabled', 'notice', 'band', 'captionPlace', 'captionExhibit', 'captionEnd', 'hashtags'] as const)
+    if (!filled(m?.share?.[k])) errors.push(`museum.json : « share.${k} » est vide ou manquant`);
+  if (m?.share && (!m.share.captionPlace.includes('{place}') || !m.share.captionExhibit.includes('{exhibit}')))
+    errors.push('museum.json : share.captionPlace doit contenir {place} et share.captionExhibit {exhibit}');
   for (const mode of VISIT_MODES) {
     const mi = m?.modes?.[mode];
     if (!mi || !filled(mi.title) || !filled(mi.pitch) || !Array.isArray(mi.details))

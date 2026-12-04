@@ -13,6 +13,8 @@ const SPEAKER = '<path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/>';
 const ICON_SOUND_ON = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>`;
 const ICON_SOUND_OFF = `<svg viewBox="0 0 24 24" aria-hidden="true">${SPEAKER}<path d="M16 9l5 6M21 9l-5 6"/></svg>`;
 const ICON_MOTION_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M5 12a7 7 0 0 1 7-7M19 12a7 7 0 0 1-7 7"/></svg>';
+const ICON_CAMERA =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const ICON_MOTION_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M4 4l16 16"/></svg>';
 
 export const KIND_VERB: Record<InteractKind, string> = {
@@ -184,8 +186,10 @@ export class Hud {
     );
     // comfort: sound and animations (also in the help box), always reachable with the mouse
     const quick = el(`<div class="hud-quick">
+      <button type="button" class="hud-photo" aria-label="Photo souvenir (C)" title="Photo souvenir (C)">${ICON_CAMERA}</button>
       <button type="button" class="hud-sound"></button>
       <button type="button" class="hud-motion"></button></div>`);
+    quick.querySelector('.hud-photo')!.addEventListener('click', () => this.onPhoto?.());
     const soundBtn = quick.querySelector('.hud-sound') as HTMLButtonElement;
     const motionBtn = quick.querySelector('.hud-motion') as HTMLButtonElement;
     const sync = () => {
@@ -288,6 +292,9 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ prompt
+  /** Photo souvenir (camera button / C): set by the view. */
+  onPhoto?: () => void;
+
   setPrompt(item: Interactable | null): void {
     this.setCartel(item);
     if (!item) {

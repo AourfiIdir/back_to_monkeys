@@ -42,6 +42,7 @@ import { switchRenderMode } from '../renderMode';
 import { Hud, KIND_LABEL, type MinimapDot, type PanelContent } from '../ui/Hud';
 import { openIntro } from '../ui/Intro';
 import { openTimeline } from '../ui/Timeline';
+import { openShare } from '../share/ShareUi';
 import { Keyboard, isTyping } from './keyboard';
 import { Ambience, buildGroundCover } from './ambience';
 import { LightRig } from './lights';
@@ -208,6 +209,8 @@ export class Game3D {
     this.hud = new Hud(this.rooms, mapW, mapH);
     this.hud.addHelpEntry('Molette · + −', 'Zoom');
     this.hud.addHelpEntry('G', 'Qualité graphique (haute / légère)');
+    this.hud.addHelpEntry('C', 'Photo souvenir (télécharger ou partager)');
+    this.hud.onPhoto = () => this.openPhoto();
     this.hud.addHelpButton('Passer à la version 2D légère', () => switchRenderMode('2d'));
     installMuseumHandlers();
     installExhibitHandlers();
@@ -265,6 +268,7 @@ export class Game3D {
     else if (key === 'l') this.toggleBright();
     else if (key === 'g') this.toggleQuality();
     else if (key === 'p') this.exhibits.openPlan();
+    else if (key === 'c') this.openPhoto();
     else if (key === 'v') setSound(!settings.sound);
     else if (key === '+' || key === '=') this.view.zoomBy(1 / 1.15);
     else if (key === '-' || key === '_') this.view.zoomBy(1.15);
@@ -282,6 +286,27 @@ export class Game3D {
   }
 
   /** Full-screen overlays (intro, timeline): movement pauses until they close. */
+  /** Photo souvenir: render one frame and copy the canvas right away (no preserveDrawingBuffer). */
+  private openPhoto(): void {
+    void openShare(this.hud, {
+      capture: async () => {
+        this.view.render();
+        const src = this.view.renderer.domElement;
+        const c = document.createElement('canvas');
+        c.width = src.width;
+        c.height = src.height;
+        c.getContext('2d')!.drawImage(src, 0, 0);
+        return c;
+      },
+      place: () => ({
+        room: this.currentRoom,
+        zone: areaAt(this.rooms, this.state.x, this.state.y, 'zone')?.zone,
+        exhibit: this.focused?.model.prop.props.exhibit !== undefined ? String(this.focused.model.prop.props.exhibit) : undefined,
+      }),
+      onOpen: () => (this.controls.enabled = false),
+    });
+  }
+
   private openModal(open: () => void): void {
     this.controls.enabled = false;
     open();

@@ -118,6 +118,25 @@ npm run gen:assets   # regenerate missing placeholder art / map (never overwrite
 
 Config: copy `.env.example` to `.env` (server-side only). Server logs: one line per event, with an ISO timestamp and JSON context.
 
+## Photo souvenir and Instagram (Zernio)
+
+The camera button (top right) or **C** takes a 1600×1000 photo of the view (the HUD and nicknames are not in it) with the museum's band. The visitor can **download** it, or **publish** it on the museum's Instagram account through the game server.
+
+- Setup in `.env` (never commit it, never put the key in the client): `ZERNIO_API_KEY`, `ZERNIO_INSTAGRAM_USERNAME` and/or `ZERNIO_INSTAGRAM_ACCOUNT_ID`. Without a key, the button only offers the download, and the panel says so.
+- The server writes the caption itself from the exhibit's texts (`museum.json` → `share`): a visitor cannot post their own text.
+- Limits: a known visitor token, a real 1600×1000 JPEG, one post per visitor every `SHARE_COOLDOWN_S` (120 s), 20 s between any two posts, at most `SHARE_DAILY_CAP` (30) per 24 h. Every attempt is logged and kept in `server/data/shares.json`.
+- `SHARE_MODE=draft`: posts are saved as Zernio drafts for the team to check and publish. `SHARE_DRY_RUN=1`: uploads the image, publishes nothing. `SHARE_DISABLED=1`: download only.
+
+**Social agent** (a visitor bot that posts the museum's exhibits one by one): it joins like a visitor in headless Chromium, goes to the next exhibit, takes the photo with the same button and presses Publish, so the same server checks and limits apply.
+
+```bash
+npx playwright install chromium            # once
+npm run social-agent -- --dry              # take the photo only (server/data/social-agent/)
+npm run social-agent                       # one photo of the next exhibit, published
+npm run social-agent -- --every 60         # one every 60 minutes (min 10)
+npm run social-agent -- --exhibit nat-dodo # a chosen exhibit
+```
+
 ## Controls
 
 | Action | Keys |
@@ -134,6 +153,7 @@ Config: copy `.env.example` to `.env` (server-side only). Server logs: one line 
 | Room plan (where am I, go to a lab, back to the entrance / hall) | P |
 | Sound on/off · fewer animations | V · buttons at the top right |
 | Exhibit panel | ← → steps or items, Esc to close |
+| Photo souvenir (download or publish on Instagram) | C, or the camera button |
 
 ## Milestones
 

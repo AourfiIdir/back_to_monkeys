@@ -11,6 +11,8 @@ export default defineConfig({
       // game server (Socket.IO, incl. websockets) runs on :3000 in dev
       '/socket.io': { target: SERVER, ws: true },
       '/health': SERVER,
+      // photo souvenir (Instagram sharing through the server)
+      '/api': SERVER,
     },
   },
   build: {

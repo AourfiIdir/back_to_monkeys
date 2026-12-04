@@ -15,9 +15,11 @@
     "typecheck": "tsc --noEmit -p shared && tsc --noEmit -p server && tsc --noEmit -p client",
     "content:check": "npm run content:check -w shared",
     "gen:assets": "node tools/generate-assets.mjs",
-    "gen:assets:force": "node tools/generate-assets.mjs --force"
+    "gen:assets:force": "node tools/generate-assets.mjs --force",
+    "social-agent": "tsx tools/social-agent.ts"
   },
   "devDependencies": {
-    "concurrently": "^10.1.0"
+    "concurrently": "^10.1.0",
+    "playwright": "^1.65.2"
   }
 }

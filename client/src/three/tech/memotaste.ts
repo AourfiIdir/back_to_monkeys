@@ -11,7 +11,9 @@ import { VISUALS } from '../../exhibits/visuals';
 import { SANS, SERIF, canvasTexture, fit, wrapLines } from '../props';
 import { makeCanvas } from '../textures';
 import {
+  approach,
   box,
+  clock,
   cyl,
   glowMat,
   idle,
@@ -471,10 +473,12 @@ export function dishTable(p: PlacedProp): THREE.Object3D {
     if (e.type === 'close') sel = '';
   });
   const lift = [0, 0, 0];
+  const tick = clock();
   g.userData.animate = (t: number) => {
+    const dt = tick(t);
     items.slice(0, 3).forEach((it, i) => {
       const target = it.id === sel ? 1 : 0;
-      lift[i] += (target - lift[i]) * 0.08;
+      lift[i] = approach(lift[i], target, 5, dt);
       cloches[i].position.y = top + 0.006 + lift[i] * 0.42;
       cloches[i].rotation.z = lift[i] * 0.25;
     });

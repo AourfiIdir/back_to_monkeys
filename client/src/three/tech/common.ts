@@ -91,6 +91,21 @@ export function idle(t: number): number {
   return settings.reducedMotion ? t * 0.2 : t;
 }
 
+/** Frame-rate independent easing toward a target (`rate` per second). */
+export function approach(cur: number, target: number, rate: number, dt: number): number {
+  return cur + (target - cur) * (1 - Math.exp(-rate * dt));
+}
+
+/** A clock for animate(t): each call returns the seconds since the previous one (capped). */
+export function clock(): (t: number) => number {
+  let last = -1;
+  return (t) => {
+    const dt = last < 0 ? 0 : Math.min(0.5, Math.max(0, t - last));
+    last = t;
+    return dt;
+  };
+}
+
 /** Subscribes the model to its exhibit's events (panel actions, item picks, steps). */
 export function listen(p: PlacedProp, fn: (e: ExhibitEvent) => void): void {
   const id = String(p.props.exhibit ?? '');
@@ -229,6 +244,7 @@ export function bubble(): { sprite: THREE.Sprite; say: (text: string, seconds?: 
   sprite.renderOrder = 10;
   let until = 0;
   let now = 0;
+  const tick = clock();
   return {
     sprite,
     say(text, seconds = 6) {
@@ -259,7 +275,7 @@ export function bubble(): { sprite: THREE.Sprite; say: (text: string, seconds?: 
     update(t) {
       now = t;
       const target = t < until ? 1 : 0;
-      mat.opacity += (target - mat.opacity) * 0.12;
+      mat.opacity = approach(mat.opacity, target, 7.5, tick(t));
       sprite.visible = mat.opacity > 0.01;
     },
   };

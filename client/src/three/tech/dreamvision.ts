@@ -10,8 +10,10 @@ import { paintDream, VISUALS } from '../../exhibits/visuals';
 import { SANS, SERIF, fit, wrapLines } from '../props';
 import { makeCanvas, radialTexture } from '../textures';
 import {
+  approach,
   bench,
   box,
+  clock,
   cyl,
   glowMat,
   idle,
@@ -108,13 +110,15 @@ export function dreamBed(p: PlacedProp): THREE.Object3D {
     }
   });
   let last = -1;
+  const tick = clock();
   g.userData.animate = (t: number) => {
     projection.now = t;
+    const dt = tick(t);
     const ti = idle(t);
     const on = t < projection.until;
     helmet.sensors.emissiveIntensity = on ? 2 + Math.sin(t * 6) * 0.8 : 0.8 + Math.sin(ti * 1.3) * 0.4;
     body.position.y = Math.sin(ti * 0.9) * 0.008; // breathing
-    dreamMat.opacity += ((on ? 0.92 : 0) - dreamMat.opacity) * 0.04;
+    dreamMat.opacity = approach(dreamMat.opacity, on ? 0.92 : 0, 2.4, dt);
     dream.visible = dreamMat.opacity > 0.01;
     dream.position.y = 2.25 + Math.sin(ti * 0.7) * 0.05;
     if (dream.visible && t - last > 0.08) {
@@ -293,13 +297,15 @@ export function brainModel(p: PlacedProp): THREE.Object3D {
     if (e.type === 'select' && e.item) selected = e.item;
     if (e.type === 'close') selected = '';
   });
+  const tick = clock();
   g.userData.animate = (t: number) => {
     const ti = idle(t);
+    const dt = tick(t);
     brain.rotation.y = -0.6 + Math.sin(ti * 0.3) * 0.5;
     for (const [id, mat] of Object.entries(regionMats)) {
       const on = id === selected;
       const target = on ? 0.85 : selected ? 0 : 0.25 + 0.15 * Math.sin(ti * 1.5 + id.length);
-      mat.opacity += (target - mat.opacity) * 0.1;
+      mat.opacity = approach(mat.opacity, target, 6, dt);
       mat.emissiveIntensity = on ? 2.6 + Math.sin(t * 5) * 0.6 : 1.2;
     }
   };

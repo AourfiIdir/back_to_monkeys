@@ -103,6 +103,7 @@ Movement with arrows, WASD or ZQSD in 4 facings (diagonal movement allowed), wal
   - SVG art: an attribute must never appear twice in one element (invalid XML: the browser draws the image only up to the error). The `label()` helper in `props-2046.mjs` handles font overrides.
   - The old classic props (columns, paintings, sarcophagus…) are still generated and loaded, for reuse in room décors.
   - Phaser keyboard capture (`controls.ts`, 2D) calls preventDefault on movement letters: a future chat input must disable it while typing. The 3D `three/keyboard.ts` already ignores keys typed in text fields.
+  - 3D model animations must be time-based, never "x += (target - x) * 0.1" per frame (software GL runs at 2–6 fps): use `approach()` / `clock()` from `three/tech/common.ts`. Materials a model animates itself (glow, clipping planes) need `userData.keep = true`, or the focus highlight clones and freezes them.
   - 3D: point lights come from a fixed pool given to the lamps nearest the camera (changing the light count recompiles shaders). The map's `light` objects keep working as-is.
 
 ## Useful commands

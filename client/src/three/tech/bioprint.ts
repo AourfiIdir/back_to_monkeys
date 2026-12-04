@@ -196,10 +196,14 @@ export function printer(p: PlacedProp): THREE.Object3D {
     if (e.type === 'close') cycle.step = -1;
   });
 
+  let last = 0;
   g.userData.animate = (t: number) => {
+    const dt = Math.min(0.5, Math.max(0, t - last));
+    last = t;
     const s = cycle.step;
     progress.target = s < 0 ? 1 : [0.06, 0.7, 0.86, 1][s] ?? 1;
-    progress.p += (progress.target - progress.p) * 0.012;
+    // time-based (not per frame): a step lasts ~3.6 s whatever the frame rate
+    progress.p += (progress.target - progress.p) * (1 - Math.exp(-dt * 1.1));
     if (Math.abs(progress.target - progress.p) < 0.002) progress.p = progress.target;
     // layer-by-layer: the clipping plane rises with the progress of the tissues
     const tissue = s < 0 ? 1 : Math.min(1, Math.max(0, (progress.p - 0.06) / 0.64));

@@ -2,9 +2,9 @@
 
 ## ▶ Jouer maintenant
 
-**Lien public : https://yeklt-88-164-91-203.free.pinggy.net**
+**Lien public : https://neadd-88-164-91-203.free.pinggy.net**
 
-- Le musée tourne sur l'ordinateur de l'équipe, ouvert au public par un tunnel gratuit (Pinggy). **Lien temporaire** : il expire vers 20 h 49 (heure de Paris) le 4 décembre 2026, et change si le tunnel est relancé. Pour un serveur toujours en ligne, voir « Always online » plus bas.
+- Le musée tourne sur l'ordinateur de l'équipe, ouvert au public par un tunnel gratuit (Pinggy). **Lien temporaire** : il expire vers 21 h 48 (heure de Paris) le 4 décembre 2026, et change si le tunnel est relancé. Pour un serveur toujours en ligne, voir « Always online » plus bas.
 - Une page d'avertissement de Pinggy s'affiche d'abord : cliquez sur **« Enter site »**.
 - Choisissez un pseudo et entrez. Ouvrez le lien dans un deuxième onglet, ou envoyez-le à quelqu'un, pour vous voir bouger en direct.
 - Ordinateur modeste ? Ajoutez `?2d` à la fin du lien pour le mode 2D léger.

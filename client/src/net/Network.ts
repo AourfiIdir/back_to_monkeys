@@ -1,4 +1,6 @@
 import { io, type Socket } from 'socket.io-client';
+import { CONTENT, mapFingerprint } from '@museum/shared';
+import { MAP_DATA } from '../map';
 import type {
   ClientToServerEvents,
   InputCommand,
@@ -11,6 +13,9 @@ import type {
 
 /** localStorage key of the anonymous visitor token (issued by the server). */
 const TOKEN_KEY = 'musee.visitor';
+
+/** This page's map version (same fingerprint as the server's). */
+const LOCAL_MAP_VERSION = mapFingerprint(MAP_DATA);
 
 export type GameSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
@@ -78,6 +83,11 @@ export class Network {
       .emitWithAck('join', { nickname: this.nickname, token: readToken() })
       .catch((): JoinResult => ({ ok: false, error: 'Pas de réponse du serveur.' }));
     if (res.ok) {
+      const remote = res.welcome.mapVersion;
+      if (remote && remote !== LOCAL_MAP_VERSION) {
+        console.warn('[net] the server runs another map version', { server: remote, page: LOCAL_MAP_VERSION });
+        showOutdated();
+      }
       this.visitor = res.welcome.visitor ?? null; // (older servers send no visitor)
       if (this.visitor) writeToken(this.visitor.token);
       this.players.clear();
@@ -110,4 +120,29 @@ function writeToken(token: string): void {
   } catch {
     /* storage blocked */
   }
+}
+
+/**
+ * The server was updated while this page was open (or the page is cached): its walls and
+ * objects no longer match. A banner asks for a reload (texts in museum.json).
+ */
+function showOutdated(): void {
+  if (document.querySelector('.outdated')) return;
+  const t = CONTENT.museum.outdated;
+  const box = document.createElement('div');
+  box.className = 'outdated';
+  box.setAttribute('role', 'alertdialog');
+  box.setAttribute('aria-labelledby', 'outdated-title');
+  const title = document.createElement('strong');
+  title.id = 'outdated-title';
+  title.textContent = t.title;
+  const body = document.createElement('p');
+  body.textContent = t.body;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = t.button;
+  btn.addEventListener('click', () => location.reload());
+  box.append(title, body, btn);
+  document.body.append(box);
+  btn.focus();
 }

@@ -1382,3 +1382,40 @@ html.reduce-motion .ex-step-bar span {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* the server runs a newer map than this page: ask for a reload */
+.outdated {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(520px, 92vw);
+  padding: 16px 20px;
+  border-radius: 6px;
+  background: rgba(247, 243, 234, 0.98);
+  color: var(--ink);
+  border-top: 6px solid var(--burgundy);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.outdated strong {
+  font-size: 20px;
+  color: var(--midnight);
+}
+
+.outdated p {
+  margin: 8px 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.outdated button {
+  font: 16px var(--serif);
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--midnight);
+  background: var(--midnight);
+  color: var(--marble);
+  cursor: pointer;
+}

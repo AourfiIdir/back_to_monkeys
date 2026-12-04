@@ -34,6 +34,10 @@ export interface MuseumContent {
   info: { title: string; body: string };
   modes: Record<VisitMode, ModeInfo>;
   leaderboard: { title: string; body: string; note?: string };
+  /** The fresco of humanity on the hall's north wall. */
+  fresco: { title: string; subtitle: string; body: string; note?: string };
+  /** Shown when the server runs a newer map than this page (reload needed). */
+  outdated: { title: string; body: string; button: string };
   /** Shown at a counter whose registration is not open yet. */
   soon: string;
   /** Shown on the "en préparation" sign of rooms that are not furnished yet. */
@@ -189,6 +193,9 @@ export function validateContent(c: Content = CONTENT): string[] {
         if (!filled(s?.[k])) errors.push(`museum.json : intro[${i}].${k} est vide`);
     });
   if (!filled(m?.info?.title) || !filled(m?.info?.body)) errors.push('museum.json : « info » doit avoir title et body');
+  if (!filled(m?.fresco?.title) || !filled(m?.fresco?.body)) errors.push('museum.json : « fresco » doit avoir title et body');
+  if (!filled(m?.outdated?.title) || !filled(m?.outdated?.body) || !filled(m?.outdated?.button))
+    errors.push('museum.json : « outdated » doit avoir title, body et button');
   for (const mode of VISIT_MODES) {
     const mi = m?.modes?.[mode];
     if (!mi || !filled(mi.title) || !filled(mi.pitch) || !Array.isArray(mi.details))

@@ -102,10 +102,13 @@ export function buildMap() {
     objects.push({ id: nextId++, name: `spawn-${nextId}`, type: 'spawn', x, y, width: 0, height: 0, point: true, rotation: 0, visible: true });
 
   // ------------------------------------------------------------ hall d'accueil (x 800..1440, y 768..1408)
-  // north wall: the timeline, the portal to Nature, the leaderboard screen
-  prop('timeline_wall', 928, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // north wall, read left to right: the fresco of humanity (up to 2006), the portal to
+  // Nature, the timeline of the future (2006 -> 2046)
+  prop('hall_fresco', 920, 756, { id: 'hall-fresco', title: "La grande fresque de l'humanité" });
   prop('portal_nature', 1120, 768);
-  prop('leaderboard_screen', 1312, 756, { id: 'hall-leaderboard', title: 'Classements' });
+  prop('timeline_wall', 1322, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // Mission 2046 leaderboard: a free-standing screen next to the Mission counter
+  prop('leaderboard_kiosk', 1336, 1076, { id: 'hall-leaderboard', title: 'Classements' });
   // signposts next to each airlock (property `room` = room id in shared/content/rooms.json)
   prop('totem_nature', 1222, 832, { id: 'totem-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
   prop('totem_tech', 846, 1072, { id: 'totem-tech', room: 'tech', title: 'Technologie & Progrès humain' });
@@ -120,15 +123,15 @@ export function buildMap() {
   prop('slogan_floor', 1120, 1402);
   prop('bench_modern', 1334, 1262);
   prop('bench_modern', 930, 900);
-  prop('bench_modern', 1334, 1070);
-  for (const [x, y] of [[836, 812], [1404, 812], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
+  // (not against the north wall: they would hide the fresco and the timeline)
+  for (const [x, y] of [[836, 960], [1404, 1190], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
   for (const x of [1040, 1090, 1150, 1200]) {
     spawn(x, 1310);
     spawn(x, 1356);
   }
   light(1120, 1080, 320, 1, '#fff6e6');
-  light(928, 800, 150, 0.8, '#fff1d6');
-  light(1312, 800, 120, 0.7, '#fff1d6');
+  light(920, 820, 170, 0.85, '#fff1d6');
+  light(1322, 800, 150, 0.8, '#fff1d6');
   light(1000, 1160, 120, 0.7, '#e6fff4');
   light(1240, 1160, 120, 0.7, '#ffe6ec');
   light(906, 1300, 130, 0.7, '#fff6e6');

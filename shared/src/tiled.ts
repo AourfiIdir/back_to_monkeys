@@ -253,6 +253,30 @@ export function propCollider(p: PlacedProp): Rect | null {
   return { x: p.x - fp[0] / 2, y: p.y - fp[1], w: fp[0], h: fp[1] };
 }
 
+/**
+ * Short fingerprint of what movement depends on (size + walls + placed objects). The
+ * server sends it on join: a page built from another map version must be reloaded, or
+ * its predicted walls disagree with the server's (the player gets pushed back).
+ */
+export function mapFingerprint(map: TiledMap): string {
+  let h = 0x811c9dc5;
+  const add = (n: number) => {
+    h ^= n & 0xffff;
+    h = Math.imul(h, 0x01000193);
+    h ^= n >>> 16;
+    h = Math.imul(h, 0x01000193);
+  };
+  add(map.width);
+  add(map.height);
+  for (const v of getTileLayer(map, 'collision')?.data ?? []) add(v);
+  for (const p of getPlacedProps(map)) {
+    add(Math.round(p.x));
+    add(Math.round(p.y));
+    for (let i = 0; i < p.prop.length; i++) add(p.prop.charCodeAt(i));
+  }
+  return (h >>> 0).toString(36);
+}
+
 export function buildCollisionGrid(map: TiledMap): CollisionGrid {
   const layer = getTileLayer(map, 'collision');
   if (!layer) throw new Error('Map has no "collision" tile layer');

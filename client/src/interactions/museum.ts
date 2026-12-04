@@ -42,6 +42,18 @@ export function installMuseumHandlers(): void {
     return true;
   });
 
+  // The fresco of humanity (north wall): the long road up to 2006, then the timeline
+  onInteract('hall-fresco', (_item, ctx) => {
+    ctx.openPanel({
+      title: m.fresco.title,
+      subtitle: m.fresco.subtitle,
+      body: m.fresco.body,
+      note: m.fresco.note,
+      actions: [{ label: 'Voir la frise 2006 → 2046', onClick: () => ctx.openTimeline() }],
+    });
+    return true;
+  });
+
   onInteract('hall-leaderboard', (_item, ctx) => {
     ctx.openPanel({ title: m.leaderboard.title, subtitle: 'Écran du hall', body: m.leaderboard.body, note: m.leaderboard.note });
     return true;

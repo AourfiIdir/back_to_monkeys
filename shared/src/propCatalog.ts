@@ -76,6 +76,9 @@ export const PROP_CATALOG: Record<string, PropDef> = {
   info_desk: { layer: 'object', footprint: [104, 24], interact: 'info', interactOffset: [0, 20], interactRadius: 62 },
   timeline_wall: { layer: 'wall', interact: 'timeline', interactOffset: [0, 40], interactRadius: 96, depthOffset: 12 },
   leaderboard_screen: { layer: 'wall', interact: 'screen', interactOffset: [0, 40], interactRadius: 60, depthOffset: 12 },
+  leaderboard_kiosk: { layer: 'object', footprint: [72, 14], interact: 'screen', interactOffset: [0, 20], interactRadius: 56 },
+  /** The big fresco of humanity (image provided by the team), on the hall's north wall. */
+  hall_fresco: { layer: 'wall', interact: 'painting', interactOffset: [0, 40], interactRadius: 110, depthOffset: 12 },
   hall_sculpture: { layer: 'object', footprint: [58, 24], interact: 'statue', interactRadius: 66 },
   slogan_floor: { layer: 'decal' },
   meeting_point: { layer: 'decal' },

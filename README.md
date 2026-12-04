@@ -10,6 +10,12 @@
 - Ordinateur modeste ? Ajoutez `?2d` à la fin du lien pour le mode 2D léger.
 - Une photo publiée (touche **C**, puis « Publier sur Instagram ») part vraiment sur le compte du musée **@back.to.menkeys2046**.
 
+## 🎬 Vidéo de présentation
+
+[![Vidéo de présentation du Musée 2046 : cliquez pour la lire](media/apercu-video.jpg)](media/musee2046-presentation.mp4)
+
+*3 min 20 s, 9 Mo : une visite de toutes les fonctionnalités, enregistrée en direct dans le jeu, avec des sous-titres en français et le son du jeu. Cliquez sur l'image, puis sur « View raw » pour la lire ou la télécharger : [media/musee2046-presentation.mp4](media/musee2046-presentation.mp4).*
+
 ## En français
 
 **Musée 2046** est un musée en 3D, multijoueur, qui se visite dans le navigateur. Nous sommes en 2046 : après les dérives de l'intelligence artificielle dans les années 2020, l'humanité a choisi une IA partenaire et responsable, et le musée raconte les inventions et les découvertes des années qui ont suivi. *Fiction : les inventions et découvertes après 2026 sont imaginées.*

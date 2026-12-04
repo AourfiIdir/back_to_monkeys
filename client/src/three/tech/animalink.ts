@@ -40,7 +40,7 @@ export function implantCase(p: PlacedProp): THREE.Object3D {
   );
   shell.rotation.z = Math.PI / 2;
   implant.add(shell);
-  const core = glowMat(0x5ff0c8, 1.4, 0x0d3a30);
+  const core = glowMat(0x5ff0c8, 0.8, 0x0d3a30);
   const coreMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.24, 6, 16), core);
   coreMesh.rotation.z = Math.PI / 2;
   implant.add(coreMesh);
@@ -62,7 +62,7 @@ export function implantCase(p: PlacedProp): THREE.Object3D {
     const ti = idle(t);
     implant.rotation.y = ti * 0.5;
     implant.rotation.x = Math.sin(ti * 0.7) * 0.25;
-    core.emissiveIntensity = 1.1 + Math.sin(ti * 2.4) * 0.5;
+    core.emissiveIntensity = 0.7 + Math.sin(ti * 2.4) * 0.25;
   };
   return g;
 }

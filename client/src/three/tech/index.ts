@@ -10,7 +10,7 @@ import { archiveCabinet, cellBench, controlScreen, limitsPanel, organCase, print
 import { brainModel, dreamBed, dreamLibrary, dreamSafe, recordingStation, researchDesk } from './dreamvision';
 import { animalCharter, archiveKiosk, catPlatform, dogMat, implantCase, translationStation, vetDesk } from './animalink';
 import { dishTable, flavourLibrary, memoMachine, notebookTable, sensoryHelmet, tasteKiosk } from './memotaste';
-import { ZONE_ACCENT, box, glowMat, lab } from './common';
+import { ZONE_ACCENT, approach, box, clock, glowMat, lab, viewer } from './common';
 
 const ZONE_NUMBER: Record<string, number> = { bioprint: 1, dreamvision: 2, animalink: 3, memotaste: 4 };
 
@@ -50,10 +50,29 @@ function labPortal(p: PlacedProp): THREE.Object3D {
     x.textAlign = 'right';
     x.fillText(String(z?.year ?? ''), w - 24, 80);
   });
-  g.add(box(3.3, 0.42, 0.24, m.labWhite, 0, postH, zc, 0.03));
-  const face = panel(3.12, 0.36, tex, 0.35);
+  // The lintel sign fades out while the visitor stands in the doorway or just inside the lab,
+  // where the elevated camera would see it in front of them.
+  const lintelMat = m.labWhite.clone();
+  lintelMat.transparent = true;
+  lintelMat.userData.keep = true;
+  g.add(box(3.3, 0.42, 0.24, lintelMat, 0, postH, zc, 0.03));
+  const face = panel(3.12, 0.36, tex, 0.35, { transparent: true });
+  (face.material as THREE.Material).userData.keep = true;
   face.position.set(0, postH + 0.21, zc + 0.125);
   g.add(face);
+  const px = p.x / 32;
+  const pz = p.y / 32 + zc;
+  const tick = clock();
+  let alpha = 1;
+  g.userData.animate = (t: number) => {
+    const dx = Math.abs(viewer.x - px);
+    const dz = pz - viewer.z; // > 0: the visitor is north of the sign (inside the lab)
+    const hidden = dx < 2.2 && dz > -0.6 && dz < 3.2;
+    alpha = approach(alpha, hidden ? 0.22 : 1, 8, tick(t));
+    lintelMat.opacity = alpha;
+    (face.material as THREE.Material).opacity = alpha;
+    lintelMat.depthWrite = (face.material as THREE.Material).depthWrite = alpha > 0.98;
+  };
   return g;
 }
 
@@ -67,8 +86,8 @@ function glassPartition(p: PlacedProp): THREE.Object3D {
   pane.position.set(0, 0.3 + 0.65, zc);
   pane.castShadow = false;
   g.add(pane);
-  g.add(box(n, 0.04, 0.08, m.steel, 0, 1.6, zc));
-  for (let i = 0; i <= n; i++) g.add(box(0.05, 1.3, 0.07, m.steel, -n / 2 + i, 0.3, zc));
+  g.add(box(n, 0.04, 0.08, m.labGrey, 0, 1.6, zc));
+  for (let i = 0; i <= n; i++) g.add(box(0.05, 1.3, 0.07, m.labGrey, -n / 2 + i, 0.3, zc));
   return g;
 }
 

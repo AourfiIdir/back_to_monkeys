@@ -32,6 +32,14 @@
       "subtitle": "La mémoire des saveurs",
       "year": "2041",
       "intro": "Certains souvenirs ne se racontent pas : ils se goûtent. MemoTaste permet de retrouver les saveurs que le temps avait emportées."
+    },
+    {
+      "id": "heritage",
+      "room": "garden",
+      "title": "L'héritage des vies",
+      "subtitle": "Jardin de mémoire",
+      "year": "2044",
+      "intro": "Un lieu calme, au bord de l'eau. Chaque stèle raconte une vie et le projet qu'elle a laissé inachevé, puis ceux qui l'ont repris. Ici, on ne pleure pas une fin : on suit un relais."
     }
   ],
   "exhibits": [
@@ -537,6 +545,214 @@
         { "title": "4. Reconstruction du plat", "text": "Un cuisinier prépare la recette la plus probable. La personne goûte, corrige, et l'on recommence jusqu'au « c'est ça ! »." }
       ],
       "objectives": ["Expliquer le rôle de l'humain dans la reconstruction."],
+      "draft": true
+    },
+    {
+      "id": "garden-message",
+      "zone": "heritage",
+      "name": "La pierre du message",
+      "label": "« Une vie peut s'achever, sans que les idées, les rêves et les projets qu'elle a portés disparaissent avec elle. » Cette phrase accueille chaque visiteur du jardin.",
+      "details": [
+        "Les premiers écrans commémoratifs apparaissent en 2044. Ils ne remplacent pas les tombes : ils racontent ce qu'une personne a voulu construire, et invitent les vivants à poursuivre.",
+        "Chaque stèle du jardin présente une vie, son projet inachevé, puis les personnes qui l'ont repris. Les quatre vies présentées ici sont fictives."
+      ],
+      "objectives": [
+        "Comprendre le message central du jardin."
+      ],
+      "draft": true
+    },
+    {
+      "id": "garden-ines",
+      "zone": "heritage",
+      "name": "Inès Belkacem · 1979 – 2038",
+      "label": "Hydrologue, Inès installait des filets qui capturent l'eau de la brume pour les villages de montagne. À sa mort, seuls trois villages étaient équipés. Ses élèves ont repris ses carnets.",
+      "image": {
+        "src": "assets/garden/portrait-ines.svg",
+        "alt": "Portrait illustré d'une femme aux cheveux bouclés et au foulard ocre. Derrière elle, des filets tendus entre deux poteaux recueillent la brume au-dessus des montagnes.",
+        "caption": "Illustration originale · personnage fictif de l'univers du Musée 2046"
+      },
+      "stepsLabel": "Le relais : les filets à brume",
+      "steps": [
+        {
+          "title": "Le projet · 2029",
+          "text": "Dans les montagnes de l'Aurès, la brume passe chaque matin sans laisser une goutte. Inès imagine des filets fins qui la retiennent : chaque mètre carré recueille plusieurs litres d'eau par jour."
+        },
+        {
+          "title": "Ce qui restait à faire · 2038",
+          "text": "Trois villages sont équipés. Il manque un filet qui résiste aux tempêtes, et une façon de le fabriquer sur place. Ses carnets s'arrêtent sur un croquis inachevé."
+        },
+        {
+          "title": "Ceux qui l'ont repris · 2039",
+          "text": "Ses anciens élèves fondent une coopérative. Avec les habitants, ils terminent le croquis : un filet tissé en fibres locales, réparable par tous."
+        },
+        {
+          "title": "En 2046",
+          "text": "Cent vingt villages de montagne boivent l'eau de la brume. Chaque nouveau filet porte une petite étiquette : « Inès, filet n° … »."
+        }
+      ],
+      "document": {
+        "title": "Une vie",
+        "meta": "Inès Belkacem · 1979 – 2038 · personnage fictif · récit transmis avec l'accord de ses proches",
+        "paragraphs": [
+          "Inès grandit dans un village où l'on marchait une heure pour chercher l'eau. Devenue hydrologue, elle refuse les grands barrages qu'on lui propose de dessiner et passe ses étés à mesurer la brume.",
+          "Elle écrivait tout dans des carnets à couverture orange, avec des schémas et des listes de questions. Le dernier se termine par : « À finir avec les gens d'ici. »"
+        ],
+        "signature": "Carnet n° 14, dernière page"
+      },
+      "objectives": [
+        "Découvrir comment un projet inachevé a été repris par d'autres."
+      ],
+      "draft": true
+    },
+    {
+      "id": "garden-samuel",
+      "zone": "heritage",
+      "name": "Samuel Okoro · 1990 – 2040",
+      "label": "Concepteur de jeux vidéo, Samuel voulait que chaque communauté puisse mettre sa propre langue dans un jeu, sans savoir programmer. Son outil n'était qu'à moitié construit. Des milliers de joueurs l'ont terminé ensemble.",
+      "image": {
+        "src": "assets/garden/portrait-samuel.svg",
+        "alt": "Portrait illustré d'un homme souriant, à lunettes rondes et pull vert. Autour de lui, des bulles de dialogue contiennent des lettres de plusieurs alphabets.",
+        "caption": "Illustration originale · personnage fictif de l'univers du Musée 2046"
+      },
+      "stepsLabel": "Le relais : l'atelier des langues",
+      "steps": [
+        {
+          "title": "Le projet · 2035",
+          "text": "Après le succès du jeu de 2034 écrit dans une langue disparue, Samuel commence un atelier gratuit : on y enregistre sa langue, ses contes et ses chansons, et l'atelier en fait un jeu."
+        },
+        {
+          "title": "Ce qui restait à faire · 2040",
+          "text": "L'atelier fonctionne pour douze langues. Il manque les écritures rares, les langues sans écriture et un mode pour enregistrer les anciens."
+        },
+        {
+          "title": "Ceux qui l'ont repris · 2041",
+          "text": "Sa communauté de joueurs publie le code et s'organise en « veillées » en ligne. Des grands-parents y racontent, des adolescents programment."
+        },
+        {
+          "title": "En 2046",
+          "text": "Plus de 900 langues ont leur jeu, dont plusieurs variétés amazighes et des langues qui n'avaient jamais été écrites."
+        }
+      ],
+      "document": {
+        "title": "Une vie",
+        "meta": "Samuel Okoro · 1990 – 2040 · personnage fictif · récit transmis avec l'accord de ses proches",
+        "paragraphs": [
+          "Samuel parlait trois langues à la maison et une quatrième à l'école. Enfant, il traduisait les jeux vidéo pour sa grand-mère, en inventant les mots qui manquaient.",
+          "Il disait : « Une langue vit tant que quelqu'un a envie d'y jouer. » Son dernier message aux joueurs annonçait une mise à jour qu'il n'a pas pu terminer. Ils l'ont terminée pour lui."
+        ],
+        "signature": "Message aux joueurs, mars 2040"
+      },
+      "objectives": [
+        "Découvrir comment un projet inachevé a été repris par d'autres."
+      ],
+      "draft": true
+    },
+    {
+      "id": "garden-odette",
+      "zone": "heritage",
+      "name": "Odette Marchal · 1951 – 2036",
+      "label": "Institutrice à la retraite, Odette déposait des boîtes de graines gratuites au coin des rues : chacun en prend, chacun en rapporte. Elle rêvait d'une boîte dans chaque quartier. Ses voisins ont continué.",
+      "image": {
+        "src": "assets/garden/portrait-odette.svg",
+        "alt": "Portrait illustré d'une femme âgée aux cheveux blancs en chignon, en gilet lavande. Autour d'elle, des sachets de graines et de jeunes pousses.",
+        "caption": "Illustration originale · personnage fictif de l'univers du Musée 2046"
+      },
+      "stepsLabel": "Le relais : les grainothèques de rue",
+      "steps": [
+        {
+          "title": "Le projet · 2026",
+          "text": "Odette fixe une vieille boîte aux lettres devant chez elle et y range des sachets de graines de son jardin. Une étiquette : « Servez-vous, rapportez-en »."
+        },
+        {
+          "title": "Ce qui restait à faire · 2036",
+          "text": "Quarante boîtes dans sa ville. Elle voulait un carnet partagé pour noter quelles graines poussent bien où, et transmettre les variétés anciennes."
+        },
+        {
+          "title": "Ceux qui l'ont repris · 2037",
+          "text": "Ses voisins créent le « carnet d'Odette », une carte où chacun note ce qu'il a semé et récolté. Les écoles s'y joignent."
+        },
+        {
+          "title": "En 2046",
+          "text": "Des milliers de grainothèques de rue, et des centaines de variétés anciennes de légumes sauvées de l'oubli."
+        }
+      ],
+      "document": {
+        "title": "Une vie",
+        "meta": "Odette Marchal · 1951 – 2036 · personnage fictif · récit transmis avec l'accord de ses proches",
+        "paragraphs": [
+          "Pendant quarante ans, Odette a appris à lire à des enfants. À la retraite, elle a appris à des adultes à semer.",
+          "Elle répétait qu'une graine est « une lettre envoyée à l'année prochaine ». Elle signait ses sachets à la main, avec la date et un conseil."
+        ],
+        "signature": "Sachet n° 1, haricots « de la grand-mère »"
+      },
+      "objectives": [
+        "Découvrir comment un projet inachevé a été repris par d'autres."
+      ],
+      "draft": true
+    },
+    {
+      "id": "garden-tavita",
+      "zone": "heritage",
+      "name": "Tavita Faleolo · 1997 – 2042",
+      "label": "Plongeuse et biologiste, Tavita enregistrait le son des récifs coralliens : un récif en bonne santé crépite et chante, un récif malade se tait. Son atlas sonore n'était pas fini. Les stations d'observation l'ont repris.",
+      "image": {
+        "src": "assets/garden/portrait-tavita.svg",
+        "alt": "Portrait illustré d'une femme aux cheveux noirs attachés, en combinaison de plongée, un hydrophone à la main. Derrière elle, des coraux et des ondes sonores dans l'eau bleue.",
+        "caption": "Illustration originale · personnage fictif de l'univers du Musée 2046"
+      },
+      "stepsLabel": "Le relais : l'atlas sonore des récifs",
+      "steps": [
+        {
+          "title": "Le projet · 2030",
+          "text": "Tavita pose des micros sous-marins (hydrophones) sur les récifs de son île. Elle apprend à entendre la santé d'un récif : crevettes, poissons, vagues."
+        },
+        {
+          "title": "Ce qui restait à faire · 2042",
+          "text": "Deux cents récifs enregistrés sur des milliers. Il manquait des micros bon marché et une carte ouverte à tous."
+        },
+        {
+          "title": "Ceux qui l'ont repris · 2042",
+          "text": "Pêcheurs, écoles et stations d'observation installent ses micros. L'intelligence artificielle partenaire classe les sons, des bénévoles les vérifient."
+        },
+        {
+          "title": "En 2046",
+          "text": "L'atlas couvre les récifs de trois océans. Ses micros ont aussi aidé les nouveaux sonars de 2043, ceux qui ont révélé le géant des Bermudes."
+        }
+      ],
+      "document": {
+        "title": "Une vie",
+        "meta": "Tavita Faleolo · 1997 – 2042 · personnage fictif · récit transmis avec l'accord de ses proches",
+        "paragraphs": [
+          "Tavita a appris à nager avant de savoir marcher, disait sa mère. Elle a passé sa vie sous l'eau, un casque sur les oreilles.",
+          "Dans son dernier enregistrement, on entend un récif qui recommence à chanter après une restauration. Elle l'avait intitulé « Ça repart »."
+        ],
+        "signature": "Enregistrement n° 2117, « Ça repart »"
+      },
+      "objectives": [
+        "Découvrir comment un projet inachevé a été repris par d'autres."
+      ],
+      "draft": true
+    },
+    {
+      "id": "garden-charter",
+      "zone": "heritage",
+      "name": "Charte du souvenir",
+      "label": "Personne n'entre dans ce jardin sans l'avoir choisi. Ces règles de consentement sont nées des grands débats sur DreamVision et les données intimes.",
+      "document": {
+        "title": "Charte du souvenir (2044)",
+        "meta": "Règles des écrans commémoratifs · texte de l'univers du Musée 2046",
+        "paragraphs": [
+          "1. Une vie n'est racontée que si la personne l'a accepté de son vivant, ou si ses proches l'acceptent ensemble.",
+          "2. Le récit parle de ce que la personne a construit et voulu transmettre, jamais de sa maladie ni de sa mort.",
+          "3. Aucune voix ni aucun visage ne sont recréés par l'intelligence artificielle : les images sont des photographies ou des illustrations signées.",
+          "4. Les proches peuvent modifier ou retirer un récit à tout moment.",
+          "5. Chaque projet présenté peut être repris par qui le souhaite : c'est le sens de ce jardin."
+        ],
+        "signature": "Comité du jardin de mémoire"
+      },
+      "objectives": [
+        "Comprendre pourquoi le consentement compte, même après la vie."
+      ],
       "draft": true
     }
   ]

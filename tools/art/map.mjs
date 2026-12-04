@@ -226,7 +226,19 @@ export function buildMap() {
   light(2070, 880, 150, 0.6, '#ffd9a8');
 
   // ------------------------------------------------------------ jardin de mémoire (x 1536..2176, y 1152..1408)
-  prop('sign_preparation', 1856, 1300, { id: 'prep-garden', room: 'garden', title: "Jardin de mémoire — L'héritage des vies" });
+  // Calm garden, evening light, no macabre symbol (plan doc): four stelae against the north wall
+  // (one fictional life each), the message stone at the entrance, a reflecting pool, the charter.
+  exhibit('garden_message', 1856, 1214, 'garden-message', { title: 'La pierre du message' });
+  exhibit('garden_stele', 1604, 1180, 'garden-ines', { title: 'Inès Belkacem' });
+  exhibit('garden_stele', 1712, 1180, 'garden-samuel', { title: 'Samuel Okoro' });
+  exhibit('garden_stele', 2000, 1180, 'garden-odette', { title: 'Odette Marchal' });
+  exhibit('garden_stele', 2108, 1180, 'garden-tavita', { title: 'Tavita Faleolo' });
+  exhibit('garden_charter', 1648, 1330, 'garden-charter', { title: 'Charte du souvenir' });
+  prop('garden_pond', 1856, 1344);
+  prop('bench_modern', 2064, 1330);
+  for (const [x, y] of [[1566, 1262], [2146, 1262]]) prop('garden_tree', x, y);
+  for (const [x, y] of [[1580, 1398], [2132, 1398]]) prop('garden_tree', x, y, { variant: 'shrub' });
+  for (const [x, y] of [[1772, 1236], [1940, 1236], [1756, 1396], [1956, 1396]]) prop('garden_lantern', x, y);
 
   // ------------------------------------------------------------ waypoints (room plan: entrances, back to the hall)
   waypoint('hall', 1120, 1310);
@@ -238,9 +250,13 @@ export function buildMap() {
   waypoint('nature', 1120, 600);
   waypoint('culture', 1580, 990);
   waypoint('garden', 1856, 1190);
-  light(1856, 1280, 260, 0.85, '#ffd9b8');
-  light(1640, 1290, 140, 0.55, '#f3e6ff');
-  light(2070, 1290, 140, 0.55, '#f3e6ff');
+  light(1856, 1300, 220, 0.75, '#ffc98f'); // evening light over the pool
+  light(1658, 1210, 150, 0.6, '#ffe2b8'); // west stelae
+  light(2054, 1210, 150, 0.6, '#ffe2b8'); // east stelae
+  light(1772, 1250, 90, 0.45, '#ffcf8a'); // lanterns
+  light(1940, 1250, 90, 0.45, '#ffcf8a');
+  light(1640, 1370, 130, 0.45, '#d9c8ff'); // lavender dusk in the corners
+  light(2080, 1370, 130, 0.45, '#d9c8ff');
 
   // ------------------------------------------------------------ layers
   const collision = solid.map((s) => (s ? 1 : 0));

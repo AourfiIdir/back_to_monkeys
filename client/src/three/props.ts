@@ -17,6 +17,7 @@ import { CONTENT, roomContent, type PlacedProp } from '@museum/shared';
 import { ART_SCALE, MANIFEST } from '../assets/manifest';
 import { makeCanvas } from './textures';
 import { TECH_MODELS } from './tech';
+import { GARDEN_MODELS } from './garden';
 
 const ROOM_ACCENT: Record<string, { c: string; d: string; l: string }> = {
   hall: { c: '#c5a05b', d: '#957637', l: '#e4c98d' },
@@ -840,6 +841,7 @@ const MODELS: Record<string, Builder> = {
   sign_preparation: easel,
   // Technologie & Progrès humain (salle 1): see three/tech/
   ...TECH_MODELS,
+  ...GARDEN_MODELS,
 };
 
 // ---------------------------------------------------------------- 2D art as a cut-out (fallback)

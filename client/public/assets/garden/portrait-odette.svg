@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Odette Marchal (1951–2036), fictional. Free seed libraries in the streets. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3c2"/><stop offset="1" stop-color="#8e7bb8"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0.55"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <g transform="translate(56 120) rotate(-8)"><rect x="-32" y="-42" width="64" height="84" rx="6" fill="#f6efe0"/><rect x="-32" y="-42" width="64" height="26" rx="6" fill="#e7c66a"/><circle cx="0" cy="14" r="14" fill="#e7c66a" opacity="0.7"/><path d="M0 28 L0 4 M0 12 q-10 -10 -16 -4 M0 8 q10 -10 16 -2" stroke="#4d7a3a" stroke-width="3" fill="none"/></g><g transform="translate(340 110) rotate(8)"><rect x="-32" y="-42" width="64" height="84" rx="6" fill="#f6efe0"/><rect x="-32" y="-42" width="64" height="26" rx="6" fill="#d98a6a"/><circle cx="0" cy="14" r="14" fill="#d98a6a" opacity="0.7"/><path d="M0 28 L0 4 M0 12 q-10 -10 -16 -4 M0 8 q10 -10 16 -2" stroke="#4d7a3a" stroke-width="3" fill="none"/></g><g transform="translate(50 290) rotate(-8)"><rect x="-32" y="-42" width="64" height="84" rx="6" fill="#f6efe0"/><rect x="-32" y="-42" width="64" height="26" rx="6" fill="#9cc27a"/><circle cx="0" cy="14" r="14" fill="#9cc27a" opacity="0.7"/><path d="M0 28 L0 4 M0 12 q-10 -10 -16 -4 M0 8 q10 -10 16 -2" stroke="#4d7a3a" stroke-width="3" fill="none"/></g><g transform="translate(345 300) rotate(8)"><rect x="-32" y="-42" width="64" height="84" rx="6" fill="#f6efe0"/><rect x="-32" y="-42" width="64" height="26" rx="6" fill="#c9a2df"/><circle cx="0" cy="14" r="14" fill="#c9a2df" opacity="0.7"/><path d="M0 28 L0 4 M0 12 q-10 -10 -16 -4 M0 8 q10 -10 16 -2" stroke="#4d7a3a" stroke-width="3" fill="none"/></g>
+      <path d="M0 440 C80 420 140 450 200 436 C260 422 320 446 400 430 L400 500 L0 500 Z" fill="#5f8a4c"/>
+      <path d="M30 440 L30 404 M30 418 q-12 -12 -20 -4 M30 412 q12 -14 20 -4" stroke="#3f6b33" stroke-width="4" fill="none"/><path d="M90 440 L90 404 M90 418 q-12 -12 -20 -4 M90 412 q12 -14 20 -4" stroke="#3f6b33" stroke-width="4" fill="none"/><path d="M310 440 L310 404 M310 418 q-12 -12 -20 -4 M310 412 q12 -14 20 -4" stroke="#3f6b33" stroke-width="4" fill="none"/><path d="M370 440 L370 404 M370 418 q-12 -12 -20 -4 M370 412 q12 -14 20 -4" stroke="#3f6b33" stroke-width="4" fill="none"/>
+  <ellipse cx="200" cy="230" rx="190" ry="210" fill="url(#halo)"/>
+  <circle cx="200" cy="96" r="34" fill="#e8e4de"/><circle cx="200" cy="96" r="20" fill="none" stroke="#aeaba7" stroke-width="4"/>
+  <!-- shoulders -->
+  <path d="M60 500 C64 404 120 362 200 362 C280 362 336 404 340 500 Z" fill="#8f7bc0"/>
+  <path d="M150 372 C170 404 230 404 250 372" stroke="#72629a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M150 380 L200 440 L250 380" stroke="#f3efe6" stroke-width="10" fill="none"/><circle cx="200" cy="452" r="6" fill="#f3efe6"/><circle cx="200" cy="476" r="6" fill="#f3efe6"/>
+  <!-- neck and head -->
+  <path d="M176 300 L176 372 C190 384 210 384 224 372 L224 300 Z" fill="#cbab92"/>
+  <ellipse cx="200" cy="216" rx="74" ry="92" fill="#ecc7aa"/>
+  <ellipse cx="128" cy="222" rx="12" ry="18" fill="#cbab92"/><ellipse cx="272" cy="222" rx="12" ry="18" fill="#cbab92"/>
+  <path d="M128 204 C120 140 160 112 200 112 C240 112 280 140 272 204 C258 160 232 140 200 140 C168 140 142 160 128 204 Z" fill="#e8e4de"/>
+          <path d="M160 130 C180 124 220 124 240 132" stroke="#aeaba7" stroke-width="4" fill="none"/>
+  <!-- face -->
+  <path d="M154 190 Q172 180 188 190" stroke="#bab6b2" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212 190 Q228 180 246 190" stroke="#bab6b2" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="172" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="175" cy="210" r="3" fill="#fff"/>
+  <ellipse cx="228" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="231" cy="210" r="3" fill="#fff"/>
+  
+  <path d="M200 226 Q194 246 202 250" stroke="#cbab92" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="156" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/><ellipse cx="244" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/>
+  <path d="M176 268 Q200 288 224 268" stroke="#8a3a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M262 176 l16 -6 l-4 14 Z" fill="#e7c66a"/>
+  <rect x="8" y="8" width="384" height="484" rx="14" fill="none" stroke="#e9dec8" stroke-opacity="0.55" stroke-width="4"/>
+</svg>

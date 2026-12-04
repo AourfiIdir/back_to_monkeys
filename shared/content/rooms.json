@@ -38,8 +38,8 @@
       "title": "Jardin de mémoire — L'héritage des vies",
       "tagline": "Un jardin calme, au bout de la maison des cultures.",
       "description": "Un lieu calme où l'on découvre des vies, et les projets qu'elles ont laissés à poursuivre. « Une vie peut s'achever, sans que les idées, les rêves et les projets qu'elle a portés disparaissent avec elle. »",
-      "zones": [],
-      "status": "preparation"
+      "zones": ["L'héritage des vies"],
+      "status": "open"
     }
   ]
 }

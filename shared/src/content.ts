@@ -97,6 +97,15 @@ export interface ExhibitItem {
   story?: string;
 }
 
+export interface ExhibitImage {
+  /** Path under client/public/, e.g. "assets/garden/portrait-ines.svg". */
+  src: string;
+  /** Text alternative (accessibility): what the picture shows. */
+  alt: string;
+  /** Credit / caption shown under the picture (author, licence, "illustration"). */
+  caption?: string;
+}
+
 export interface ExhibitDocument {
   title: string;
   /** Date, author, reference… */
@@ -131,6 +140,8 @@ export interface ExhibitContent {
   action?: string;
   /** Visual sequence drawn in the panel (client/src/exhibits/visuals.ts key). */
   visual?: string;
+  /** A picture shown at the top of the panel (and on the object in 3D when it has a screen). */
+  image?: ExhibitImage;
   /** For the future game modes: what the visitor learns here (missions can point at it). */
   objectives?: string[];
   draft?: boolean;
@@ -261,6 +272,8 @@ export function validateContent(c: Content = CONTENT): string[] {
     (e?.steps ?? []).forEach((st, j) => {
       if (!filled(st?.title) || !filled(st?.text)) errors.push(`${where} : steps[${j}] doit avoir title et text`);
     });
+    if (e?.image && (!/^assets\/[\w/.-]+\.(svg|png|jpe?g|webp)$/.test(String(e.image.src)) || !filled(e.image.alt)))
+      errors.push(`${where} : image doit avoir src (assets/….svg|png|jpg|webp) et alt`);
     if (e?.document && (!filled(e.document.title) || !Array.isArray(e.document.paragraphs) || e.document.paragraphs.length === 0))
       errors.push(`${where} : document doit avoir title et paragraphs`);
   });

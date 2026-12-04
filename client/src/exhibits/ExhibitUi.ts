@@ -100,6 +100,16 @@ export class ExhibitUi {
 
     // ---- body
     const body = h('div', 'ex-body');
+    if (ex.image) {
+      const fig = h('figure', 'ex-image');
+      const img = document.createElement('img');
+      img.src = ex.image.src;
+      img.alt = ex.image.alt;
+      img.decoding = 'async';
+      fig.append(img);
+      if (ex.image.caption) fig.append(h('figcaption', undefined, ex.image.caption));
+      body.append(fig);
+    }
     body.append(h('p', 'ex-label', ex.label));
 
     let item: ExhibitItem | undefined = ex.items?.find((it) => it.id === itemId) ?? ex.items?.[0];

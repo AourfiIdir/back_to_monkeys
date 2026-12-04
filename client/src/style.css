@@ -233,14 +233,14 @@ kbd {
 }
 
 .hud-minimap-room {
-  margin: 0 2px 6px;
-  font-size: 14px;
-  letter-spacing: 0.06em;
+  margin: 0 18px 6px 2px; /* room for the M hint */
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--gold-light);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 220px;
+  max-width: 200px;
 }
 
 .hud-minimap-hint {
@@ -1051,6 +1051,28 @@ kbd {
   user-select: text;
 }
 
+.ex-image {
+  margin: 0 0 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1d2a33;
+  border: 1px solid rgba(197, 160, 91, 0.45);
+}
+
+.ex-image img {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: contain;
+}
+
+.ex-image figcaption {
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #d9cfbd;
+}
+
 .ex-label {
   margin: 0 0 12px;
   font-size: 17px;
@@ -1418,4 +1440,17 @@ html.reduce-motion .ex-step-bar span {
   background: var(--midnight);
   color: var(--marble);
   cursor: pointer;
+}
+
+/* a panel or modal is open: the interaction prompt and the zone intro step aside */
+body.hud-busy .hud-prompt,
+body.hud-busy .hud-zone-intro,
+body.hud-busy .hud-cartel {
+  visibility: hidden;
+}
+
+/* the "texte provisoire" tag never breaks over two lines */
+.ex-draft {
+  display: inline-block;
+  white-space: nowrap;
 }

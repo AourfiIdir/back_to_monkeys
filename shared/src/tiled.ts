@@ -250,7 +250,35 @@ export function propCollider(p: PlacedProp): Rect | null {
   const fp = p.locked ? p.def.lockedFootprint ?? p.def.footprint : p.def.footprint;
   if (!fp) return null;
   if (p.def.layer === 'wall' && !p.locked) return null;
-  return { x: p.x - fp[0] / 2, y: p.y - fp[1], w: fp[0], h: fp[1] };
+  return { x: p.x - fp[0] / 2, y: p.y - fp[1], w: fp[0], h: fp[1] + (p.def.frontPad ?? 0) };
+}
+
+/**
+ * Short fingerprint of what movement depends on (size + walls + objects' solid boxes). The
+ * server sends it on join: a page built from another map version must be reloaded, or
+ * its predicted walls disagree with the server's (the player gets pushed back).
+ */
+export function mapFingerprint(map: TiledMap): string {
+  let h = 0x811c9dc5;
+  const add = (n: number) => {
+    h ^= n & 0xffff;
+    h = Math.imul(h, 0x01000193);
+    h ^= n >>> 16;
+    h = Math.imul(h, 0x01000193);
+  };
+  add(map.width);
+  add(map.height);
+  for (const v of getTileLayer(map, 'collision')?.data ?? []) add(v);
+  // the solid boxes of the placed objects (positions and catalogue sizes)
+  for (const p of getPlacedProps(map)) {
+    const r = propCollider(p);
+    if (!r) continue;
+    add(Math.round(r.x));
+    add(Math.round(r.y));
+    add(Math.round(r.w));
+    add(Math.round(r.h));
+  }
+  return (h >>> 0).toString(36);
 }
 
 export function buildCollisionGrid(map: TiledMap): CollisionGrid {

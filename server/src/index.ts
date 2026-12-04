@@ -8,7 +8,9 @@ import {
   SERVER_PORT,
   TICK_RATE,
   CONTENT,
-  sanitizeNickname, sanitizeWaypoint,
+  mapFingerprint,
+  sanitizeNickname,
+  sanitizeWaypoint,
   validateContent,
   type ClientToServerEvents,
   type ServerToClientEvents,
@@ -37,6 +39,8 @@ const DATA_DIR = process.env.DATA_DIR ?? fileURLToPath(new URL('../data', import
 
 const map = JSON.parse(readFileSync(MAP_PATH, 'utf8')) as TiledMap;
 const world = new GameWorld(map);
+/** Sent on join: pages built from another map version are asked to reload. */
+const MAP_VERSION = mapFingerprint(map);
 const visitors = new VisitorStore(DATA_DIR);
 
 // Content edited by the narrative team: report problems loudly, but keep serving.
@@ -81,7 +85,7 @@ io.on('connection', (socket) => {
       joined = true;
       socket.join(ROOM);
       socket.to(ROOM).emit('playerJoined', { id: player.id, nickname: player.nickname, color: player.color, look: player.look });
-      ack({ ok: true, welcome: { id: socket.id, players: world.infos(), snapshot: world.snapshot(), visitor } });
+      ack({ ok: true, welcome: { id: socket.id, players: world.infos(), snapshot: world.snapshot(), visitor, mapVersion: MAP_VERSION } });
       log.info('player joined', { id: socket.id, visitor: visitor.id, returning: visitor.returning, nickname, addr, players: world.players.size });
     } catch (err) {
       log.error('join failed', { sid: socket.id, err });
@@ -153,7 +157,7 @@ http.listen(PORT, '0.0.0.0', () => {
     .flat()
     .filter((i) => i && i.family === 'IPv4' && !i.internal)
     .map((i) => `http://${i!.address}:${PORT}`);
-  log.info('server listening', { port: PORT, tickRate: TICK_RATE, local: `http://localhost:${PORT}`, network: ips });
+  log.info('server listening', { port: PORT, tickRate: TICK_RATE, mapVersion: MAP_VERSION, local: `http://localhost:${PORT}`, network: ips });
 });
 
 function shutdown(signal: string): void {

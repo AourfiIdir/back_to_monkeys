@@ -102,10 +102,13 @@ export function buildMap() {
     objects.push({ id: nextId++, name: `spawn-${nextId}`, type: 'spawn', x, y, width: 0, height: 0, point: true, rotation: 0, visible: true });
 
   // ------------------------------------------------------------ hall d'accueil (x 800..1440, y 768..1408)
-  // north wall: the timeline, the portal to Nature, the leaderboard screen
-  prop('timeline_wall', 928, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // north wall, read left to right: the fresco of humanity (up to 2006), the portal to
+  // Nature, the timeline of the future (2006 -> 2046)
+  prop('hall_fresco', 920, 756, { id: 'hall-fresco', title: "La grande fresque de l'humanité" });
   prop('portal_nature', 1120, 768);
-  prop('leaderboard_screen', 1312, 756, { id: 'hall-leaderboard', title: 'Classements' });
+  prop('timeline_wall', 1322, 756, { id: 'hall-timeline', title: 'La frise du futur' });
+  // Mission 2046 leaderboard: a free-standing screen next to the Mission counter
+  prop('leaderboard_kiosk', 1336, 1076, { id: 'hall-leaderboard', title: 'Classements' });
   // signposts next to each airlock (property `room` = room id in shared/content/rooms.json)
   prop('totem_nature', 1222, 832, { id: 'totem-nature', room: 'nature', title: 'Nature & Grandes Découvertes' });
   prop('totem_tech', 846, 1072, { id: 'totem-tech', room: 'tech', title: 'Technologie & Progrès humain' });
@@ -120,15 +123,15 @@ export function buildMap() {
   prop('slogan_floor', 1120, 1402);
   prop('bench_modern', 1334, 1262);
   prop('bench_modern', 930, 900);
-  prop('bench_modern', 1334, 1070);
-  for (const [x, y] of [[836, 812], [1404, 812], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
+  // (not against the north wall: they would hide the fresco and the timeline)
+  for (const [x, y] of [[836, 960], [1404, 1190], [836, 1376], [1404, 1376]]) prop('planter_modern', x, y);
   for (const x of [1040, 1090, 1150, 1200]) {
     spawn(x, 1310);
     spawn(x, 1356);
   }
   light(1120, 1080, 320, 1, '#fff6e6');
-  light(928, 800, 150, 0.8, '#fff1d6');
-  light(1312, 800, 120, 0.7, '#fff1d6');
+  light(920, 820, 170, 0.85, '#fff1d6');
+  light(1322, 800, 150, 0.8, '#fff1d6');
   light(1000, 1160, 120, 0.7, '#e6fff4');
   light(1240, 1160, 120, 0.7, '#ffe6ec');
   light(906, 1300, 130, 0.7, '#fff6e6');
@@ -223,7 +226,19 @@ export function buildMap() {
   light(2070, 880, 150, 0.6, '#ffd9a8');
 
   // ------------------------------------------------------------ jardin de mémoire (x 1536..2176, y 1152..1408)
-  prop('sign_preparation', 1856, 1300, { id: 'prep-garden', room: 'garden', title: "Jardin de mémoire — L'héritage des vies" });
+  // Calm garden, evening light, no macabre symbol (plan doc): four stelae against the north wall
+  // (one fictional life each), the message stone at the entrance, a reflecting pool, the charter.
+  exhibit('garden_message', 1856, 1214, 'garden-message', { title: 'La pierre du message' });
+  exhibit('garden_stele', 1604, 1180, 'garden-ines', { title: 'Inès Belkacem' });
+  exhibit('garden_stele', 1712, 1180, 'garden-samuel', { title: 'Samuel Okoro' });
+  exhibit('garden_stele', 2000, 1180, 'garden-odette', { title: 'Odette Marchal' });
+  exhibit('garden_stele', 2108, 1180, 'garden-tavita', { title: 'Tavita Faleolo' });
+  exhibit('garden_charter', 1648, 1330, 'garden-charter', { title: 'Charte du souvenir' });
+  prop('garden_pond', 1856, 1344);
+  prop('bench_modern', 2064, 1330);
+  for (const [x, y] of [[1566, 1262], [2146, 1262]]) prop('garden_tree', x, y);
+  for (const [x, y] of [[1580, 1398], [2132, 1398]]) prop('garden_tree', x, y, { variant: 'shrub' });
+  for (const [x, y] of [[1772, 1236], [1940, 1236], [1756, 1396], [1956, 1396]]) prop('garden_lantern', x, y);
 
   // ------------------------------------------------------------ waypoints (room plan: entrances, back to the hall)
   waypoint('hall', 1120, 1310);
@@ -235,9 +250,13 @@ export function buildMap() {
   waypoint('nature', 1120, 600);
   waypoint('culture', 1580, 990);
   waypoint('garden', 1856, 1190);
-  light(1856, 1280, 260, 0.85, '#ffd9b8');
-  light(1640, 1290, 140, 0.55, '#f3e6ff');
-  light(2070, 1290, 140, 0.55, '#f3e6ff');
+  light(1856, 1300, 220, 0.75, '#ffc98f'); // evening light over the pool
+  light(1658, 1210, 150, 0.6, '#ffe2b8'); // west stelae
+  light(2054, 1210, 150, 0.6, '#ffe2b8'); // east stelae
+  light(1772, 1250, 90, 0.45, '#ffcf8a'); // lanterns
+  light(1940, 1250, 90, 0.45, '#ffcf8a');
+  light(1640, 1370, 130, 0.45, '#d9c8ff'); // lavender dusk in the corners
+  light(2080, 1370, 130, 0.45, '#d9c8ff');
 
   // ------------------------------------------------------------ layers
   const collision = solid.map((s) => (s ? 1 : 0));

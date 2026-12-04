@@ -3,7 +3,7 @@
  * room title, interaction prompt, minimap (M), inventory (I), help (H), reading panel,
  * and one full-screen "modal" slot (introduction, timeline…).
  */
-import { exhibitContent, type InteractKind, type RoomArea } from '@museum/shared';
+import { exhibitContent, zoneContent, type InteractKind, type RoomArea } from '@museum/shared';
 import { isDiscovered } from '../exhibits/discovery';
 import type { Interactable } from '../interactions/interactable';
 import { onSettingsChange, setReducedMotion, setSound, settings } from '../settings';
@@ -296,7 +296,9 @@ export class Hud {
     }
     const ex = exhibitContent(String(item.prop.props.exhibit ?? ''));
     const exItem = ex?.items?.find((i) => i.id === item.prop.props.item);
-    const title = (exItem ? `${exItem.name} · ${ex!.name}` : ex?.name) || item.prop.title || KIND_LABEL[item.kind];
+    const zone = item.prop.props.zone ? zoneContent(String(item.prop.props.zone)) : undefined;
+    const title =
+      (exItem ? `${exItem.name} · ${ex!.name}` : ex?.name) || zone?.title || item.prop.title || KIND_LABEL[item.kind];
     this.promptEl.innerHTML = `<kbd>E</kbd><span class="verb"></span><span class="what"></span>`;
     this.promptEl.querySelector('.verb')!.textContent = KIND_VERB[item.kind];
     this.promptEl.querySelector('.what')!.textContent = title;
@@ -324,6 +326,11 @@ export class Hud {
   }
 
   // ------------------------------------------------------------ panel
+  /** While a panel or modal is open, the prompt and the zone intro step aside (CSS). */
+  private syncBusy(): void {
+    document.body.classList.toggle('hud-busy', this.panelOpen);
+  }
+
   /** True while the reading panel or a modal is open (movement is paused). */
   get panelOpen(): boolean {
     return !this.panelEl.hidden || this.modal !== null;
@@ -361,6 +368,7 @@ export class Hud {
       }),
     );
     this.panelEl.hidden = false;
+    this.syncBusy();
     (this.panelEl.querySelector('.panel-action, .panel-close') as HTMLButtonElement).focus();
   }
 
@@ -368,6 +376,7 @@ export class Hud {
   closePanel(notify = true): void {
     if (this.panelEl.hidden) return;
     this.panelEl.hidden = true;
+    this.syncBusy();
     if (notify) {
       (this.lastFocus as HTMLElement | null)?.blur?.();
       this.onPanelClosed();
@@ -381,6 +390,7 @@ export class Hud {
     this.closeModal(false);
     document.getElementById('ui')!.appendChild(el);
     this.modal = { el, opts };
+    this.syncBusy();
     (opts.focus ?? el).focus();
   }
 
@@ -388,6 +398,7 @@ export class Hud {
     const m = this.modal;
     if (!m) return;
     this.modal = null;
+    this.syncBusy();
     m.el.remove();
     m.opts.onClose?.();
     if (notify) this.onPanelClosed();

@@ -116,7 +116,11 @@ export function printer(p: PlacedProp): THREE.Object3D {
   g.add(glass);
   for (const sx of [-1, 1])
     for (const sz of [-1, 1]) g.add(box(0.05, H, 0.05, m.steel, ex + (sx * W) / 2, 0.76, zc + (sz * ED) / 2));
-  g.add(box(W + 0.06, 0.08, ED + 0.06, m.labWhite, ex, 0.74 + H, zc, 0.02));
+  // open roof frame (a solid slab hid the visitors standing behind the printer)
+  for (const sz of [-1, 1]) g.add(box(W + 0.06, 0.06, 0.06, m.labWhite, ex, 0.74 + H, zc + (sz * ED) / 2, 0.02));
+  for (const sx of [-1, 1]) g.add(box(0.06, 0.06, ED + 0.06, m.labWhite, ex + (sx * W) / 2, 0.74 + H, zc, 0.02));
+  g.add(box(W, 0.04, 0.05, m.labWhite, ex, 0.74 + H, zc, 0.02));
+  g.add(box(0.05, 0.04, ED, m.labWhite, ex, 0.74 + H, zc, 0.02));
   const ringLight = glowMat(0x9fe8ff, 0.6, 0xdff6ff);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.015, 8, 48), ringLight);
   ring.rotation.x = Math.PI / 2;
@@ -246,8 +250,8 @@ export function organCase(p: PlacedProp): THREE.Object3D {
   const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.7, 32, 1, true), m.glass);
   glass.position.set(0, 1.12, -d / 2);
   g.add(glass);
-  const capLight = glowMat(0xbfefff, 0.5, 0xe6f7ff);
-  g.add(cyl(0.31, 0.31, 0.06, m.steel, 0, 1.47, -d / 2, 32));
+  const capLight = glowMat(0xbfefff, 0.35, 0xe6f7ff);
+  g.add(cyl(0.31, 0.31, 0.06, m.darkSteel, 0, 1.47, -d / 2, 32));
   const lamp = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 8, 40), capLight);
   lamp.rotation.x = Math.PI / 2;
   lamp.position.set(0, 1.46, -d / 2);
@@ -269,7 +273,7 @@ export function organCase(p: PlacedProp): THREE.Object3D {
     const ti = idle(t);
     organ.group.rotation.y = ti * (selected ? 0.9 : 0.3) + phase;
     organ.group.position.y = 1.1 + Math.sin(ti * 0.8 + phase) * 0.02;
-    capLight.emissiveIntensity = selected ? 2.4 + Math.sin(t * 4) * 0.5 : 0.5;
+    capLight.emissiveIntensity = selected ? 1.5 + Math.sin(t * 4) * 0.4 : 0.35;
   };
   return g;
 }

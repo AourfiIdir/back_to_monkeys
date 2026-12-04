@@ -11,7 +11,7 @@
  "tilewidth": 32,
  "tileheight": 32,
  "nextlayerid": 4,
- "nextobjectid": 143,
+ "nextobjectid": 162,
  "layers": [
   {
    "id": 1,
@@ -3537,7 +3537,7 @@
    "y": 0,
    "objects": [
     {
-     "id": 126,
+     "id": 145,
      "name": "nature",
      "type": "room",
      "x": 384,
@@ -3570,7 +3570,7 @@
      ]
     },
     {
-     "id": 127,
+     "id": 146,
      "name": "forest",
      "type": "zone",
      "x": 384,
@@ -3603,7 +3603,7 @@
      ]
     },
     {
-     "id": 128,
+     "id": 147,
      "name": "station",
      "type": "zone",
      "x": 896,
@@ -3636,7 +3636,7 @@
      ]
     },
     {
-     "id": 129,
+     "id": 148,
      "name": "ocean",
      "type": "zone",
      "x": 1344,
@@ -3669,7 +3669,7 @@
      ]
     },
     {
-     "id": 130,
+     "id": 149,
      "name": "hall",
      "type": "room",
      "x": 800,
@@ -3702,7 +3702,7 @@
      ]
     },
     {
-     "id": 131,
+     "id": 150,
      "name": "tech",
      "type": "room",
      "x": 64,
@@ -3735,7 +3735,7 @@
      ]
     },
     {
-     "id": 132,
+     "id": 151,
      "name": "gallery",
      "type": "zone",
      "x": 64,
@@ -3773,7 +3773,7 @@
      ]
     },
     {
-     "id": 133,
+     "id": 152,
      "name": "bioprint",
      "type": "zone",
      "x": 384,
@@ -3811,7 +3811,7 @@
      ]
     },
     {
-     "id": 134,
+     "id": 153,
      "name": "dreamvision",
      "type": "zone",
      "x": 64,
@@ -3849,7 +3849,7 @@
      ]
     },
     {
-     "id": 135,
+     "id": 154,
      "name": "animalink",
      "type": "zone",
      "x": 64,
@@ -3887,7 +3887,7 @@
      ]
     },
     {
-     "id": 136,
+     "id": 155,
      "name": "memotaste",
      "type": "zone",
      "x": 384,
@@ -3925,7 +3925,7 @@
      ]
     },
     {
-     "id": 137,
+     "id": 156,
      "name": "culture",
      "type": "room",
      "x": 1536,
@@ -3958,7 +3958,7 @@
      ]
     },
     {
-     "id": 138,
+     "id": 157,
      "name": "garden",
      "type": "room",
      "x": 1536,
@@ -3991,7 +3991,7 @@
      ]
     },
     {
-     "id": 139,
+     "id": 158,
      "name": "sas-nature",
      "type": "passage",
      "x": 1056,
@@ -4024,7 +4024,7 @@
      ]
     },
     {
-     "id": 140,
+     "id": 159,
      "name": "sas-tech",
      "type": "passage",
      "x": 704,
@@ -4057,7 +4057,7 @@
      ]
     },
     {
-     "id": 141,
+     "id": 160,
      "name": "sas-culture",
      "type": "passage",
      "x": 1440,
@@ -4090,7 +4090,7 @@
      ]
     },
     {
-     "id": 142,
+     "id": 161,
      "name": "sas-garden",
      "type": "passage",
      "x": 1792,
@@ -4136,9 +4136,57 @@
    "objects": [
     {
      "id": 1,
+     "name": "hall-fresco",
+     "type": "prop",
+     "x": 920,
+     "y": 756,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "hall_fresco"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "hall-fresco"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "La grande fresque de l'humanité"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "",
+     "type": "prop",
+     "x": 1120,
+     "y": 768,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "portal_nature"
+      }
+     ]
+    },
+    {
+     "id": 3,
      "name": "hall-timeline",
      "type": "prop",
-     "x": 928,
+     "x": 1322,
      "y": 756,
      "width": 0,
      "height": 0,
@@ -4164,30 +4212,11 @@
      ]
     },
     {
-     "id": 2,
-     "name": "",
-     "type": "prop",
-     "x": 1120,
-     "y": 768,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "portal_nature"
-      }
-     ]
-    },
-    {
-     "id": 3,
+     "id": 4,
      "name": "hall-leaderboard",
      "type": "prop",
-     "x": 1312,
-     "y": 756,
+     "x": 1336,
+     "y": 1076,
      "width": 0,
      "height": 0,
      "point": true,
@@ -4197,7 +4226,7 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "leaderboard_screen"
+       "value": "leaderboard_kiosk"
       },
       {
        "name": "id",
@@ -4212,7 +4241,7 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "totem-nature",
      "type": "prop",
      "x": 1222,
@@ -4246,7 +4275,7 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "totem-tech",
      "type": "prop",
      "x": 846,
@@ -4280,7 +4309,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "totem-culture",
      "type": "prop",
      "x": 1394,
@@ -4314,7 +4343,7 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "hall-sculpture",
      "type": "prop",
      "x": 1120,
@@ -4348,7 +4377,7 @@
      ]
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "counter-discovery",
      "type": "prop",
      "x": 1000,
@@ -4382,7 +4411,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "counter-mission",
      "type": "prop",
      "x": 1240,
@@ -4416,7 +4445,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "",
      "type": "prop",
      "x": 1120,
@@ -4435,7 +4464,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "hall-info",
      "type": "prop",
      "x": 906,
@@ -4464,7 +4493,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "",
      "type": "prop",
      "x": 1120,
@@ -4483,7 +4512,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 14,
      "name": "",
      "type": "prop",
      "x": 1334,
@@ -4502,7 +4531,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 15,
      "name": "",
      "type": "prop",
      "x": 930,
@@ -4521,30 +4550,11 @@
      ]
     },
     {
-     "id": 15,
-     "name": "",
-     "type": "prop",
-     "x": 1334,
-     "y": 1070,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "prop",
-       "type": "string",
-       "value": "bench_modern"
-      }
-     ]
-    },
-    {
      "id": 16,
      "name": "",
      "type": "prop",
      "x": 836,
-     "y": 812,
+     "y": 960,
      "width": 0,
      "height": 0,
      "point": true,
@@ -4563,7 +4573,7 @@
      "name": "",
      "type": "prop",
      "x": 1404,
-     "y": 812,
+     "y": 1190,
      "width": 0,
      "height": 0,
      "point": true,
@@ -4744,7 +4754,36 @@
      "id": 29,
      "name": "",
      "type": "light",
-     "x": 928,
+     "x": 920,
+     "y": 820,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 170
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.85
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#fff1d6"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "",
+     "type": "light",
+     "x": 1322,
      "y": 800,
      "width": 0,
      "height": 0,
@@ -4761,35 +4800,6 @@
        "name": "intensity",
        "type": "float",
        "value": 0.8
-      },
-      {
-       "name": "color",
-       "type": "string",
-       "value": "#fff1d6"
-      }
-     ]
-    },
-    {
-     "id": 30,
-     "name": "",
-     "type": "light",
-     "x": 1312,
-     "y": 800,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "radius",
-       "type": "float",
-       "value": 120
-      },
-      {
-       "name": "intensity",
-       "type": "float",
-       "value": 0.7
       },
       {
        "name": "color",
@@ -7168,10 +7178,10 @@
     },
     {
      "id": 113,
-     "name": "prep-garden",
+     "name": "garden-message",
      "type": "prop",
      "x": 1856,
-     "y": 1300,
+     "y": 1214,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7181,27 +7191,397 @@
       {
        "name": "prop",
        "type": "string",
-       "value": "sign_preparation"
+       "value": "garden_message"
       },
       {
        "name": "id",
        "type": "string",
-       "value": "prep-garden"
+       "value": "garden-message"
       },
       {
-       "name": "room",
+       "name": "exhibit",
        "type": "string",
-       "value": "garden"
+       "value": "garden-message"
       },
       {
        "name": "title",
        "type": "string",
-       "value": "Jardin de mémoire — L'héritage des vies"
+       "value": "La pierre du message"
       }
      ]
     },
     {
      "id": 114,
+     "name": "garden-ines",
+     "type": "prop",
+     "x": 1604,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-ines"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-ines"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Inès Belkacem"
+      }
+     ]
+    },
+    {
+     "id": 115,
+     "name": "garden-samuel",
+     "type": "prop",
+     "x": 1712,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-samuel"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-samuel"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Samuel Okoro"
+      }
+     ]
+    },
+    {
+     "id": 116,
+     "name": "garden-odette",
+     "type": "prop",
+     "x": 2000,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-odette"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-odette"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Odette Marchal"
+      }
+     ]
+    },
+    {
+     "id": 117,
+     "name": "garden-tavita",
+     "type": "prop",
+     "x": 2108,
+     "y": 1180,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_stele"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-tavita"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-tavita"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Tavita Faleolo"
+      }
+     ]
+    },
+    {
+     "id": 118,
+     "name": "garden-charter",
+     "type": "prop",
+     "x": 1648,
+     "y": 1330,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_charter"
+      },
+      {
+       "name": "id",
+       "type": "string",
+       "value": "garden-charter"
+      },
+      {
+       "name": "exhibit",
+       "type": "string",
+       "value": "garden-charter"
+      },
+      {
+       "name": "title",
+       "type": "string",
+       "value": "Charte du souvenir"
+      }
+     ]
+    },
+    {
+     "id": 119,
+     "name": "",
+     "type": "prop",
+     "x": 1856,
+     "y": 1344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_pond"
+      }
+     ]
+    },
+    {
+     "id": 120,
+     "name": "",
+     "type": "prop",
+     "x": 2064,
+     "y": 1330,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "bench_modern"
+      }
+     ]
+    },
+    {
+     "id": 121,
+     "name": "",
+     "type": "prop",
+     "x": 1566,
+     "y": 1262,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      }
+     ]
+    },
+    {
+     "id": 122,
+     "name": "",
+     "type": "prop",
+     "x": 2146,
+     "y": 1262,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      }
+     ]
+    },
+    {
+     "id": 123,
+     "name": "",
+     "type": "prop",
+     "x": 1580,
+     "y": 1398,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      },
+      {
+       "name": "variant",
+       "type": "string",
+       "value": "shrub"
+      }
+     ]
+    },
+    {
+     "id": 124,
+     "name": "",
+     "type": "prop",
+     "x": 2132,
+     "y": 1398,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_tree"
+      },
+      {
+       "name": "variant",
+       "type": "string",
+       "value": "shrub"
+      }
+     ]
+    },
+    {
+     "id": 125,
+     "name": "",
+     "type": "prop",
+     "x": 1772,
+     "y": 1236,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 126,
+     "name": "",
+     "type": "prop",
+     "x": 1940,
+     "y": 1236,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 127,
+     "name": "",
+     "type": "prop",
+     "x": 1756,
+     "y": 1396,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 128,
+     "name": "",
+     "type": "prop",
+     "x": 1956,
+     "y": 1396,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "prop",
+       "type": "string",
+       "value": "garden_lantern"
+      }
+     ]
+    },
+    {
+     "id": 129,
      "name": "hall",
      "type": "waypoint",
      "x": 1120,
@@ -7213,7 +7593,7 @@
      "visible": true
     },
     {
-     "id": 115,
+     "id": 130,
      "name": "tech",
      "type": "waypoint",
      "x": 660,
@@ -7225,7 +7605,7 @@
      "visible": true
     },
     {
-     "id": 116,
+     "id": 131,
      "name": "tech-bioprint",
      "type": "waypoint",
      "x": 528,
@@ -7237,7 +7617,7 @@
      "visible": true
     },
     {
-     "id": 117,
+     "id": 132,
      "name": "tech-dreamvision",
      "type": "waypoint",
      "x": 208,
@@ -7249,7 +7629,7 @@
      "visible": true
     },
     {
-     "id": 118,
+     "id": 133,
      "name": "tech-animalink",
      "type": "waypoint",
      "x": 208,
@@ -7261,7 +7641,7 @@
      "visible": true
     },
     {
-     "id": 119,
+     "id": 134,
      "name": "tech-memotaste",
      "type": "waypoint",
      "x": 528,
@@ -7273,7 +7653,7 @@
      "visible": true
     },
     {
-     "id": 120,
+     "id": 135,
      "name": "nature",
      "type": "waypoint",
      "x": 1120,
@@ -7285,7 +7665,7 @@
      "visible": true
     },
     {
-     "id": 121,
+     "id": 136,
      "name": "culture",
      "type": "waypoint",
      "x": 1580,
@@ -7297,7 +7677,7 @@
      "visible": true
     },
     {
-     "id": 122,
+     "id": 137,
      "name": "garden",
      "type": "waypoint",
      "x": 1856,
@@ -7309,11 +7689,11 @@
      "visible": true
     },
     {
-     "id": 123,
+     "id": 138,
      "name": "",
      "type": "light",
      "x": 1856,
-     "y": 1280,
+     "y": 1300,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7323,26 +7703,142 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 260
+       "value": 220
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.85
+       "value": 0.75
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#ffd9b8"
+       "value": "#ffc98f"
       }
      ]
     },
     {
-     "id": 124,
+     "id": 139,
+     "name": "",
+     "type": "light",
+     "x": 1658,
+     "y": 1210,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 150
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2b8"
+      }
+     ]
+    },
+    {
+     "id": 140,
+     "name": "",
+     "type": "light",
+     "x": 2054,
+     "y": 1210,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 150
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.6
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffe2b8"
+      }
+     ]
+    },
+    {
+     "id": 141,
+     "name": "",
+     "type": "light",
+     "x": 1772,
+     "y": 1250,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 90
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffcf8a"
+      }
+     ]
+    },
+    {
+     "id": 142,
+     "name": "",
+     "type": "light",
+     "x": 1940,
+     "y": 1250,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "radius",
+       "type": "float",
+       "value": 90
+      },
+      {
+       "name": "intensity",
+       "type": "float",
+       "value": 0.45
+      },
+      {
+       "name": "color",
+       "type": "string",
+       "value": "#ffcf8a"
+      }
+     ]
+    },
+    {
+     "id": 143,
      "name": "",
      "type": "light",
      "x": 1640,
-     "y": 1290,
+     "y": 1370,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7352,26 +7848,26 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 140
+       "value": 130
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.55
+       "value": 0.45
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#f3e6ff"
+       "value": "#d9c8ff"
       }
      ]
     },
     {
-     "id": 125,
+     "id": 144,
      "name": "",
      "type": "light",
-     "x": 2070,
-     "y": 1290,
+     "x": 2080,
+     "y": 1370,
      "width": 0,
      "height": 0,
      "point": true,
@@ -7381,17 +7877,17 @@
       {
        "name": "radius",
        "type": "float",
-       "value": 140
+       "value": 130
       },
       {
        "name": "intensity",
        "type": "float",
-       "value": 0.55
+       "value": 0.45
       },
       {
        "name": "color",
        "type": "string",
-       "value": "#f3e6ff"
+       "value": "#d9c8ff"
       }
      ]
     }

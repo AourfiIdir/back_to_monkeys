@@ -71,6 +71,8 @@ export interface Welcome {
   players: PlayerInfo[];
   snapshot: Snapshot;
   visitor: VisitorInfo;
+  /** mapFingerprint() of the server's map: if the page's differs, it must be reloaded. */
+  mapVersion?: string;
 }
 
 export interface JoinRequest {

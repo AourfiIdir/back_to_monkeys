@@ -17,6 +17,7 @@ import { CONTENT, roomContent, type PlacedProp } from '@museum/shared';
 import { ART_SCALE, MANIFEST } from '../assets/manifest';
 import { makeCanvas } from './textures';
 import { TECH_MODELS } from './tech';
+import { GARDEN_MODELS } from './garden';
 
 const ROOM_ACCENT: Record<string, { c: string; d: string; l: string }> = {
   hall: { c: '#c5a05b', d: '#957637', l: '#e4c98d' },
@@ -440,6 +441,56 @@ function timelineWall(): THREE.Object3D {
   return g;
 }
 
+/**
+ * The fresco of humanity (image provided by the team: client/public/assets/props/hall_fresco.jpg),
+ * mounted on the hall's north wall like a mural, softly self-lit so it reads in the dim hall.
+ */
+function hallFresco(): THREE.Object3D {
+  const m = M!;
+  const g = new THREE.Group();
+  const W = 6.2;
+  const H = W / (2048 / 677);
+  const y0 = 0.12;
+  g.add(box(W + 0.14, H + 0.14, 0.06, m.dark, 0, y0 - 0.07, 0.03, 0.02));
+  g.add(box(W + 0.2, 0.05, 0.1, m.gold, 0, y0 - 0.1, 0.05, 0.01));
+  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, emissive: 0xffffff, emissiveIntensity: 0.3 });
+  const art = MANIFEST.props.hall_fresco;
+  if (art)
+    new THREE.TextureLoader().load(
+      art.url,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        mat.map = tex;
+        mat.emissiveMap = tex;
+        mat.needsUpdate = true;
+      },
+      undefined,
+      () => console.warn('[3d] missing art for the fresco', art.url),
+    );
+  mat.userData.keep = true;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), mat);
+  face.position.set(0, y0 + H / 2, 0.065);
+  face.receiveShadow = true;
+  g.add(face);
+  return g;
+}
+
+/** The Mission 2046 leaderboard on a stand (free-standing, next to the Mission counter). */
+function leaderboardKiosk(): THREE.Object3D {
+  const m = M!;
+  const g = new THREE.Group();
+  const z = -0.3;
+  const screen = leaderboardScreen();
+  screen.scale.setScalar(0.52);
+  screen.position.set(0, 0.6, z);
+  g.add(screen);
+  for (const sx of [-0.9, 0.9]) g.add(box(0.08, 1.0, 0.08, m.dark, sx, 0, z - 0.04, 0.02));
+  g.add(box(2.1, 0.05, 0.36, m.dark, 0, 0, z - 0.04, 0.02));
+  g.add(box(2.42, 0.04, 0.12, m.gold, 0, 0.6 + 0.55 * 0.52 - 0.04, z + 0.02, 0.01));
+  return g;
+}
+
 function leaderboardScreen(): THREE.Object3D {
   const m = M!;
   const g = new THREE.Group();
@@ -775,6 +826,8 @@ const MODELS: Record<string, Builder> = {
   info_desk: infoDesk,
   timeline_wall: timelineWall,
   leaderboard_screen: leaderboardScreen,
+  leaderboard_kiosk: leaderboardKiosk,
+  hall_fresco: hallFresco,
   portal_nature: portalNature,
   hall_sculpture: sculpture,
   bench_modern: bench,
@@ -788,6 +841,7 @@ const MODELS: Record<string, Builder> = {
   sign_preparation: easel,
   // Technologie & Progrès humain (salle 1): see three/tech/
   ...TECH_MODELS,
+  ...GARDEN_MODELS,
 };
 
 // ---------------------------------------------------------------- 2D art as a cut-out (fallback)

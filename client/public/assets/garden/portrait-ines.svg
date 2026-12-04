@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Inès Belkacem (1979–2038), fictional. Fog-catching nets in the mountains. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2b48a"/><stop offset="1" stop-color="#7a6a9e"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0.55"/><stop offset="1" stop-color="#fff4dc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#sky)"/>
+  <path d="M0 330 L70 250 L130 300 L210 220 L300 290 L360 240 L400 280 L400 500 L0 500 Z" fill="#5e5486" opacity="0.8"/>
+      <path d="M0 300 C80 280 140 310 220 290 C300 270 340 300 400 285" stroke="#fff" stroke-opacity="0.45" stroke-width="14" fill="none"/>
+      <g stroke="#3b3550" stroke-width="5"><path d="M30 120 L30 300"/><path d="M110 120 L110 300"/></g>
+      <g stroke="#e9dec8" stroke-opacity="0.8" stroke-width="2"><path d="M30 130 L110 130"/><path d="M30 154 L110 154"/><path d="M30 178 L110 178"/><path d="M30 202 L110 202"/><path d="M30 226 L110 226"/><path d="M30 250 L110 250"/><path d="M30 274 L110 274"/><path d="M40 120 L40 290"/><path d="M60 120 L60 290"/><path d="M80 120 L80 290"/><path d="M100 120 L100 290"/></g>
+      <path d="M46 300 q4 10 0 14 q-4 -4 0 -14 Z" fill="#9fd8ff"/><path d="M64 300 q4 10 0 14 q-4 -4 0 -14 Z" fill="#9fd8ff"/><path d="M82 300 q4 10 0 14 q-4 -4 0 -14 Z" fill="#9fd8ff"/><path d="M100 300 q4 10 0 14 q-4 -4 0 -14 Z" fill="#9fd8ff"/>
+      <g stroke="#3b3550" stroke-width="5"><path d="M300 110 L300 280"/><path d="M380 110 L380 280"/></g>
+      <g stroke="#e9dec8" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 6"><path d="M300 124 L380 124"/><path d="M300 150 L380 150"/><path d="M300 176 L380 176"/><path d="M300 202 L380 202"/><path d="M300 228 L380 228"/><path d="M300 254 L380 254"/></g>
+  <ellipse cx="200" cy="230" rx="190" ry="210" fill="url(#halo)"/>
+  <path d="M118 210 C96 300 104 372 150 396 L250 396 C296 372 304 300 282 210 Z" fill="#2f211c"/>
+          <circle cx="122" cy="240" r="26" fill="#231915"/><circle cx="278" cy="240" r="26" fill="#231915"/><circle cx="122" cy="288" r="26" fill="#231915"/><circle cx="278" cy="288" r="26" fill="#231915"/><circle cx="122" cy="336" r="26" fill="#231915"/><circle cx="278" cy="336" r="26" fill="#231915"/>
+  <!-- shoulders -->
+  <path d="M60 500 C64 404 120 362 200 362 C280 362 336 404 340 500 Z" fill="#b8642f"/>
+  <path d="M150 372 C170 404 230 404 250 372" stroke="#935026" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M120 400 C160 430 240 430 280 400 L292 430 C240 462 160 462 108 430 Z" fill="#e2b04a"/>
+  <!-- neck and head -->
+  <path d="M176 300 L176 372 C190 384 210 384 224 372 L224 300 Z" fill="#ad7955"/>
+  <ellipse cx="200" cy="216" rx="74" ry="92" fill="#c98d63"/>
+  <ellipse cx="128" cy="222" rx="12" ry="18" fill="#ad7955"/><ellipse cx="272" cy="222" rx="12" ry="18" fill="#ad7955"/>
+  <path d="M124 196 C124 128 170 104 200 104 C238 104 280 126 278 198 C262 168 236 150 200 154 C170 156 146 168 124 196 Z" fill="#2f211c"/>
+          <circle cx="140" cy="148" r="20" fill="#2f211c"/><circle cx="170" cy="140" r="20" fill="#2f211c"/><circle cx="200" cy="132" r="20" fill="#2f211c"/><circle cx="230" cy="140" r="20" fill="#2f211c"/><circle cx="260" cy="148" r="20" fill="#2f211c"/>
+  <!-- face -->
+  <path d="M154 190 Q172 180 188 190" stroke="#261a16" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M212 190 Q228 180 246 190" stroke="#261a16" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="172" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="175" cy="210" r="3" fill="#fff"/>
+  <ellipse cx="228" cy="214" rx="8" ry="10" fill="#2b2220"/><circle cx="231" cy="210" r="3" fill="#fff"/>
+  
+  <path d="M200 226 Q194 246 202 250" stroke="#ad7955" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="156" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/><ellipse cx="244" cy="250" rx="14" ry="8" fill="#e58f86" opacity="0.35"/>
+  <path d="M176 268 Q200 288 224 268" stroke="#8a3a3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  
+  <rect x="8" y="8" width="384" height="484" rx="14" fill="none" stroke="#e9dec8" stroke-opacity="0.55" stroke-width="4"/>
+</svg>

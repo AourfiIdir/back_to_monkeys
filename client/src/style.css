@@ -233,14 +233,14 @@ kbd {
 }
 
 .hud-minimap-room {
-  margin: 0 2px 6px;
-  font-size: 14px;
-  letter-spacing: 0.06em;
+  margin: 0 18px 6px 2px; /* room for the M hint */
+  font-size: 13px;
+  letter-spacing: 0.02em;
   color: var(--gold-light);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 220px;
+  max-width: 200px;
 }
 
 .hud-minimap-hint {
@@ -1051,6 +1051,28 @@ kbd {
   user-select: text;
 }
 
+.ex-image {
+  margin: 0 0 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1d2a33;
+  border: 1px solid rgba(197, 160, 91, 0.45);
+}
+
+.ex-image img {
+  display: block;
+  width: 100%;
+  max-height: 34vh;
+  object-fit: contain;
+}
+
+.ex-image figcaption {
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  font-style: italic;
+  color: #d9cfbd;
+}
+
 .ex-label {
   margin: 0 0 12px;
   font-size: 17px;
@@ -1381,4 +1403,54 @@ html.reduce-motion .ex-step-bar span {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* the server runs a newer map than this page: ask for a reload */
+.outdated {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: min(520px, 92vw);
+  padding: 16px 20px;
+  border-radius: 6px;
+  background: rgba(247, 243, 234, 0.98);
+  color: var(--ink);
+  border-top: 6px solid var(--burgundy);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.outdated strong {
+  font-size: 20px;
+  color: var(--midnight);
+}
+
+.outdated p {
+  margin: 8px 0 12px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.outdated button {
+  font: 16px var(--serif);
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: 1px solid var(--midnight);
+  background: var(--midnight);
+  color: var(--marble);
+  cursor: pointer;
+}
+
+/* a panel or modal is open: the interaction prompt and the zone intro step aside */
+body.hud-busy .hud-prompt,
+body.hud-busy .hud-zone-intro,
+body.hud-busy .hud-cartel {
+  visibility: hidden;
+}
+
+/* the "texte provisoire" tag never breaks over two lines */
+.ex-draft {
+  display: inline-block;
+  white-space: nowrap;
 }

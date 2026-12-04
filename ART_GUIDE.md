@@ -123,7 +123,11 @@ Today's placeholder sizes are listed in `client/src/assets/generated.ts`, which 
 - In the game: **L** toggles the lighting, **M** the minimap.
 - `npm run gen:assets` regenerates missing placeholders. `--force` overwrites the art; `--force-map` overwrites the map, **erasing Tiled edits**.
 
-## 6. Technology room (Lot 3): what is provisional, what we still need
+## 6. Hall fresco
+
+`client/public/assets/props/hall_fresco.jpg` (2048×677, resized from the 3584×1184 original) is the fresco of humanity provided by the team on 2026-12-04. It is shown in 3D on the hall's north wall (model `hallFresco` in `three/props.ts`) and in 2D through `MANIFEST.props.hall_fresco`. **Note its author and licence here** before any public release.
+
+## 7. Technology room (Lot 3): what is provisional, what we still need
 
 Everything in the Technology room is **procedural**: three.js primitives and canvas textures (`client/src/three/tech/*.ts`, `three/textures.ts`), Web Audio synthesis (`client/src/audio/soundscape.ts`), and SVG surfaces from `tools/art/surfaces.mjs`. No external model, texture or sound file is used, so there is no licence to track yet. These are working stand-ins, not final art.
 

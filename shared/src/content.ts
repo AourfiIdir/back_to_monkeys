@@ -34,6 +34,10 @@ export interface MuseumContent {
   info: { title: string; body: string };
   modes: Record<VisitMode, ModeInfo>;
   leaderboard: { title: string; body: string; note?: string };
+  /** The fresco of humanity on the hall's north wall. */
+  fresco: { title: string; subtitle: string; body: string; note?: string };
+  /** Shown when the server runs a newer map than this page (reload needed). */
+  outdated: { title: string; body: string; button: string };
   /** Shown at a counter whose registration is not open yet. */
   soon: string;
   /** Shown on the "en préparation" sign of rooms that are not furnished yet. */
@@ -93,6 +97,15 @@ export interface ExhibitItem {
   story?: string;
 }
 
+export interface ExhibitImage {
+  /** Path under client/public/, e.g. "assets/garden/portrait-ines.svg". */
+  src: string;
+  /** Text alternative (accessibility): what the picture shows. */
+  alt: string;
+  /** Credit / caption shown under the picture (author, licence, "illustration"). */
+  caption?: string;
+}
+
 export interface ExhibitDocument {
   title: string;
   /** Date, author, reference… */
@@ -127,6 +140,8 @@ export interface ExhibitContent {
   action?: string;
   /** Visual sequence drawn in the panel (client/src/exhibits/visuals.ts key). */
   visual?: string;
+  /** A picture shown at the top of the panel (and on the object in 3D when it has a screen). */
+  image?: ExhibitImage;
   /** For the future game modes: what the visitor learns here (missions can point at it). */
   objectives?: string[];
   draft?: boolean;
@@ -189,6 +204,9 @@ export function validateContent(c: Content = CONTENT): string[] {
         if (!filled(s?.[k])) errors.push(`museum.json : intro[${i}].${k} est vide`);
     });
   if (!filled(m?.info?.title) || !filled(m?.info?.body)) errors.push('museum.json : « info » doit avoir title et body');
+  if (!filled(m?.fresco?.title) || !filled(m?.fresco?.body)) errors.push('museum.json : « fresco » doit avoir title et body');
+  if (!filled(m?.outdated?.title) || !filled(m?.outdated?.body) || !filled(m?.outdated?.button))
+    errors.push('museum.json : « outdated » doit avoir title, body et button');
   for (const mode of VISIT_MODES) {
     const mi = m?.modes?.[mode];
     if (!mi || !filled(mi.title) || !filled(mi.pitch) || !Array.isArray(mi.details))
@@ -254,6 +272,8 @@ export function validateContent(c: Content = CONTENT): string[] {
     (e?.steps ?? []).forEach((st, j) => {
       if (!filled(st?.title) || !filled(st?.text)) errors.push(`${where} : steps[${j}] doit avoir title et text`);
     });
+    if (e?.image && (!/^assets\/[\w/.-]+\.(svg|png|jpe?g|webp)$/.test(String(e.image.src)) || !filled(e.image.alt)))
+      errors.push(`${where} : image doit avoir src (assets/….svg|png|jpg|webp) et alt`);
     if (e?.document && (!filled(e.document.title) || !Array.isArray(e.document.paragraphs) || e.document.paragraphs.length === 0))
       errors.push(`${where} : document doit avoir title et paragraphs`);
   });

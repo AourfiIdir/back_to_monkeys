@@ -47,6 +47,7 @@ import { Ambience, buildGroundCover } from './ambience';
 import { LightRig } from './lights';
 import { Mochi } from './mochi';
 import { buildProp, setHighlight, type Prop3D } from './props';
+import { viewer } from './tech/common';
 import { buildSurfaces } from './textures';
 import { View3D, saveQuality, savedQuality, type Quality } from './view';
 import { buildWorld3D, type World3D } from './world';
@@ -430,6 +431,8 @@ export class Game3D {
     // reduced motion: no floating particles (the exhibits' own animations stay, slowed down)
     this.ambience.group.visible = !settings.reducedMotion;
     if (!settings.reducedMotion) this.ambience.update(t, this.view.focus);
+    viewer.x = rx / 32;
+    viewer.z = ry / 32;
     for (const fn of this.animated) fn(t);
     this.view.render();
     this.watchPerformance(deltaMs, nowMs);
